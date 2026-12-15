@@ -1,18 +1,34 @@
 === EazyMatch ===
 Contributors: eazymatch
-Plugin Name: EazyMatch
-Plugin URI: http://wordpress.eazymatch.cloud/
-Author: EazyMatch
-Author URI: http://www.eazymatch.cloud
-Tags: eazymatch, job, jobboard, recruitment
-Requires at least: 4.3
-Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 7.0.2
+Tags: eazymatch, recruitment, jobs, vacatures, job board
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 8.2
+Stable tag: 8.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Plugin to enable an EazyMatch frontend on your website.
+Vacancies, applications, company registrations, candidate profiles and accounts from EazyMatch on your WordPress site.
+
+== Description ==
+
+Shows the published vacancies from your EazyMatch environment, with search, detail pages, applications, open applications, company registrations, anonymised candidate profiles and accounts for candidates and companies. Available as blocks, shortcodes and widgets.
+
+See DOCUMENTATIE.md (Dutch) for installation and configuration.
 
 == Changelog ==
+
+= 8.0.0 =
+* Complete rebuild on the new (Laravel) EazyMatch Core, with the same RPC contract: every shortcode, attribute, setting, URL, feed and form field keeps working. Applications and registrations send exactly the same data as 7.x.
+* Blocks for every view and widget, with a live preview in the editor and support for block themes.
+* New admin in React (WordPress components); all settings and menu items of 7.x.
+* Front end without jQuery: design tokens in a CSS cascade layer (the theme always wins), five presets (Native follows theme.json), accessible forms (WCAG 2.2 AA) with an error summary.
+* Security: TLS verification, ALTCHA plus honeypot, file type checks on content, login rate limiting, no PHP sessions (anonymous pages can be cached), the API secret is never sent back to the browser.
+* Google for Jobs (JSON-LD), 410 for removed vacancies, API cache (never personal data).
+* Translations via gettext (Dutch included); terms from EazyMatch (for example "assignment" instead of "vacancy").
+* Updates via GitHub (Update URI).
+* Removed: jQuery UI forms (moved to Native), the LinkedIn widget and button, the SimplyHired, Trovit, tinyurl and uitzendbureau.nl feeds (now 410), the SOAP proxy.
+* Requires PHP 8.2 and WordPress 6.6.
 
 = 7.0.2 =
 * Optional form appearance: keep jQuery UI, or switch to Native, Atelier, Harbor, Quartz or Signal.

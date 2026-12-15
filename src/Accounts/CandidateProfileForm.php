@@ -368,7 +368,7 @@ final class CandidateProfileForm
                 'middlename' => ['type' => 'text', 'label' => __('Middle name', 'wp-eazymatch'), 'autocomplete' => 'additional-name'],
                 'lastname' => ['type' => 'text', 'label' => __('Last name', 'wp-eazymatch'), 'autocomplete' => 'family-name'],
             ]),
-            'address' => new CompositeField($config, array_fill_keys(['id', 'addresstype_id', 'province_id', 'country_id', 'region_id', 'street', 'housenumber', 'extension', 'zipcode', 'city', 'latitude', 'longtitude'], null), [
+            'address' => new CompositeField($config, array_fill_keys(['id', 'addresstype_id', 'province_id', 'country_id', 'region_id', 'street', 'housenumber', 'extension', 'zipcode', 'city', 'latitude', 'longitude'], null), [
                 'street' => ['type' => 'text', 'label' => __('Street', 'wp-eazymatch'), 'autocomplete' => 'address-line1'],
                 'housenumber' => ['type' => 'text', 'label' => __('House number', 'wp-eazymatch')],
                 'extension' => ['type' => 'text', 'label' => __('Addition', 'wp-eazymatch')],

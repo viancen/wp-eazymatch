@@ -4,15 +4,16 @@ Deze handleiding is bedoeld voor websitebeheerders die de EazyMatch-plugin in ee
 WordPress-website willen installeren en de vacatureonderdelen via het CMS willen
 plaatsen.
 
-De voorbeelden gaan uit van EazyMatch 7.0.2. De plugin ondersteunt WordPress 7.1
-en PHP 7.4 tot en met 8.5.
+De voorbeelden gaan uit van EazyMatch 8.0. De plugin vraagt WordPress 6.6 of nieuwer
+en PHP 8.2 of nieuwer (getest tot en met WordPress 7.2 en PHP 8.5). Kom je van 7.x?
+Lees dan eerst [Bijwerken vanaf 7.x](#14-bijwerken-vanaf-7x).
 
 ## 1. Benodigdheden
 
 Zorg vóór de installatie voor:
 
 - een WordPress-beheerdersaccount met de bevoegdheid om plugins te installeren;
-- een server met PHP 7.4 of nieuwer;
+- een server met PHP 8.2 of nieuwer en WordPress 6.6 of nieuwer;
 - een actief EazyMatch-account;
 - de EazyMatch-instancenaam, API-key en API-secret;
 - een back-up van de website als je een bestaande installatie vervangt.
@@ -48,22 +49,24 @@ gesproken behouden.
 
 ## 3. De EazyMatch-verbinding instellen
 
-1. Open in het WordPress-dashboard **EazyMatch**.
+1. Open in het WordPress-dashboard **EazyMatch > Verbinding**.
 2. Vul de volgende velden in:
 
-   - **API:** normaal `https://api.eazymatch.cloud`;
-   - **Instance naam:** de instancenaam van het EazyMatch-account;
+   - **API-adres:** normaal `https://api.eazymatch.cloud`;
+   - **Instance-naam:** de instancenaam van het EazyMatch-account;
    - **Key:** de verstrekte API-key;
-   - **Secret:** het verstrekte API-secret;
-   - **Lang:** bijvoorbeeld Nederlands.
+   - **Secret:** het verstrekte API-secret (wordt na opslaan nooit meer getoond;
+     laat het veld leeg om het bewaarde secret te houden);
+   - **Taal:** bijvoorbeeld Nederlands.
 
-3. Vul desgewenst het klantadres en de account-URL's in.
-4. Klik op **Opslaan**.
-5. Klik op **Connect met eazymatch**.
+3. Vul desgewenst het bedrijfsadres en de account-adressen in.
+4. Klik op **Wijzigingen opslaan**. De plugin test daarna meteen de verbinding en
+   toont bovenaan of die gelukt is.
 
-Na een geslaagde verbinding worden ook de overige EazyMatch-menuonderdelen
-beschikbaar. Gebruik **Connectie met EazyMatch vernieuwen** als de sleutel,
-instantie of API-URL later verandert.
+Met **Verbinding testen** controleer je de verbinding later opnieuw; **Cache legen**
+haalt alle gegevens uit EazyMatch opnieuw op (de plugin bewaart vacatures, lijsten
+en termen een paar minuten, nooit persoonsgegevens). Een gewijzigde key, secret,
+instance of API-adres maakt de oude verbinding en de cache automatisch ongeldig.
 
 ## 4. Permalinks voorbereiden
 
@@ -74,18 +77,26 @@ sollicitaties.
 2. Kies **Berichtnaam** of een andere niet-lege aangepaste structuur.
 3. Klik op **Wijzigingen opslaan**.
 
-Sla de permalinks opnieuw op nadat je een EazyMatch-pagina of URL-slug hebt
-gewijzigd. Hiermee vernieuwt WordPress de routeringsregels.
+Na het wijzigen van een EazyMatch-pagina of -adres vernieuwt de plugin de
+routeringsregels zelf. Opnieuw opslaan van de permalinks mag, maar is niet meer
+nodig.
 
 ## 5. De benodigde WordPress-pagina's maken
 
 Maak eerst de onderstaande pagina's via **Pagina's > Nieuwe pagina toevoegen**.
-Gebruik voor elke shortcode een Gutenberg-blok van het type **Shortcode**. In de
-klassieke editor kan de shortcode rechtstreeks in de inhoud worden geplakt. In
-Elementor, Divi of een andere pagebuilder gebruik je de shortcode-widget van die
-pagebuilder.
 
-Plak de shortcodes niet in een HTML- of PHP-blok.
+- **Blokeditor (aanbevolen):** voeg een blok uit de categorie **EazyMatch** toe,
+  bijvoorbeeld *Zoekformulier vacatures* en *Zoekresultaten vacatures*. Je ziet
+  meteen een voorbeeld; de instellingen staan in de zijbalk. Zie
+  [Blokken](#blokken).
+- **Klassieke editor of pagebuilder:** plak de shortcode in de inhoud, of gebruik
+  het blok **Shortcode** of de shortcode-widget van Elementor, Divi enz.
+
+Blok en shortcode tonen precies hetzelfde. Plak shortcodes niet in een HTML- of
+PHP-blok.
+
+> Gebruik je het meegeleverde **EazyMatch Recruitment**-thema, dan maakt het thema
+> deze pagina's voor je aan: **EazyMatch > EazyTheme > Pagina's aanmaken**.
 
 ### Pagina 1: Vacatures
 
@@ -137,31 +148,28 @@ Publiceer alle vier de pagina's voordat je ze in EazyMatch selecteert.
 
 ## 6. De pagina's aan EazyMatch koppelen
 
-Ga naar **EazyMatch > Vacatures** en selecteer:
+Ga naar **EazyMatch > Vacatures** en kies onder **Pagina's**:
 
-| Instelling | Te selecteren pagina |
+| Instelling | Te kiezen pagina |
 | --- | --- |
-| Vacature weergave pagina | Vacature |
-| Job zoek page | Vacatures |
-| Sollicitatie pagina | Solliciteren |
-| Url met bedankpagina | Bedankt voor je sollicitatie |
+| Vacaturepagina | Vacature |
+| Zoekresultatenpagina | Vacatures |
+| Sollicitatiepagina | Solliciteren |
+| Bedankpagina | Bedankt voor je sollicitatie |
 
-Op hetzelfde scherm staan enkele velden die als **dummy-url** zijn aangeduid.
-Dit zijn actieve, virtuele fallback-URL's voor oudere links, widgets en feeds.
-Vul hier alleen een slug in, dus zonder domeinnaam en zonder `/` aan het begin of
-einde. Voorbeeld:
+Onder **Adressen** staan adressen die de plugin zelf maakt (virtuele pagina's). Ze
+worden gebruikt als er geen pagina gekozen is, en voor oudere links, widgets en
+feeds. Vul alleen een slug in, zonder domeinnaam en zonder `/`. Voorbeeld:
 
 | Instelling | Voorbeeldslug |
 | --- | --- |
 | Vacature weergave url | `vacature-detail` |
-| Vacature zoek url | `vacatures-zoeken` |
-| Sollicitatie url | `reageren-vacature` |
-| Url voor open inschrijving | `open-sollicitatie` |
+| Zoek-url | `vacatures-zoeken` |
+| Sollicitatie-url | `reageren-vacature` |
+| Url voor open sollicitatie | `open-sollicitatie` |
 
-Maak geen gewone WordPress-pagina's met deze dummy-slugs. Gebruik ook niet
-dezelfde slug voor meerdere instellingen.
-
-Klik op **Opslaan** en sla daarna nogmaals de WordPress-permalinks op.
+Maak geen gewone WordPress-pagina's met deze slugs en gebruik een slug niet voor
+twee instellingen. Klik op **Wijzigingen opslaan**.
 
 ## 7. Vacatures op andere pagina's plaatsen
 
@@ -207,15 +215,19 @@ Een los zoekformulier kan ook elders worden geplaatst:
 [eazymatch view="searchjobs" settings="title=Vind jouw baan|button=Zoeken|reset=Wis filters"]
 ```
 
-Het attribuut `settings` is bij `searchjobs` verplicht. Scheid de onderdelen met
-een verticale streep (`|`).
+Scheid de onderdelen van `settings` met een verticale streep (`|`). Sinds 8.0 is
+`settings` optioneel: zonder verschijnt er geen titel, een knop **Zoeken** en geen
+link om de filters te wissen.
+
+Welke kenmerkgroepen het zoekformulier toont, kies je onder **EazyMatch >
+Vacatures > Zoekformulier** (met een eigen titel per groep). Leeg = alle groepen.
 
 ## 8. Overzicht van beschikbare shortcodes
 
 | Shortcode | Functie | Parameters |
 | --- | --- | --- |
 | `[eazymatch view="jobs"]` | Compacte lijst met vacatures | `limit`, `competences`, `job-teaser-text` |
-| `[eazymatch view="searchjobs" settings="..."]` | Zoekformulier voor vacatures | `settings` (verplicht) |
+| `[eazymatch view="searchjobs" settings="..."]` | Zoekformulier voor vacatures | `settings` |
 | `[eazymatch view="jobpage"]` | Volledige vacaturezoekresultaten | `job-teaser-text` |
 | `[eazymatch view="job"]` | Eén vacature | – |
 | `[eazymatch view="apply"]` | Sollicitatieformulier | – |
@@ -226,20 +238,46 @@ Voor de normale vacaturewebsite zijn de eerste vijf shortcodes voldoende.
 
 Een volledig overzicht van alle shortcodes, hun parameters (type, standaardwaarde,
 voorbeeld) en de beschikbare tekstblokken voor `job-teaser-text` staat in het CMS
-onder **EazyMatch > Shortcodes**. Dit overzicht wordt gegenereerd uit
-`lib/emol/shortcoderegistry.php`; een nieuwe shortcode of parameter hoeft alleen
+onder **EazyMatch > Shortcodes**, met een kopieerknop per voorbeeld. Dit overzicht
+komt uit `config/shortcodes.php`; een nieuwe shortcode of parameter hoeft alleen
 daar te worden toegevoegd.
+
+### Blokken
+
+Elke shortcode en elke widget is ook een blok (categorie **EazyMatch**):
+
+| Blok | Gelijk aan |
+| --- | --- |
+| Vacatures | `[eazymatch view="jobs"]` |
+| Zoekformulier vacatures | `[eazymatch view="searchjobs"]` |
+| Zoekresultaten vacatures | `[eazymatch view="jobpage"]` |
+| Vacature | `[eazymatch view="job"]` |
+| Sollicitatieformulier | `[eazymatch view="apply"]` |
+| Kandidaatprofielen | `[eazymatch view="cv"]` |
+| Bedrijfsinschrijving | `[eazymatch view="react"]` |
+| Account | widget *Login* |
+| Tagwolk | widget *Tags* |
+| Laatste vacatures | widget *Top 5* |
+| Vacatures per kenmerk | widget *Vacatures per type* |
+| Profielen per kenmerk | widget *CV's per type* |
+
+Blokken werken ook in de site-editor (blokthema's) en in widgetgebieden. De
+klassieke widgets blijven bestaan, met hun instellingen.
 
 ## 9. Formulieren en spambeveiliging instellen
 
-Ga naar **EazyMatch > Formulieren** om per invoerveld te bepalen of het:
-
-- niet wordt getoond;
-- optioneel wordt getoond;
-- verplicht wordt getoond.
+Ga naar **EazyMatch > Formulieren** om per invoerveld te kiezen: **Nee**, **Ja**
+of **Verplicht**. Onder **Vragen uit het matchprofiel** voeg je extra vragen toe
+(keuzelijst of vinkjes). De privacyverklaring staat onder **Privacy (AVG)**.
 
 Sollicitatie- en reactieformulieren worden automatisch beschermd met ALTCHA
-(proof-of-work). Daarvoor zijn geen Google-sleutels of extra instellingen nodig.
+(proof-of-work, zonder externe dienst) en een honeypot. Daarvoor zijn geen
+Google-sleutels of extra instellingen nodig. Geüploade bestanden worden op hun
+echte inhoud gecontroleerd (niet op wat de browser opgeeft); maximaal 10 MB, of minder als de server een lagere uploadlimiet heeft.
+
+De formulieren zijn toegankelijk (WCAG 2.2 AA): elke fout staat bij het veld én in
+een samenvatting bovenaan die de focus krijgt, en een formulier kan niet twee keer
+worden verzonden.
 
 Controleer onder **EazyMatch > Vacatures** daarnaast:
 
@@ -255,21 +293,47 @@ De overige menuonderdelen zijn alleen nodig als de website deze functies gebruik
 
 - **Managers:** contactpersoon en contactblok bij een vacature;
 - **CV-database:** kandidaatprofielen, filters en reactie-URL's;
-- **Accountformulieren:** velden voor kandidaat- en bedrijfsaccounts;
-- **AVG wet:** privacyvelden en toestemmingen;
-- **Styling:** aanvullende CSS en het verwijderen van HTML uit omschrijvingen;
+- **Accountformulieren:** de tabbladen die een ingelogde kandidaat ziet; per
+  tabblad kies je de velden en hun volgorde (ook verplicht, een tak van een boom
+  en kolomnamen van tabellen);
+- **Privacy (AVG):** verantwoordelijke en privacyverklaring;
+- **Styling:** eigen CSS en het verwijderen van HTML uit omschrijvingen;
 - **Connectiviteit:** deelknoppen (LinkedIn, Facebook, X, WhatsApp, e-mail),
-  Google for Jobs (JSON-LD) en XML/RSS/JSON-feeds voor Indeed, Jooble, Adzuna
-  en Trovit.
+  Google for Jobs (JSON-LD) en XML/RSS/JSON-feeds voor Indeed, Jooble en Adzuna;
+- **EazyTheme:** kleur en logo van het meegeleverde thema, en het downloaden en
+  installeren ervan.
 
-De styling wordt opgeslagen als `eazymatch.style.css` in de WordPress-uploadmap.
-Die map moet daarom beschrijfbaar zijn voor WordPress. Schakel feed- en
-sharingopties alleen in als ze daadwerkelijk worden gebruikt.
+### Weergave
+
+Onder **EazyMatch > Verbinding > Formulierweergave** kies je een stijl:
+
+- **Native** volgt het lettertype, de kleuren en de knoppen van je thema (via
+  `theme.json`);
+- **Atelier**, **Harbor**, **Quartz** en **Signal** zijn eigen stijlen,
+  onafhankelijk van je thema.
+
+Alle opmaak van de plugin staat in de CSS-laag `eazymatch`: elke regel van je thema
+wint daarvan, zonder `!important`. Met design tokens pas je alles in één keer aan,
+bijvoorbeeld onder **Styling**:
+
+```css
+.emol {
+	--emol-accent: #0a7c5a;
+	--emol-radius: 0.25rem;
+	--emol-font: "Inter", sans-serif;
+}
+```
+
+De eigen CSS wordt opgeslagen als `eazymatch.style.css` in de WordPress-uploadmap.
+Die map moet beschrijfbaar zijn. Schakel feed- en deelopties alleen in als ze
+gebruikt worden.
 
 ## 11. Cache en beveiliging
 
-- Sluit de pagina's voor solliciteren, kandidaat-/bedrijfsaccounts en andere
-  formulieren uit van volledige paginacache.
+- Pagina's voor anonieme bezoekers (vacatures, zoeken, formulieren) mogen in de
+  paginacache: de plugin gebruikt geen PHP-sessies meer. Ingelogde pagina's
+  (accounts) sturen zelf `no-cache`. Sluit `/wp-json/eazymatch/` uit van de cache
+  (de ALTCHA-opgave moet steeds nieuw zijn).
 - Deel API-gegevens niet met redacteuren die ze niet nodig hebben.
 - Gebruik HTTPS voor de hele website.
 - Test formulieren altijd ook in een privévenster, dus zonder ingelogde
@@ -281,7 +345,7 @@ sharingopties alleen in als ze daadwerkelijk worden gebruikt.
 
 Controleer na de configuratie minimaal het volgende:
 
-1. **EazyMatch > EazyMatch** toont een werkende verbinding.
+1. **EazyMatch > Verbinding** toont *Verbonden met EazyMatch*.
 2. De pagina **Vacatures** toont gepubliceerde vacatures.
 3. Zoeken en het wissen van filters werken.
 4. Een vacature opent op de pagina **Vacature** en geeft geen 404-fout.
@@ -296,22 +360,15 @@ Controleer na de configuratie minimaal het volgende:
 
 ### Geen verbinding met EazyMatch
 
-Controleer de API-URL, instancenaam, key en secret. Sla de instellingen op, klik
-op **Connectie met EazyMatch vernieuwen** en daarna op **Connect met eazymatch**.
+Controleer het API-adres, de instancenaam, key en secret en klik op **Verbinding
+testen**. De melding bovenaan noemt de fout uit EazyMatch.
 
 ### Een vacature- of sollicitatielink geeft een 404-fout
 
 Controleer of de geselecteerde pagina's gepubliceerd zijn, alle slugs uniek zijn
-en de dummy-slugs niet als gewone pagina bestaan. Sla daarna **Instellingen >
-Permalinks** opnieuw op en leeg de websitecache.
-
-### Het zoekformulier toont “Define settings please.”
-
-Het verplichte `settings`-attribuut ontbreekt. Gebruik bijvoorbeeld:
-
-```text
-[eazymatch view="searchjobs" settings="title=Vacatures zoeken|button=Zoeken|reset=Alle vacatures"]
-```
+en de slugs onder **Adressen** niet als gewone pagina bestaan. Leeg daarna de
+websitecache. Een vervallen vacature geeft bewust *410 (verdwenen)*, zodat
+zoekmachines hem uit hun index halen.
 
 ### Er verschijnen geen vacatures
 
@@ -328,7 +385,61 @@ Styling** opnieuw op en leeg vervolgens de WordPress-, server- en browsercache.
 
 Test zonder cache en controleer de verplichte velden. Als het formulier niet
 verstuurt, controleer dan of de ALTCHA-widget laadt (JavaScript niet geblokkeerd)
-en of `admin-ajax.php` bereikbaar is.
+en of `/wp-json/eazymatch/v1/altcha` bereikbaar is en niet gecachet wordt.
+
+## 14. Bijwerken vanaf 7.x
+
+Versie 8 is een volledige herbouw op de nieuwe EazyMatch-Core. Alles wat je site
+gebruikt blijft werken:
+
+- alle shortcodes met hun attributen, alle `emol_*`-instellingen, de adressen
+  (ook oude links en feeds) en de veldnamen van de formulieren;
+- geplaatste widgets met hun instellingen;
+- een thema dat de globals `$jobInfo` / `$emol_job` of de CSS-klassen `emol-*`
+  gebruikt (de oude klassen blijven tot versie 9 naast de nieuwe staan).
+
+Wel anders:
+
+| Wat | 8.0 |
+| --- | --- |
+| Minimale versies | PHP 8.2, WordPress 6.6 (lager: de plugin blijft uit en toont een melding) |
+| jQuery UI-weergave | Vervallen; sites met jQuery UI gaan automatisch naar **Native** |
+| LinkedIn-widget en -knop | Vervallen (de koppeling bestond niet meer) |
+| Feeds SimplyHired, Trovit, tinyurl, uitzendbureau.nl | Vervallen; de adressen geven *410* |
+| Vervallen vacature | *410* in plaats van een lege pagina |
+| Sessies | Cookie + tijdelijke opslag i.p.v. PHP-sessies (cachebaar) |
+| Teksten | Via WordPress-vertalingen (`wp-eazymatch`), termen uit EazyMatch |
+| Updates | Via GitHub (Update URI), zoals andere plugins |
+
+Maak vooraf een back-up, werk de plugin bij en controleer de punten uit
+[Oplevercontrole](#12-oplevercontrole).
+
+## 15. Voor ontwikkelaars
+
+**Templates overschrijven:** kopieer een bestand uit `templates/` naar
+`{je-thema}/eazymatch/` (bijvoorbeeld `eazymatch/jobs/item.php`).
+
+**Functies:** `eazymatch_current_job()` (de vacature van de huidige pagina),
+`eazymatch_terms('{Jobs}')` en `eazymatch_term('job', true)` (termen uit EazyMatch),
+`eazymatch_is_logged_in()`.
+
+**Filters en acties:**
+
+| Hook | Doel |
+| --- | --- |
+| `eazymatch_template` | Ander templatebestand kiezen |
+| `eazymatch_load_styles` | `false`: de plugin laadt geen CSS |
+| `eazymatch_application_data` | Gegevens van een sollicitatie vóór verzending aanpassen |
+| `eazymatch_company_registration_data` | Idem voor een bedrijfsinschrijving |
+| `eazymatch_job_posting_schema` | JSON-LD voor Google for Jobs aanpassen |
+| `eazymatch_upload_max_bytes` | Maximale bestandsgrootte (standaard 10 MB of de lagere serverlimiet) |
+| `eazymatch_cache_ttl` | Hoe lang gegevens uit EazyMatch bewaard worden |
+| `eazymatch_api_request_args` | Opties van de HTTP-aanvraag naar EazyMatch |
+| `eazymatch_application_sent` | Na een geslaagde sollicitatie (bijv. voor analytics) |
+| `eazymatch_company_registered` | Na een geslaagde bedrijfsinschrijving |
+| `eazymatch_api_error` | Bij een fout van EazyMatch (logging) |
+
+**Tests:** zie `tests/README.md`.
 
 ## Ondersteuning
 
