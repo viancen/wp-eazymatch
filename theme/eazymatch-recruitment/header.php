@@ -44,8 +44,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 					array(
 						'menu_class' => '',
 						'container'  => false,
-						'before'     => '',
-						'after'      => '',
 					)
 				);
 			}
@@ -82,8 +80,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 					array(
 						'menu_class' => '',
 						'container'  => false,
-						'before'     => '',
-						'after'      => '',
 					)
 				);
 			}

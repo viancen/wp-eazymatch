@@ -200,6 +200,13 @@ function emr_branding() {
 function emr_current_job_title() {
 	global $emol_job, $jobInfo;
 
+	// EazyMatch 8.x: officiële functie; de globals hieronder zijn voor oudere plugin-versies.
+	if ( function_exists( 'eazymatch_current_job' ) ) {
+		$job = eazymatch_current_job();
+
+		return is_array( $job ) ? (string) ( $job['name'] ?? '' ) : '';
+	}
+
 	if ( is_array( $emol_job ) && ! empty( $emol_job['job']['name'] ) ) {
 		return (string) $emol_job['job']['name'];
 	}
