@@ -47,7 +47,7 @@ final class Assets
         wp_register_style('eazymatch-preset', $this->url('build/presets/' . self::preset() . '.css'), ['eazymatch-base'], $asset['version']);
         $brand = Options::string('emol_theme_brand_color');
         if (preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $brand)) {
-            wp_add_inline_style('eazymatch-preset', '.emol{--emol-brand:' . $brand . ';}');
+            wp_add_inline_style('eazymatch-preset', ':root{--emol-theme-brand:' . $brand . ';}'); // zoals 7.x: alleen als het thema geen primaire kleur heeft
         }
         $deps = ['eazymatch-preset'];
         $uploads = wp_upload_dir(null, false);

@@ -112,7 +112,8 @@ final class Plugin
         self::get(Blocks\Blocks::class)->register();
         self::get(Update\GitHubUpdater::class)->register();
 
-        if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || wp_doing_ajax()) {
+        self::get(Admin\Settings::class)->register();
+        if (is_admin()) {
             self::get(Admin\Admin::class)->register();
         }
         add_action('rest_api_init', fn () => self::get(Admin\RestController::class)->routes());

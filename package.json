@@ -13,7 +13,7 @@
 		"lint:js": "wp-scripts lint-js assets/src",
 		"lint:css": "wp-scripts lint-style \"assets/src/**/*.css\"",
 		"test:e2e": "playwright test",
-		"i18n": "wp i18n make-pot . languages/wp-eazymatch.pot --slug=wp-eazymatch --domain=wp-eazymatch --exclude=node_modules,vendor,theme,build/vendor,assets/src,tests,tools,test-results --skip-audit && node tools/i18n.mjs && wp i18n make-mo languages && wp i18n make-json languages --no-purge && wp i18n make-php languages"
+		"i18n": "wp i18n make-pot . languages/wp-eazymatch.pot --slug=wp-eazymatch --domain=wp-eazymatch --exclude=node_modules,vendor,theme,build/vendor,assets/src,tests,tools,test-results --skip-audit && rm -f languages/*.json && node tools/i18n.mjs && wp i18n make-mo languages && wp i18n make-php languages"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.49.0",

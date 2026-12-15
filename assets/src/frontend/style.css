@@ -11,7 +11,7 @@
 		--emol-font: inherit;
 		--emol-text: inherit;
 		--emol-muted: color-mix(in srgb, currentColor 65%, transparent);
-		--emol-brand: var(--wp--preset--color--primary, var(--emr-brand, #1f5eff));
+		--emol-brand: var(--wp--preset--color--primary, var(--emol-theme-brand, var(--emr-brand, #1f5eff)));
 		--emol-accent: var(--emol-brand);
 		--emol-on-accent: var(--wp--preset--color--base, #fff);
 		--emol-surface: transparent;

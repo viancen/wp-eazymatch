@@ -72,6 +72,24 @@ final class CandidateProfileForm
         ];
     }
 
+    /** Kolommen van een tabelveld (opleidingen enz.) met hun standaardlabel, voor het beheer. @return array<string, string> */
+    public static function gridColumns(string $fieldId): array
+    {
+        $config = self::availableFields()[$fieldId] ?? null;
+        if ($config === null || ! str_starts_with((string) $config['type'], 'grid_')) {
+            return [];
+        }
+        $field = self::makeField($config + ['id' => $fieldId]);
+        $columns = [];
+        foreach ($field instanceof GridField ? $field->templateRow() : [] as $name => $column) {
+            if ($column->getConfig('type') !== 'hidden' && ! ($column instanceof InputField && $column->inputType() === 'hidden')) {
+                $columns[(string) $name] = (string) $column->getConfig('label', $name);
+            }
+        }
+
+        return $columns;
+    }
+
     /** @param list<array<string, mixed>> $fieldConfig */
     public function setFieldConfig(array $fieldConfig): void
     {

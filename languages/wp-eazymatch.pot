@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T19:32:09+00:00\n"
+"POT-Creation-Date: 2026-12-15T19:44:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-eazymatch\n"
@@ -103,6 +103,7 @@ msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:48
 #: src/Forms/Apply/ApplyFields.php:72
+#: build/admin.js:1
 msgid "Date of birth"
 msgstr ""
 
@@ -128,24 +129,27 @@ msgstr ""
 #: src/Forms/Apply/ApplyFields.php:139
 #: src/Forms/Company/CompanyForm.php:192
 #: src/Forms/Company/CompanyForm.php:198
+#: build/admin.js:1
 msgid "First name"
 msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:54
-#: src/Accounts/CandidateProfileForm.php:350
+#: src/Accounts/CandidateProfileForm.php:368
 #: src/Forms/Apply/ApplyFields.php:39
 #: src/Forms/Apply/ApplyFields.php:44
 #: src/Forms/Company/CompanyForm.php:194
 #: src/Forms/Company/CompanyForm.php:199
+#: build/admin.js:1
 msgid "Middle name"
 msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:55
-#: src/Accounts/CandidateProfileForm.php:351
+#: src/Accounts/CandidateProfileForm.php:369
 #: src/Forms/Apply/ApplyFields.php:40
 #: src/Forms/Apply/ApplyFields.php:45
 #: src/Forms/Company/CompanyForm.php:195
 #: src/Forms/Company/CompanyForm.php:200
+#: build/admin.js:1
 msgid "Last name"
 msgstr ""
 
@@ -157,6 +161,7 @@ msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:57
 #: src/Forms/Apply/ApplyFields.php:67
+#: build/admin.js:1
 msgid "Job title"
 msgstr ""
 
@@ -166,11 +171,13 @@ msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:59
 #: src/Forms/Apply/ApplyFields.php:75
+#: build/admin.js:1
 msgid "Photo"
 msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:60
 #: src/Forms/Apply/ApplyFields.php:74
+#: build/admin.js:1
 msgid "CV"
 msgstr ""
 
@@ -178,22 +185,25 @@ msgstr ""
 #: src/Forms/Apply/ApplyFields.php:51
 #: src/Forms/Company/CompanyForm.php:205
 #: templates/account/company.php:49
+#: build/admin.js:1
 msgid "Address"
 msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:62
-#: src/Accounts/CandidateProfileForm.php:364
+#: src/Accounts/CandidateProfileForm.php:382
 #: src/Forms/Apply/ApplyFields.php:68
 #: src/Forms/Company/CompanyForm.php:219
 #: templates/account/company.php:62
+#: build/admin.js:1
 msgid "Phone number"
 msgstr ""
 
 #: src/Accounts/CandidateProfileForm.php:63
-#: src/Accounts/CandidateProfileForm.php:361
+#: src/Accounts/CandidateProfileForm.php:379
 #: src/Forms/Apply/ApplyFields.php:70
 #: src/Forms/Company/CompanyForm.php:218
 #: templates/account/company.php:67
+#: build/admin.js:1
 msgid "Email address"
 msgstr ""
 
@@ -219,117 +229,125 @@ msgstr ""
 msgid "Characteristics"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:341
+#: src/Accounts/CandidateProfileForm.php:359
+#: build/admin.js:1
 msgid "Yes"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:341
+#: src/Accounts/CandidateProfileForm.php:359
+#: build/admin.js:1
 msgid "No"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:346
+#: src/Accounts/CandidateProfileForm.php:364
 #: src/Candidates/CandidatePages.php:106
 msgid "Male"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:346
+#: src/Accounts/CandidateProfileForm.php:364
 #: src/Candidates/CandidatePages.php:106
 msgid "Female"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:354
+#: src/Accounts/CandidateProfileForm.php:372
 #: src/Forms/Apply/ApplyFields.php:57
 #: src/Forms/Company/CompanyForm.php:211
 #: templates/account/company.php:52
+#: build/admin.js:1
 msgid "Street"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:355
+#: src/Accounts/CandidateProfileForm.php:373
 #: src/Forms/Apply/ApplyFields.php:53
 #: src/Forms/Apply/ApplyFields.php:58
 #: src/Forms/Company/CompanyForm.php:207
 #: src/Forms/Company/CompanyForm.php:212
 #: templates/account/company.php:53
+#: build/admin.js:1
 msgid "House number"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:356
+#: src/Accounts/CandidateProfileForm.php:374
 #: src/Forms/Apply/ApplyFields.php:54
 #: src/Forms/Apply/ApplyFields.php:59
 #: src/Forms/Company/CompanyForm.php:208
 #: src/Forms/Company/CompanyForm.php:213
 #: templates/account/company.php:54
+#: build/admin.js:1
 msgid "Addition"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:357
+#: src/Accounts/CandidateProfileForm.php:375
 #: src/Forms/Apply/ApplyFields.php:52
 #: src/Forms/Apply/ApplyFields.php:60
 #: src/Forms/Company/CompanyForm.php:206
 #: src/Forms/Company/CompanyForm.php:214
 #: templates/account/company.php:55
+#: build/admin.js:1
 msgid "Postcode"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:358
+#: src/Accounts/CandidateProfileForm.php:376
 #: src/Forms/Apply/ApplyFields.php:61
 #: src/Forms/Company/CompanyForm.php:215
 #: templates/account/company.php:56
 #: templates/candidates/detail.php:20
 #: templates/jobs/item.php:56
+#: build/admin.js:1
 msgid "City"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:375
+#: src/Accounts/CandidateProfileForm.php:393
+#: build/admin.js:1
 msgid "Name"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:376
-#: src/Accounts/CandidateProfileForm.php:393
+#: src/Accounts/CandidateProfileForm.php:394
+#: src/Accounts/CandidateProfileForm.php:411
 msgid "Description"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:380
-#: src/Accounts/CandidateProfileForm.php:388
-#: src/Accounts/CandidateProfileForm.php:397
+#: src/Accounts/CandidateProfileForm.php:398
+#: src/Accounts/CandidateProfileForm.php:406
+#: src/Accounts/CandidateProfileForm.php:415
 msgid "Type"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:381
+#: src/Accounts/CandidateProfileForm.php:399
 msgid "Institute"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:382
+#: src/Accounts/CandidateProfileForm.php:400
 msgid "Course"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:383
-#: src/Accounts/CandidateProfileForm.php:391
+#: src/Accounts/CandidateProfileForm.php:401
+#: src/Accounts/CandidateProfileForm.php:409
 msgid "From"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:384
-#: src/Accounts/CandidateProfileForm.php:392
+#: src/Accounts/CandidateProfileForm.php:402
+#: src/Accounts/CandidateProfileForm.php:410
 msgid "Until"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:389
+#: src/Accounts/CandidateProfileForm.php:407
 msgid "Position"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:390
+#: src/Accounts/CandidateProfileForm.php:408
 msgid "Employer"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:398
+#: src/Accounts/CandidateProfileForm.php:416
 msgid "Number / description"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:399
+#: src/Accounts/CandidateProfileForm.php:417
 msgid "Valid until"
 msgstr ""
 
-#: src/Accounts/CandidateProfileForm.php:400
+#: src/Accounts/CandidateProfileForm.php:418
 msgid "Document"
 msgstr ""
 
@@ -375,6 +393,99 @@ msgstr ""
 #: src/Widgets/LoginWidget.php:17
 #: templates/account/login.php:32
 msgid "Log in"
+msgstr ""
+
+#: src/Admin/Admin.php:85
+#: build/blocks.js:1
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Admin.php:94
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/Admin.php:99
+#: src/Admin/Admin.php:104
+msgid "The theme file could not be created."
+msgstr ""
+
+#: src/Admin/Admin.php:130
+msgid "Connection"
+msgstr ""
+
+#: src/Admin/Admin.php:131
+msgid "Vacancies"
+msgstr ""
+
+#: src/Admin/Admin.php:132
+msgid "Managers"
+msgstr ""
+
+#: src/Admin/Admin.php:133
+msgid "CV database"
+msgstr ""
+
+#: src/Admin/Admin.php:134
+msgid "Forms"
+msgstr ""
+
+#: src/Admin/Admin.php:135
+msgid "Privacy (GDPR)"
+msgstr ""
+
+#: src/Admin/Admin.php:136
+#: build/admin.js:1
+msgid "Account forms"
+msgstr ""
+
+#: src/Admin/Admin.php:137
+msgid "Styling"
+msgstr ""
+
+#: src/Admin/Admin.php:138
+msgid "Connectivity"
+msgstr ""
+
+#: src/Admin/Admin.php:139
+msgid "Shortcodes"
+msgstr ""
+
+#: src/Admin/Admin.php:140
+msgid "EazyTheme"
+msgstr ""
+
+#: src/Admin/RestController.php:252
+msgid "Give the form a title."
+msgstr ""
+
+#: src/Admin/RestController.php:276
+msgid "Connected to EazyMatch."
+msgstr ""
+
+#. translators: %s: error from EazyMatch
+#: src/Admin/RestController.php:278
+#, php-format
+msgid "No connection: %s"
+msgstr ""
+
+#: src/Admin/RestController.php:347
+msgid "Follows the font, colours and buttons of your WordPress theme."
+msgstr ""
+
+#: src/Admin/RestController.php:348
+msgid "Warm dossier look with serif labels, independent of your theme."
+msgstr ""
+
+#: src/Admin/RestController.php:349
+msgid "Clean and cool, with a clear focus on the active field."
+msgstr ""
+
+#: src/Admin/RestController.php:350
+msgid "Light and spacious, with soft fields and an iris accent."
+msgstr ""
+
+#: src/Admin/RestController.php:351
+msgid "Industrial, asphalt black with a signal orange accent."
 msgstr ""
 
 #: src/Candidates/CandidatePages.php:60
@@ -1803,42 +1914,52 @@ msgid "Ms."
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:62
+#: build/admin.js:1
 msgid "Country"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:65
+#: build/admin.js:1
 msgid "Nationality"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:66
+#: build/admin.js:1
 msgid "Marital status"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:69
+#: build/admin.js:1
 msgid "Second phone number"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:73
+#: build/admin.js:1
 msgid "Citizen service number (BSN)"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:76
+#: build/admin.js:1
 msgid "Branch"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:88
+#: build/admin.js:1
 msgid "Highest level of education"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:89
+#: build/admin.js:1
 msgid "Preferred work area"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:90
+#: build/admin.js:1
 msgid "Hours available per week"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:91
+#: build/admin.js:1
 msgid "Desired salary"
 msgstr ""
 
@@ -1847,6 +1968,7 @@ msgid "How did you find us?"
 msgstr ""
 
 #: src/Forms/Apply/ApplyFields.php:112
+#: build/admin.js:1
 msgid "Motivation"
 msgstr ""
 
@@ -1939,15 +2061,18 @@ msgstr ""
 
 #: src/Forms/Company/CompanyForm.php:188
 #: templates/account/company.php:44
+#: build/admin.js:1
 msgid "Company name"
 msgstr ""
 
 #: src/Forms/Company/CompanyForm.php:220
+#: build/admin.js:1
 msgid "Department"
 msgstr ""
 
 #: src/Forms/Company/CompanyForm.php:221
 #: templates/account/company.php:71
+#: build/admin.js:1
 msgid "Chamber of Commerce number"
 msgstr ""
 
@@ -1998,6 +2123,7 @@ msgid "{Jobs}"
 msgstr ""
 
 #: src/Frontend/Routes.php:81
+#: build/admin.js:1
 msgid "Profiles"
 msgstr ""
 
@@ -2051,6 +2177,7 @@ msgstr ""
 #: src/Widgets/LoginWidget.php:22
 #: src/Widgets/SearchWidget.php:21
 #: src/Widgets/TagsWidget.php:24
+#: build/admin.js:1
 #: build/blocks.js:1
 msgid "Title"
 msgstr ""
@@ -2148,11 +2275,13 @@ msgstr ""
 
 #: templates/account/company-jobs.php:14
 #: templates/jobs/item.php:66
+#: build/admin.js:1
 msgid "Start date"
 msgstr ""
 
 #: templates/account/company-jobs.php:14
 #: templates/jobs/item.php:72
+#: build/admin.js:1
 msgid "End date"
 msgstr ""
 
@@ -2193,6 +2322,7 @@ msgid "Save"
 msgstr ""
 
 #: templates/account/fields/grid.php:20
+#: build/admin.js:1
 msgid "Remove"
 msgstr ""
 
@@ -2214,6 +2344,7 @@ msgid "Your changes have been saved."
 msgstr ""
 
 #: templates/account/profile.php:46
+#: build/admin.js:1
 msgid "Save changes"
 msgstr ""
 
@@ -2304,6 +2435,7 @@ msgstr ""
 
 #: templates/jobs/detail.php:47
 #: templates/jobs/item.php:53
+#: build/admin.js:1
 msgid "Region"
 msgstr ""
 
@@ -2324,6 +2456,7 @@ msgid "Posted on"
 msgstr ""
 
 #: templates/jobs/item.php:78
+#: build/admin.js:1
 msgid "Hours"
 msgstr ""
 
@@ -2373,6 +2506,7 @@ msgid "No preference"
 msgstr ""
 
 #: templates/partials/pagination.php:23
+#: build/admin.js:1
 msgid "Pages"
 msgstr ""
 
@@ -2409,6 +2543,780 @@ msgstr ""
 #: wp-eazymatch.php:40
 #, php-format
 msgid "EazyMatch 8 needs PHP %1$s and WordPress %2$s or newer. This site runs PHP %3$s and WordPress %4$s. The plugin is not active."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Set up the connection with EazyMatch first; this screen needs data from EazyMatch."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Go to Connection"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Loading…"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Settings saved."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The settings could not be saved."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Saving…"
+msgstr ""
+
+#: build/admin.js:1
+msgid "— Select a page —"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Required"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Replace"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Choose image"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The connection with your EazyMatch environment and the general settings of the plugin."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Test connection"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Clear cache"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Your EazyMatch account"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Plugin version"
+msgstr ""
+
+#: build/admin.js:1
+msgid "API address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Usually https://api.eazymatch.cloud"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Instance name"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Key"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Secret"
+msgstr ""
+
+#: build/admin.js:1
+msgid "A secret is saved. Leave empty to keep it."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Not set yet."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Language"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Language of the texts on the website."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Dutch"
+msgstr ""
+
+#: build/admin.js:1
+msgid "English"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Company address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Used for vacancies without an address (Google for Jobs and job board feeds)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Two-letter code, for example NL."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Accounts"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Addresses on your website; these pages do not need to exist."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Candidate account"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: account"
+msgstr ""
+
+#: build/admin.js:1
+msgid "After logging out"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: logged-out (or / for the home page)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Company account"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: employer-account"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Look of the forms"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Own CSS and HTML options are under Styling."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Recruitment website theme"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Download the ready-made EazyMatch Recruitment theme: a modern vacancy website with a home page, search, overview, detail and application pages. Its setup assistant creates and links the EazyMatch pages."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Download theme (.zip)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Then install it via Appearance › Themes › Add New › Upload Theme."
+msgstr ""
+
+#: build/admin.js:1
+msgid "— Choose —"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Photo (address)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Media library"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Move up"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Move down"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Label"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Show only this part of the tree."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Whole tree"
+msgstr ""
+
+#: build/admin.js:1
+msgid "XML feed for Indeed. Direct employers still use this feed; the Job Sync API is for ATS partners only."
+msgstr ""
+
+#: build/admin.js:1
+msgid "XML feed for the Jooble aggregator."
+msgstr ""
+
+#: build/admin.js:1
+msgid "XML feed for Adzuna. Sign up as an advertiser with Adzuna."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Short vacancy feed for feed readers and automatic reposting."
+msgstr ""
+
+#: build/admin.js:1
+msgid "RSS (full)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Like RSS, but with the full text blocks."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Atom 1.0 feed, an alternative to RSS."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Machine-readable JSON list of published vacancies."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sitemap (XML)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "XML sitemap of the vacancy addresses for search engines."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Documentation"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Copied"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Copy"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Where vacancies appear on your website and what visitors see."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Addresses"
+msgstr ""
+
+#: build/admin.js:1
+msgid "These addresses are created by the plugin; a page with this name must not exist."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancy address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: vacancy-detail"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Search address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: search-vacancies"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Application address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: apply-vacancy"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Open application address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: open-application"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Your own WordPress pages with an EazyMatch block or shortcode. When set, these are used instead of the addresses above."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancy page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Page with [eazymatch view=\"job\"]"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Search results page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Page with [eazymatch view=\"jobpage\"]"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Application page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Page with [eazymatch view=\"apply\"]"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Thank-you page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Shown after a successful application."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Search results"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Company logos"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Publication date"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Results per page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancy heading"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Text before the vacancy title in the browser tab and search engines."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Message when nothing is found"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Do not show these match profile items"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Names or IDs, separated by commas."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Search form"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Characteristics visitors can filter on, each as its own list. Empty: all groups."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Characteristic group"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Add characteristic"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Applying"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Add applicants directly as candidates"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Off: applications arrive as web registrations for review."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Apply by email (address)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Text of the email button"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Message after applying"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Text blocks"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Rename the text blocks of a vacancy and choose where they appear."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Meta description"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Separate field, not a text block. By default only shown in the overview."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Overview (search results)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Filter"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Only show vacancies with these characteristics (nothing selected = all)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The contact person shown with a vacancy: the manager of that vacancy in EazyMatch."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Contact block"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Show the contact block with a vacancy"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Heading of the contact block"
+msgstr ""
+
+#. translators: %d: user id
+#: build/admin.js:1
+#, js-format
+msgid "User %d"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Display name"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Contact text"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Anonymised candidate profiles on your website, and the requests companies send for them."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Profile address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: cv"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: search-cv"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Only when logged in (companies)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Message without access"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Show photos"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Description in the results"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Profile heading"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Requests from companies"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Request address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For example: respond-cv"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Message after a request or registration"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Only show candidates with this status (nothing selected = all)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Which fields the application form and the company form ask for. Both forms are protected with ALTCHA (no Google keys needed) and a honeypot."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Application form"
+msgstr ""
+
+#: build/admin.js:1
+msgid "First name / last name (combined)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Address (combined)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Password (creates an account)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "\"How did you find us?\" options"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Options separated by commas. Empty: the question is not asked."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Warning when someone has already applied"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The privacy statement is under Privacy (GDPR)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Match profile questions"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Extra questions in the application form, from your match profile."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Question"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Shown as"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Drop-down list"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Checkboxes"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Add question"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Company form"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancy (position and document)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Company logo"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The privacy statement applicants agree to. {avg_name}, {avg_email} and {avg_phone} are replaced by the details below."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Responsible person"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Privacy statement"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Empty: the standard statement is used."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Text"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The tabs a logged-in candidate sees in their account. Each form is a tab; you choose the fields and their order."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Remove form"
+msgstr ""
+
+#: build/admin.js:1
+msgid "New form"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Title of the tab"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Add a field"
+msgstr ""
+
+#: build/admin.js:1
+msgid "— Choose a field —"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Form removed."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Remove this form? Candidates will no longer see this tab."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Fine-tune the look on top of the chosen form style (Connection › Look of the forms)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Content"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Remove HTML from vacancy and profile texts"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Shows the texts as plain paragraphs, without the formatting from EazyMatch."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Own CSS"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Loaded after the plugin styles. Tip: the design tokens (for example --emol-accent, --emol-radius, --emol-font) change everything at once."
+msgstr ""
+
+#: build/admin.js:1
+msgid "CSS"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sharing buttons, Google for Jobs and vacancy feeds."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sharing on the vacancy page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Visitors share a vacancy via the official share screens of LinkedIn, Facebook and X, plus WhatsApp, email and the share sheet of their device."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sharing buttons"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Google for Jobs"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Adds a JobPosting (JSON-LD) to the vacancy page so Google can include the vacancy in Google for Jobs. No Google account needed."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Structured data"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Feeds for job boards"
+msgstr ""
+
+#: build/admin.js:1
+msgid "SimplyHired, Trovit, Uitzendbureau.nl and the short-link feed have been removed; those programmes no longer exist. Their addresses now answer \"gone\" (410)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Own feeds"
+msgstr ""
+
+#: build/admin.js:1
+msgid "All [eazymatch] shortcodes. In the block editor you can use the EazyMatch blocks instead; they show the same content."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Attribute"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Value"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Default"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Explanation"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Text blocks of a vacancy"
+msgstr ""
+
+#: build/admin.js:1
+msgid "For the job-teaser-text attribute."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Settings for the EazyMatch Recruitment theme: primary colour and logo. They are kept when you switch themes."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Design"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Primary colour"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Used for buttons, links and the header of the theme, and as accent colour of the forms when your theme has no primary colour."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Logo"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The EazyMatch Recruitment theme is not active. Activate it under Appearance › Themes to use the page setup below; colour and logo are saved already."
 msgstr ""
 
 #: build/blocks.js:1
@@ -2449,10 +3357,6 @@ msgstr ""
 
 #: build/blocks.js:1
 msgid "Characteristic ID (the list could not be loaded)."
-msgstr ""
-
-#: build/blocks.js:1
-msgid "Settings"
 msgstr ""
 
 #: build/frontend.js:1

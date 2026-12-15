@@ -2,6 +2,7 @@
 //   languages/source/nl.json         gewone teksten (sleutel = Engelse brontekst)
 //   languages/source/legacy-nl.json  de oude EMOL_*-constanten (sleutel = "EMOL_KEY\u0004brontekst")
 // Daarna: wp i18n make-mo / make-json / make-php (zie package.json: npm run i18n).
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const pot = readFileSync('languages/wp-eazymatch.pot', 'utf8');
@@ -14,6 +15,7 @@ const quote = (text) => JSON.stringify(text).replace(/\\u0004/g, '\\004');
 const blocks = pot.split(/\n\n+/);
 const header = blocks.shift();
 const missing = [];
+const scripts = {}; // build/x.js => JED-berichten (zelf, omdat wp i18n make-json 'admin.js' verminkt)
 const out = [
 	header
 		.replace(/^# .*\n/gm, '')
@@ -43,6 +45,13 @@ for (const block of blocks) {
 	if (translation === undefined) {
 		missing.push(key);
 	}
+	for (const ref of comments.filter((c) => c.startsWith('#: ')).flatMap((c) => c.slice(3).split(' '))) {
+		const file = ref.replace(/:\d+$/, '');
+		if (file.startsWith('build/') && file.endsWith('.js') && translation !== undefined) {
+			scripts[file] ??= {};
+			scripts[file][key] = Array.isArray(translation) ? translation : [translation];
+		}
+	}
 	const entry = [...comments];
 	if (fields.msgctxt) {
 		entry.push(`msgctxt ${quote(fields.msgctxt)}`);
@@ -58,6 +67,19 @@ for (const block of blocks) {
 }
 
 writeFileSync('languages/wp-eazymatch-nl_NL.po', `${out.join('\n\n')}\n`);
+
+// Vertalingen voor de scripts: languages/wp-eazymatch-nl_NL-{md5(pad)}.json (wp_set_script_translations).
+for (const [file, messages] of Object.entries(scripts)) {
+	const hash = createHash('md5').update(file).digest('hex');
+	const json = {
+		'translation-revision-date': new Date().toISOString(),
+		generator: 'wp-eazymatch/tools/i18n.mjs',
+		source: file,
+		domain: 'messages',
+		locale_data: { messages: { '': { domain: 'messages', lang: 'nl_NL', 'plural-forms': 'nplurals=2; plural=(n != 1);' }, ...messages } },
+	};
+	writeFileSync(`languages/wp-eazymatch-nl_NL-${hash}.json`, JSON.stringify(json));
+}
 if (missing.length) {
 	console.error(`Ontbrekende vertalingen (${missing.length}):\n${missing.join('\n')}`);
 	process.exitCode = 1;
