@@ -1,1 +1,9 @@
 .idea
+/node_modules/
+/vendor/
+/test-results/
+/playwright-report/
+.phpunit.cache/
+.phpunit.result.cache
+.DS_Store
+.env
