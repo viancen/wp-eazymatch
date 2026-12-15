@@ -11,7 +11,7 @@ use EazyMatch\WordPress\View\View;
 
 defined('ABSPATH') || exit;
 ?>
-<article class="<?php echo View::classes(array_merge(['emol-job', 'emol-job-result-item', $item['parity']], $item['status_classes'])); ?>">
+<article class="<?php echo View::classes(array_merge(['emol-job', 'emol-job-result-item', $item['parity']], $item['status_classes'])); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>">
 	<?php if ($item['logo'] !== null) : ?>
 		<div class="emol-job__logo emol-job-result-logo">
 			<img src="<?php echo esc_url($item['logo'], ['http', 'https', 'data']); ?>" alt="" loading="lazy" decoding="async" />
@@ -27,7 +27,7 @@ defined('ABSPATH') || exit;
 			<?php foreach ($item['competences'] as $section) : ?>
 				<div class="emol-job-result-competence-row">
 					<div class="emol-job-result-competence-header"><?php echo esc_html($section['label']); ?></div>
-					<div class="<?php echo View::classes(['emol-job-result-competence-items', $section['items'] === [] ? 'emol-job-result-competence-empty' : null]); ?>">
+					<div class="<?php echo View::classes(['emol-job-result-competence-items', $section['items'] === [] ? 'emol-job-result-competence-empty' : null]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() escapet zelf ?>">
 						<?php echo esc_html($section['items'] === [] ? __('None', 'wp-eazymatch') : implode(', ', $section['items'])); ?>
 					</div>
 				</div>
@@ -36,7 +36,7 @@ defined('ABSPATH') || exit;
 	<?php endif; ?>
 
 	<?php if ($item['show_description']) : ?>
-		<p class="<?php echo View::classes(['emol-job__summary', 'eazymatch_job_body', $item['is_teaser'] ? 'eazymatch_job_body-teaser' : null]); ?>"><?php echo esc_html($item['description']); ?>&hellip;</p>
+		<p class="<?php echo View::classes(['emol-job__summary', 'eazymatch_job_body', $item['is_teaser'] ? 'eazymatch_job_body-teaser' : null]); ?>"><?php echo esc_html($item['description']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>&hellip;</p>
 	<?php endif; ?>
 
 	<?php foreach ($item['blocks'] as $block) : ?>

@@ -37,7 +37,7 @@ $value = $state->value($field->name);
 $rowClasses = ['emol-field', 'emol-field--' . $field->type, 'emol-apply-row', $field->width !== '' ? 'emol-field--' . $field->width : null, $error !== null ? 'emol-field--error' : null];
 ?>
 <?php if ($field->type === 'group') : ?>
-	<fieldset class="<?php echo View::classes(['emol-fieldset', 'emol-apply-row']); ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
+	<fieldset class="<?php echo View::classes(['emol-fieldset', 'emol-apply-row']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
 		<legend class="emol-field__label emol-label-wrapper"><?php echo esc_html($field->label); ?></legend>
 		<div class="emol-fieldset__fields emol-input-wrapper">
 			<?php foreach ($field->children as $child) : ?>
@@ -46,12 +46,12 @@ $rowClasses = ['emol-field', 'emol-field--' . $field->type, 'emol-apply-row', $f
 		</div>
 	</fieldset>
 <?php elseif ($field->type === 'display') : ?>
-	<div class="<?php echo View::classes(['emol-field', 'emol-field--display', 'emol-label-row']); ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
+	<div class="<?php echo View::classes(['emol-field', 'emol-field--display', 'emol-label-row']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
 		<?php if ($field->label !== '') : ?><span class="emol-field__label emol-label-wrapper"><?php echo esc_html($field->label); ?></span><?php endif; ?>
 		<div class="emol-field__control emol-input-wrapper"><?php echo wp_kses_post($field->html); ?></div>
 	</div>
 <?php elseif (in_array($field->type, ['radios', 'checkboxes', 'date'], true)) : ?>
-	<fieldset class="<?php echo View::classes(array_merge($rowClasses, ['emol-fieldset'])); ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?> <?php echo $describedBy !== [] ? 'aria-describedby="' . esc_attr(implode(' ', $describedBy)) . '"' : ''; ?>>
+	<fieldset class="<?php echo View::classes(array_merge($rowClasses, ['emol-fieldset'])); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?> <?php echo $describedBy !== [] ? 'aria-describedby="' . esc_attr(implode(' ', $describedBy)) . '"' : ''; ?>>
 		<legend class="emol-field__label emol-label-wrapper"><?php echo esc_html($field->label); ?><?php echo $requiredMark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></legend>
 		<?php if ($field->help !== '') : ?><p class="emol-field__help" id="<?php echo esc_attr($id . '-help'); ?>"><?php echo esc_html($field->help); ?></p><?php endif; ?>
 		<?php if ($error !== null) : ?><p class="emol-field__error emol-error-label" id="<?php echo esc_attr($id . '-error'); ?>"><?php echo esc_html($error); ?></p><?php endif; ?>
@@ -86,7 +86,7 @@ $rowClasses = ['emol-field', 'emol-field--' . $field->type, 'emol-apply-row', $f
 		</div>
 	</fieldset>
 <?php elseif ($field->type === 'consent') : ?>
-	<div class="<?php echo View::classes($rowClasses); ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
+	<div class="<?php echo View::classes($rowClasses); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
 		<div class="emol-field__control emol-input-wrapper emol-choice">
 			<input class="emol-choice__input" type="checkbox" value="on" <?php echo $common(['class' => 'emol-checkbox-input']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php checked(! empty($value)); ?> />
 			<label class="emol-choice__label" for="<?php echo esc_attr($id); ?>"><?php echo esc_html($field->label); ?><?php echo $requiredMark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
@@ -100,7 +100,7 @@ $rowClasses = ['emol-field', 'emol-field--' . $field->type, 'emol-apply-row', $f
 		<?php if ($error !== null) : ?><p class="emol-field__error emol-error-label" id="<?php echo esc_attr($id . '-error'); ?>"><?php echo esc_html($error); ?></p><?php endif; ?>
 	</div>
 <?php else : ?>
-	<div class="<?php echo View::classes($rowClasses); ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
+	<div class="<?php echo View::classes($rowClasses); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>" <?php echo $field->row !== '' ? 'id="' . esc_attr($field->row) . '"' : ''; ?>>
 		<label class="emol-field__label emol-label-wrapper" for="<?php echo esc_attr($id); ?>"><?php echo esc_html($field->label); ?><?php echo $requiredMark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
 		<?php if ($field->help !== '') : ?><p class="emol-field__help" id="<?php echo esc_attr($id . '-help'); ?>"><?php echo esc_html($field->help); ?></p><?php endif; ?>
 		<div class="emol-field__control emol-input-wrapper">

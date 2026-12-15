@@ -19,7 +19,9 @@ class ApiCache
     public const DEFAULT_TTL = 5 * MINUTE_IN_SECONDS;
     private const VERSION_OPTION = 'emol_cache_version';
 
-    public function __construct(private readonly Client $client) {}
+    public function __construct(private readonly Client $client)
+    {
+    }
 
     /**
      * @param list<mixed> $arguments

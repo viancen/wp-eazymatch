@@ -27,7 +27,8 @@ final class JobFilter
         public array $province = [],
         public array $competence = [],
         public array $status = [],
-    ) {}
+    ) {
+    }
 
     public static function default(): self
     {

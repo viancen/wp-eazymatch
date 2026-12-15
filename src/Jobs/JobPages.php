@@ -21,7 +21,9 @@ final class JobPages
     /** Vacaturedetail per id, zodat titel, metabeschrijving en inhoud één keer opgehaald worden. @var array<int, array<string, mixed>> */
     private array $details = [];
 
-    public function __construct(private readonly JobRepository $jobs) {}
+    public function __construct(private readonly JobRepository $jobs)
+    {
+    }
 
     /**
      * [eazymatch view="jobs"]: `limit`, `competences`, `job-teaser-text`.

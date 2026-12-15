@@ -21,7 +21,9 @@ final class CandidatePages
 {
     public const CRITERIA = ['competence', 'free', 'location'];
 
-    public function __construct(private readonly CandidateRepository $candidates, private readonly VisitorSession $session) {}
+    public function __construct(private readonly CandidateRepository $candidates, private readonly VisitorSession $session)
+    {
+    }
 
     public function compactList(): string
     {

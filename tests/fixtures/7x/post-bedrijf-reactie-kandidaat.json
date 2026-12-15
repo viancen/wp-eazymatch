@@ -1,0 +1,82 @@
+[
+ {
+  "svc": "tool",
+  "op": "getAddressByZipcode",
+  "args": [
+   "3511AB"
+  ],
+  "ok": true,
+  "err": null
+ },
+ {
+  "svc": "company",
+  "op": "subscription",
+  "args": [
+   {
+    "id": null,
+    "name": "Testbedrijf BV",
+    "profile": "",
+    "companysize_id": "",
+    "branche_id": "",
+    "coc": "12345678",
+    "Addresses": [
+     {
+      "id": -32794,
+      "addresstype_id": null,
+      "province_id": 1,
+      "country_id": 1,
+      "region_id": null,
+      "street": "Oudegracht",
+      "housenumber": "1",
+      "extension": "",
+      "zipcode": "3511AB",
+      "city": "Utrecht"
+     }
+    ],
+    "Emailaddresses": [
+     {
+      "id": -47404,
+      "emailtype_id": null,
+      "email": "kees2@example.invalid"
+     }
+    ],
+    "Phonenumbers": [
+     {
+      "id": -10782,
+      "phonenumbertype_id": null,
+      "phonenumber": "0301234567"
+     }
+    ],
+    "preferedaddres_id": -32794,
+    "preferedemailaddress_id": -47404,
+    "preferedphonenumber_id": -10782,
+    "Contact": {
+     "id": null,
+     "department": "HR",
+     "Person": {
+      "id": null,
+      "firstname": "Kees",
+      "lastname": "Klant",
+      "middlename": "",
+      "birthdate": null,
+      "username": "kees2@example.invalid",
+      "password": "",
+      "gender": "m"
+     }
+    },
+    "Job": {
+     "name": "Teamleider zorg",
+     "document": []
+    },
+    "Application": {
+     "job_id": null,
+     "applicant_id": "3",
+     "motivation": "Wij zoeken iemand.",
+     "url": "127.0.0.1:8080"
+    }
+   }
+  ],
+  "ok": true,
+  "err": null
+ }
+]

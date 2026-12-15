@@ -25,7 +25,9 @@ final class CompanyAccount
 {
     private const MUTATION = 'company-update-naw';
 
-    public function __construct(private readonly Login $login) {}
+    public function __construct(private readonly Login $login)
+    {
+    }
 
     public function handle(string $action): Response
     {

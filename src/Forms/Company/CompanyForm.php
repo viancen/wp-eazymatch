@@ -33,7 +33,7 @@ final class CompanyForm
 
     public function render(int $applicantId, ?FormState $state = null): string
     {
-        $segments = array_filter(explode('/', (string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH)));
+        $segments = array_filter(explode('/', (string) wp_parse_url(sanitize_text_field(wp_unslash((string) ($_SERVER['REQUEST_URI'] ?? ''))), PHP_URL_PATH)));
         if (in_array('success', $segments, true)) {
             return View::render('forms/message', ['type' => 'success', 'message' => Options::string('emol_react_success') ?: __('Thank you for your registration.', 'wp-eazymatch')]);
         }

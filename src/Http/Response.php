@@ -21,7 +21,8 @@ final class Response
         public readonly array $headers = [],
         public readonly bool $private = false,
         public readonly string $canonical = '',
-    ) {}
+    ) {
+    }
 
     /**
      * Een pagina in het thema. `private` voor inhoud van een ingelogde bezoeker of met formulierstatus:

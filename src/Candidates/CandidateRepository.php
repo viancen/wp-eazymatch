@@ -12,7 +12,9 @@ use EazyMatch\WordPress\Cache\ApiCache;
 /** Gepubliceerde kandidaten (cv-database) uit Core. Aanroepen gelijk aan 7.x. */
 final class CandidateRepository
 {
-    public function __construct(private readonly Client $client, private readonly ApiCache $cache) {}
+    public function __construct(private readonly Client $client, private readonly ApiCache $cache)
+    {
+    }
 
     /** @return list<array<string, mixed>> */
     public function published(int|string $limit): array

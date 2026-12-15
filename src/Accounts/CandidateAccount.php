@@ -16,7 +16,9 @@ use EazyMatch\WordPress\View\View;
  */
 final class CandidateAccount
 {
-    public function __construct(private readonly Login $login, private readonly AccountForms $forms) {}
+    public function __construct(private readonly Login $login, private readonly AccountForms $forms)
+    {
+    }
 
     public function handle(string $action): Response
     {

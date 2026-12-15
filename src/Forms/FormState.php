@@ -11,7 +11,9 @@ final class FormState
      * @param array<string, mixed>  $values naam => waarde
      * @param array<string, string> $errors veldnaam (of '_form') => melding
      */
-    public function __construct(public array $values = [], public array $errors = []) {}
+    public function __construct(public array $values = [], public array $errors = [])
+    {
+    }
 
     public function value(string $name, mixed $default = ''): mixed
     {

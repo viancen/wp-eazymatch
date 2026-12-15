@@ -10,7 +10,9 @@ namespace EazyMatch\WordPress\Api;
  */
 final class ServiceProxy
 {
-    public function __construct(private readonly Client $client, private readonly string $service) {}
+    public function __construct(private readonly Client $client, private readonly string $service)
+    {
+    }
 
     /** @param list<mixed> $arguments */
     public function __call(string $method, array $arguments): mixed

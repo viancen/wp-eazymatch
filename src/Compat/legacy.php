@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Functies en klassen uit 7.x die thema's of eigen code van klanten kunnen gebruiken. Ze werken nog, maar
  * zijn verouderd; nieuwe code gebruikt de klassen in `src/`.

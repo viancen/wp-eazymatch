@@ -44,7 +44,9 @@ final class Router
     private string $action = '';
     private string $parameters = '';
 
-    public function __construct(private readonly VirtualPage $page) {}
+    public function __construct(private readonly VirtualPage $page)
+    {
+    }
 
     /** @param callable(string $action, string $parameters): Response $handler */
     public function on(string $route, callable $handler): void

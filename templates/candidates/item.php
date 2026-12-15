@@ -9,7 +9,7 @@ use EazyMatch\WordPress\View\View;
 
 defined('ABSPATH') || exit;
 ?>
-<article class="<?php echo View::classes(['emol-cv', 'emol-cv-result-item', $item['parity']]); ?>">
+<article class="<?php echo View::classes(['emol-cv', 'emol-cv-result-item', $item['parity']]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>">
 	<?php if ($item['picture'] !== null) : ?>
 		<div class="emol-cv__picture emol-cv-result-picture"><a href="<?php echo esc_url($item['url']); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url($item['picture'], ['http', 'https', 'data']); ?>" alt="" loading="lazy" decoding="async" /></a></div>
 	<?php endif; ?>

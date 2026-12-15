@@ -35,7 +35,9 @@ class Terms
     /** @var array<string, array<string, string>>|null */
     private ?array $arguments = null;
 
-    public function __construct(private readonly ApiCache $cache, private readonly Locale $locale) {}
+    public function __construct(private readonly ApiCache $cache, private readonly Locale $locale)
+    {
+    }
 
     /** Vervangt de plaatshouders `{job}`, `{Jobs}`, `{job_article}` enz. in een (vertaalde) tekst. */
     public function format(string $text): string

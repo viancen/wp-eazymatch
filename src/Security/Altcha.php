@@ -87,7 +87,7 @@ final class Altcha
 
     public function verifyRequest(): bool
     {
-        return $this->verify(is_string($_POST['altcha'] ?? null) ? (string) $_POST['altcha'] : ''); // phpcs:ignore WordPress.Security.NonceVerification -- ALTCHA is de controle
+        return $this->verify(is_string($_POST['altcha'] ?? null) ? sanitize_text_field(wp_unslash($_POST['altcha'])) : ''); // phpcs:ignore WordPress.Security.NonceVerification -- ALTCHA is zelf de controle
     }
 
     public function challengeUrl(): string

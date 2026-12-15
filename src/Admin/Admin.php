@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace EazyMatch\WordPress\Admin;
 
-
 /**
  * Het beheer: één React-app (WordPress-componenten) met een scherm per menu-item. De menu-slugs zijn die
  * van 7.x (`emol-admin`, `emol-job` …), zodat bladwijzers en links blijven werken.
@@ -47,7 +46,7 @@ final class Admin
 
     public function render(): void
     {
-        $slug = sanitize_key((string) ($_GET['page'] ?? 'emol-admin')); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $slug = sanitize_key(wp_unslash((string) ($_GET['page'] ?? 'emol-admin'))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen welk scherm
         $screen = self::SCREENS[$slug] ?? 'global';
         printf('<div class="wrap eazymatch-admin-wrap"><div id="eazymatch-admin" data-screen="%s"></div>', esc_attr($screen));
         // De pagina-installatie van het meegeleverde thema (een eigen formulier van het thema).
@@ -61,7 +60,7 @@ final class Admin
 
     public function assets(string $hook): void
     {
-        if (! str_starts_with((string) ($_GET['page'] ?? ''), 'emol-')) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (! str_starts_with(sanitize_key(wp_unslash((string) ($_GET['page'] ?? ''))), 'emol-')) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen welk scherm
             return;
         }
         $asset = is_readable(EMOL_DIR . '/build/admin.asset.php') ? require EMOL_DIR . '/build/admin.asset.php' : ['dependencies' => [], 'version' => EMOL_VERSION];

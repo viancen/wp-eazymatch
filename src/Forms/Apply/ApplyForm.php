@@ -41,7 +41,7 @@ final class ApplyForm
             return View::render('jobs/not-found', ['search_url' => Urls::jobSearch(), 'message' => Options::string('emol_job_offline')]);
         }
 
-        $segments = array_filter(explode('/', (string) wp_parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH)));
+        $segments = array_filter(explode('/', (string) wp_parse_url(sanitize_text_field(wp_unslash((string) ($_SERVER['REQUEST_URI'] ?? ''))), PHP_URL_PATH)));
         if (in_array('success', $segments, true)) {
             return View::render('forms/message', ['type' => 'success', 'message' => Options::string('emol_apply_success') ?: __('Thank you for your application.', 'wp-eazymatch')]);
         }

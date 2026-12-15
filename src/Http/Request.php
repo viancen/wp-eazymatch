@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace EazyMatch\WordPress\Http;
 
+// phpcs:disable WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput -- dit is de centrale, opgeschoonde toegang;
+// de publieke formulieren zijn beschermd met ALTCHA, een honeypot en (ingelogd) een sessiegebonden FormToken: WordPress-nonces
+// werken niet voor anonieme bezoekers op gecachete pagina's.
+
 /** Opgeschoonde toegang tot GET, POST en bestanden. Alle waarden komen zonder magic quotes terug. */
 final class Request
 {

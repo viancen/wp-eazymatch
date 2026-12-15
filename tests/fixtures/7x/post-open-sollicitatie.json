@@ -1,0 +1,120 @@
+[
+ {
+  "svc": "tool",
+  "op": "getAddressByZipcode",
+  "args": [
+   "1234AB"
+  ],
+  "ok": true,
+  "err": null
+ },
+ {
+  "svc": "applicant",
+  "op": "subscription",
+  "args": [
+   {
+    "Applicant": {
+     "id": null,
+     "intakedate": "20261215",
+     "availablefrom": "20261215",
+     "availableto": null,
+     "title": "Verpleegkundige",
+     "healthcarereference": "",
+     "linkedinrequesttoken": "",
+     "contactvia": "Website",
+     "maritalstatus_id": "",
+     "searchlocation": "Utrecht",
+     "salary": "3500",
+     "availablehours": "32",
+     "Person": {
+      "id": null,
+      "managercompany_id": "",
+      "nationality_id": "",
+      "firstname": "Fleur",
+      "lastname": "Testen",
+      "middlename": "van",
+      "birthdate": "19900403",
+      "username": "open@example.invalid",
+      "ssn": "",
+      "password": "",
+      "gender": "f",
+      "Addresses": [
+       {
+        "id": -50589,
+        "addresstype_id": null,
+        "province_id": null,
+        "country_id": null,
+        "region_id": null,
+        "street": null,
+        "housenumber": "12",
+        "extension": "a",
+        "zipcode": null,
+        "city": null
+       }
+      ],
+      "Preferedaddress": {
+       "id": -50589,
+       "addresstype_id": null,
+       "province_id": null,
+       "country_id": null,
+       "region_id": null,
+       "street": null,
+       "housenumber": "12",
+       "extension": "a",
+       "zipcode": null,
+       "city": null
+      },
+      "Emailaddresses": [
+       {
+        "id": -48155,
+        "emailtype_id": null,
+        "email": "open@example.invalid"
+       }
+      ],
+      "Preferedemailaddress": {
+       "id": -48155,
+       "emailtype_id": null,
+       "email": "open@example.invalid"
+      },
+      "Phonenumbers": [
+       {
+        "id": -55977,
+        "phonenumbertype_id": null,
+        "phonenumber": "0612345678"
+       },
+       {
+        "id": -94238,
+        "phonenumbertype_id": null,
+        "phonenumber": "0201234567"
+       }
+      ],
+      "Preferedphonenumber": {
+       "id": -55977,
+       "phonenumbertype_id": null,
+       "phonenumber": "0612345678"
+      },
+      "Identifications": [],
+      "Bankaccounts": []
+     }
+    },
+    "Profile": {
+     "Condition": [],
+     "Skill": [],
+     "Onlineprofile": [],
+     "Experience": [],
+     "Schooling": [],
+     "Competence": []
+    },
+    "Documents": null,
+    "Application": {
+     "job_id": "",
+     "motivation": "Ik wil graag reageren.<br />\r\nTweede regel.<br /><br />(127.0.0.1:8080)",
+     "url": "127.0.0.1:8080"
+    },
+    "processDirectly": false
+   }
+  ],
+  "ok": true,
+  "err": null
+ }
+]

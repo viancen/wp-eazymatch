@@ -1,0 +1,33 @@
+# PHPUnit tegen PHP 8.2 (minimum) en 8.5, met MariaDB. Vanuit de map van de plugin:
+#   docker compose -f tests/docker-compose.yml run --rm php82
+#   docker compose -f tests/docker-compose.yml run --rm php85
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: wp_tests
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  php82: &php
+    image: wordpress:php8.2-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /plugin
+    volumes:
+      - ..:/plugin
+    environment:
+      WP_CORE_DIR: /usr/src/wordpress
+      WP_TESTS_DB_HOST: db
+      WP_TESTS_DB_USER: root
+      WP_TESTS_DB_PASSWORD: root
+      WP_TESTS_DB_NAME: wp_tests
+    entrypoint: ["vendor/bin/phpunit"]
+
+  php85:
+    <<: *php
+    image: wordpress:php8.5-apache

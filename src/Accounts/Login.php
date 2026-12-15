@@ -91,6 +91,6 @@ final class Login
 
     private function attemptKey(): string
     {
-        return 'emol_login_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+        return 'emol_login_' . md5(sanitize_text_field(wp_unslash((string) ($_SERVER['REMOTE_ADDR'] ?? ''))));
     }
 }

@@ -22,8 +22,8 @@ $apply = static function (string $position) use ($job): void {
 	<?php
 };
 ?>
-<article id="emol-job-container" class="<?php echo View::classes(array_merge(['emol', 'emol-job-detail', 'emol-job-details-page'], $job['status_classes'])); ?>">
-	<div class="<?php echo View::classes($job['status_sub_classes']); ?>" aria-hidden="true"></div>
+<article id="emol-job-container" class="<?php echo View::classes(array_merge(['emol', 'emol-job-detail', 'emol-job-details-page'], $job['status_classes'])); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>">
+	<div class="<?php echo View::classes($job['status_sub_classes']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- View::classes() en esc_attr() escapen zelf ?>" aria-hidden="true"></div>
 	<h2 class="emol-job-detail__title emol-job-heading emol-job-title"><?php echo esc_html($job['name']); ?></h2>
 
 	<div id="emol-job-body" class="emol-job-detail__body">

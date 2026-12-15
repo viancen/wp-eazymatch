@@ -26,7 +26,8 @@ class Client
     public function __construct(
         private readonly Transport $transport,
         private readonly VisitorSession $session,
-    ) {}
+    ) {
+    }
 
     public function isConfigured(): bool
     {

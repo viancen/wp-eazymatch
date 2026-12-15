@@ -14,7 +14,9 @@ final class Lists
     /** @var array<string, mixed>|null */
     private ?array $all = null;
 
-    public function __construct(private readonly ApiCache $cache) {}
+    public function __construct(private readonly ApiCache $cache)
+    {
+    }
 
     /** @return list<array<string, mixed>> */
     public function get(string $name): array

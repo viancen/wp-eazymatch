@@ -23,7 +23,9 @@ final class Plugin
     /** @var array<string, object> */
     private array $services = [];
 
-    private function __construct(public readonly string $file) {}
+    private function __construct(public readonly string $file)
+    {
+    }
 
     public static function boot(string $file): void
     {

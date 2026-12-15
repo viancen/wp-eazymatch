@@ -1,0 +1,91 @@
+[
+ {
+  "svc": "tool",
+  "op": "getAddressByZipcode",
+  "args": [
+   "3511AB"
+  ],
+  "ok": true,
+  "err": null
+ },
+ {
+  "svc": "company",
+  "op": "subscription",
+  "args": [
+   {
+    "id": null,
+    "name": "Testbedrijf BV",
+    "profile": "",
+    "companysize_id": "",
+    "branche_id": "",
+    "coc": "12345678",
+    "Logo": {
+     "name": "logo.png",
+     "type": "image/png",
+     "content": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    },
+    "Addresses": [
+     {
+      "id": -23946,
+      "addresstype_id": null,
+      "province_id": 1,
+      "country_id": 1,
+      "region_id": null,
+      "street": "Oudegracht",
+      "housenumber": "1",
+      "extension": "",
+      "zipcode": "3511AB",
+      "city": "Utrecht"
+     }
+    ],
+    "Emailaddresses": [
+     {
+      "id": -25069,
+      "emailtype_id": null,
+      "email": "kees@example.invalid"
+     }
+    ],
+    "Phonenumbers": [
+     {
+      "id": -34919,
+      "phonenumbertype_id": null,
+      "phonenumber": "0301234567"
+     }
+    ],
+    "preferedaddres_id": -23946,
+    "preferedemailaddress_id": -25069,
+    "preferedphonenumber_id": -34919,
+    "Contact": {
+     "id": null,
+     "department": "HR",
+     "Person": {
+      "id": null,
+      "firstname": "Kees",
+      "lastname": "Klant",
+      "middlename": "",
+      "birthdate": null,
+      "username": "kees@example.invalid",
+      "password": "",
+      "gender": "m"
+     }
+    },
+    "Job": {
+     "name": "Teamleider zorg",
+     "document": {
+      "name": "vacature.pdf",
+      "content": "JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK",
+      "type": "application/pdf"
+     }
+    },
+    "Application": {
+     "job_id": null,
+     "applicant_id": "0",
+     "motivation": "Wij zoeken iemand.",
+     "url": "127.0.0.1:8080"
+    }
+   }
+  ],
+  "ok": true,
+  "err": null
+ }
+]

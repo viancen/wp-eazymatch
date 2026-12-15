@@ -20,7 +20,9 @@ final class Batch
     /** @var list<array{class: string, method: string, arguments: list<mixed>}> */
     private array $calls = [];
 
-    public function __construct(private readonly Client $client) {}
+    public function __construct(private readonly Client $client)
+    {
+    }
 
     /** @param list<mixed> $arguments @return int de index van het antwoord */
     public function add(string $service, string $method, array $arguments = []): int

@@ -13,7 +13,9 @@ use EazyMatch\WordPress\Settings\Options;
 /** Gepubliceerde vacatures uit Core, met korte cache. Alle aanroepen en argumenten zijn die van 7.x. */
 final class JobRepository
 {
-    public function __construct(private readonly Client $client, private readonly ApiCache $cache) {}
+    public function __construct(private readonly Client $client, private readonly ApiCache $cache)
+    {
+    }
 
     /**
      * `job.getPublished(limit, filter)` voor de compacte lijst.

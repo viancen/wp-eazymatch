@@ -32,7 +32,8 @@ final class Field
         public readonly string $placeholder = '',
         public readonly string $html = '',
         public readonly string $width = '',
-    ) {}
+    ) {
+    }
 
     public function id(): string
     {

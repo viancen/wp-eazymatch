@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Publieke hulpfuncties van de plugin, voor templates en thema's.
  */

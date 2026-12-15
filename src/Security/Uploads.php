@@ -48,8 +48,8 @@ final class Uploads
 
     public static function present(string $field): bool
     {
-        return isset($_FILES[$field]['tmp_name']) && is_string($_FILES[$field]['tmp_name']) && $_FILES[$field]['tmp_name'] !== '' // phpcs:ignore WordPress.Security.NonceVerification
-            && (int) ($_FILES[$field]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+        return isset($_FILES[$field]['tmp_name']) && is_string($_FILES[$field]['tmp_name']) && $_FILES[$field]['tmp_name'] !== '' // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput -- alleen controle of er een bestand is
+            && (int) ($_FILES[$field]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
     }
 
     /**
@@ -57,7 +57,7 @@ final class Uploads
      */
     public static function read(string $field, string $kind): array|string
     {
-        $file = $_FILES[$field] ?? null; // phpcs:ignore WordPress.Security.NonceVerification
+        $file = $_FILES[$field] ?? null; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput -- naam via sanitize_file_name, inhoud via finfo gecontroleerd
         if (! is_array($file) || ! isset($file['tmp_name'], $file['name'])) {
             return __('The file could not be uploaded.', 'wp-eazymatch');
         }
@@ -81,7 +81,7 @@ final class Uploads
             return sprintf(__('This file type is not allowed. Allowed: %s.', 'wp-eazymatch'), implode(', ', array_unique(array_keys($allowed))));
         }
 
-        $content = file_get_contents((string) $file['tmp_name']);
+        $content = file_get_contents((string) $file['tmp_name']); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokaal tijdelijk uploadbestand
         if ($content === false) {
             return __('The file could not be uploaded.', 'wp-eazymatch');
         }

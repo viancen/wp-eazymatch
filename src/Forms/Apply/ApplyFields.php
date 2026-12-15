@@ -15,7 +15,9 @@ use EazyMatch\WordPress\Settings\Options;
  */
 final class ApplyFields
 {
-    public function __construct(private readonly Lists $lists) {}
+    public function __construct(private readonly Lists $lists)
+    {
+    }
 
     /** Velden voor een anonieme sollicitant. @return list<Field> */
     public function anonymous(): array
