@@ -1,6 +1,6 @@
 /* Harbor: strak en koel, met een duidelijke focus. */
 @layer eazymatch {
-	.emol-form-theme-harbor .emol {
+	:is(.emol-form-theme-harbor, .editor-styles-wrapper) .emol {
 		--emol-font: ui-sans-serif, "Segoe UI", system-ui, sans-serif;
 		--emol-text: #16323a;
 		--emol-muted: #5b7178;
@@ -19,10 +19,10 @@
 		--emol-ring: 0 0 0 2px #1f7a6c;
 	}
 
-	.emol-form-theme-harbor .emol.emol-form,
-	.emol-form-theme-harbor .emol.emol-account,
-	.emol-form-theme-harbor .emol.emol-search,
-	.emol-form-theme-harbor .emol.emol-login {
+	:is(.emol-form-theme-harbor, .editor-styles-wrapper) .emol.emol-form,
+	:is(.emol-form-theme-harbor, .editor-styles-wrapper) .emol.emol-account,
+	:is(.emol-form-theme-harbor, .editor-styles-wrapper) .emol.emol-search,
+	:is(.emol-form-theme-harbor, .editor-styles-wrapper) .emol.emol-login {
 		--emol-surface: #e8eef0;
 		--emol-pad: 1.25rem 1.3rem 1.4rem;
 		--emol-shell-border: 1px solid #c5d0d4;

@@ -39,7 +39,7 @@ for (const block of blocks) {
 		}
 	}
 	const key = fields.msgctxt ? `${fields.msgctxt}\u0004${fields.msgid}` : fields.msgid;
-	const translation = fields.msgctxt ? legacy[key] : nl[key];
+	const translation = fields.msgctxt?.startsWith('EMOL_') ? legacy[key] : nl[key];
 	if (translation === undefined) {
 		missing.push(key);
 	}

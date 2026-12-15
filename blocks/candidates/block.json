@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eazymatch/candidates",
+	"title": "Candidate profiles",
+	"category": "eazymatch",
+	"icon": "groups",
+	"description": "Compact list of anonymised candidate profiles.",
+	"keywords": [
+		"eazymatch",
+		"recruitment"
+	],
+	"textdomain": "wp-eazymatch",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"editorScript": "eazymatch-blocks",
+	"style": "eazymatch"
+}

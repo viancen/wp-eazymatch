@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T19:30:32+00:00\n"
+"POT-Creation-Date: 2026-12-15T19:32:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-eazymatch\n"
@@ -2052,17 +2052,20 @@ msgstr "Profielen uit de cv-database met één kenmerk."
 #: src/Widgets/LoginWidget.php:22
 #: src/Widgets/SearchWidget.php:21
 #: src/Widgets/TagsWidget.php:24
+#: build/blocks.js:1
 msgid "Title"
 msgstr "Titel"
 
 #: src/Widgets/CandidatesByTypeWidget.php:25
 #: src/Widgets/JobsByTypeWidget.php:27
+#: build/blocks.js:1
 msgid "Characteristic"
 msgstr "Kenmerk"
 
 #: src/Widgets/CandidatesByTypeWidget.php:26
 #: src/Widgets/JobsByTypeWidget.php:29
 #: src/Widgets/LatestJobsWidget.php:27
+#: build/blocks.js:1
 msgid "Show description"
 msgstr "Omschrijving tonen"
 
@@ -2076,6 +2079,7 @@ msgstr "Vacatures met één kenmerk."
 
 #: src/Widgets/JobsByTypeWidget.php:28
 #: src/Widgets/LatestJobsWidget.php:26
+#: build/blocks.js:1
 msgid "Number of items"
 msgstr "Aantal items"
 
@@ -2104,10 +2108,12 @@ msgid "Search form for vacancies."
 msgstr "Zoekformulier voor vacatures."
 
 #: src/Widgets/SearchWidget.php:22
+#: build/blocks.js:1
 msgid "Button text"
 msgstr "Tekst van de knop"
 
 #: src/Widgets/SearchWidget.php:23
+#: build/blocks.js:1
 msgid "Text of the reset link"
 msgstr "Tekst van de link om alles te tonen"
 
@@ -2120,10 +2126,12 @@ msgid "Competences of the published vacancies as search links."
 msgstr "Kenmerken van de gepubliceerde vacatures als zoeklinks."
 
 #: src/Widgets/TagsWidget.php:25
+#: build/blocks.js:1
 msgid "Text before each tag"
 msgstr "Tekst voor elke tag"
 
 #: src/Widgets/TagsWidget.php:26
+#: build/blocks.js:1
 msgid "Tags per group"
 msgstr "Tags per groep"
 
@@ -2404,6 +2412,50 @@ msgstr "Ingelogd als"
 msgid "EazyMatch 8 needs PHP %1$s and WordPress %2$s or newer. This site runs PHP %3$s and WordPress %4$s. The plugin is not active."
 msgstr "EazyMatch 8 heeft PHP %1$s en WordPress %2$s of nieuwer nodig. Deze site draait PHP %3$s en WordPress %4$s. De plugin is niet actief."
 
+#: build/blocks.js:1
+msgid "Number of vacancies"
+msgstr "Aantal vacatures"
+
+#: build/blocks.js:1
+msgid "0 = the number set under Vacancies."
+msgstr "0 = het aantal dat onder Vacatures is ingesteld."
+
+#: build/blocks.js:1
+msgid "Characteristic IDs"
+msgstr "Kenmerk-id's"
+
+#: build/blocks.js:1
+msgid "Comma-separated, for example 31,152."
+msgstr "Kommagescheiden, bijvoorbeeld 31,152."
+
+#: build/blocks.js:1
+msgid "Text block for the summary"
+msgstr "Tekstblok voor de korte tekst"
+
+#: build/blocks.js:1
+msgid "ID or title of a vacancy text block."
+msgstr "Id of titel van een tekstblok van de vacature."
+
+#: build/blocks.js:1
+msgid "Empty: no link."
+msgstr "Leeg: geen link."
+
+#: build/blocks.js:1
+msgid "Candidate ID"
+msgstr "Kandidaat-id"
+
+#: build/blocks.js:1
+msgid "Optional; normally the candidate comes from the URL."
+msgstr "Optioneel; normaal komt de kandidaat uit de URL."
+
+#: build/blocks.js:1
+msgid "Characteristic ID (the list could not be loaded)."
+msgstr "Kenmerk-id (de lijst kon niet worden geladen)."
+
+#: build/blocks.js:1
+msgid "Settings"
+msgstr "Instellingen"
+
 #: build/frontend.js:1
 msgid "This is not a valid email address"
 msgstr "Dit is een ongeldig e-mailadres"
@@ -2415,3 +2467,155 @@ msgstr "Dit veld is niet of niet goed ingevuld"
 #: build/frontend.js:1
 msgid "Are you sure you want to remove this line?"
 msgstr "Weet u zeker dat u deze regel wilt verwijderen?"
+
+#: blocks/apply-form/block.json
+msgctxt "block title"
+msgid "Application form"
+msgstr "Sollicitatieformulier"
+
+#: blocks/apply-form/block.json
+msgctxt "block description"
+msgid "Application form for a vacancy (from the URL) or an open application."
+msgstr "Sollicitatieformulier voor een vacature (uit de URL) of een open sollicitatie."
+
+#: blocks/apply-form/block.json
+#: blocks/candidates-by-type/block.json
+#: blocks/candidates/block.json
+#: blocks/company-form/block.json
+#: blocks/job-detail/block.json
+#: blocks/job-results/block.json
+#: blocks/job-search/block.json
+#: blocks/jobs-by-type/block.json
+#: blocks/jobs/block.json
+#: blocks/latest-jobs/block.json
+#: blocks/login/block.json
+#: blocks/tags/block.json
+msgctxt "block keyword"
+msgid "eazymatch"
+msgstr "eazymatch"
+
+#: blocks/apply-form/block.json
+#: blocks/candidates-by-type/block.json
+#: blocks/candidates/block.json
+#: blocks/company-form/block.json
+#: blocks/job-detail/block.json
+#: blocks/job-results/block.json
+#: blocks/job-search/block.json
+#: blocks/jobs-by-type/block.json
+#: blocks/jobs/block.json
+#: blocks/latest-jobs/block.json
+#: blocks/login/block.json
+#: blocks/tags/block.json
+msgctxt "block keyword"
+msgid "recruitment"
+msgstr "werving"
+
+#: blocks/candidates-by-type/block.json
+msgctxt "block title"
+msgid "Profiles by characteristic"
+msgstr "Profielen per kenmerk"
+
+#: blocks/candidates-by-type/block.json
+msgctxt "block description"
+msgid "Candidate profiles with one characteristic, as a short list."
+msgstr "Kandidaatprofielen met één kenmerk, als korte lijst."
+
+#: blocks/candidates/block.json
+msgctxt "block title"
+msgid "Candidate profiles"
+msgstr "Kandidaatprofielen"
+
+#: blocks/candidates/block.json
+msgctxt "block description"
+msgid "Compact list of anonymised candidate profiles."
+msgstr "Compacte lijst met geanonimiseerde kandidaatprofielen."
+
+#: blocks/company-form/block.json
+msgctxt "block title"
+msgid "Company registration"
+msgstr "Bedrijfsinschrijving"
+
+#: blocks/company-form/block.json
+msgctxt "block description"
+msgid "Registration form for companies, or a request for a candidate (from the URL)."
+msgstr "Inschrijfformulier voor bedrijven, of een aanvraag voor een kandidaat (uit de URL)."
+
+#: blocks/job-detail/block.json
+msgctxt "block title"
+msgid "Vacancy"
+msgstr "Vacature"
+
+#: blocks/job-detail/block.json
+msgctxt "block description"
+msgid "One full vacancy. The vacancy comes from the URL; place it on the vacancy page set in the EazyMatch settings."
+msgstr "Eén volledige vacature. De vacature komt uit de URL; plaats het blok op de vacaturepagina uit de EazyMatch-instellingen."
+
+#: blocks/job-results/block.json
+msgctxt "block title"
+msgid "Vacancy search results"
+msgstr "Zoekresultaten vacatures"
+
+#: blocks/job-results/block.json
+msgctxt "block description"
+msgid "Search results with paging. Place it on the search results page set in the EazyMatch settings."
+msgstr "Zoekresultaten met paginering. Plaats het blok op de zoekresultatenpagina uit de EazyMatch-instellingen."
+
+#: blocks/job-search/block.json
+msgctxt "block title"
+msgid "Vacancy search form"
+msgstr "Zoekformulier vacatures"
+
+#: blocks/job-search/block.json
+msgctxt "block description"
+msgid "Search form for vacancies; sends visitors to the search results page."
+msgstr "Zoekformulier voor vacatures; stuurt bezoekers naar de zoekresultatenpagina."
+
+#: blocks/jobs-by-type/block.json
+msgctxt "block title"
+msgid "Vacancies by characteristic"
+msgstr "Vacatures per kenmerk"
+
+#: blocks/jobs-by-type/block.json
+msgctxt "block description"
+msgid "Vacancies with one characteristic, as a short list."
+msgstr "Vacatures met één kenmerk, als korte lijst."
+
+#: blocks/jobs/block.json
+msgctxt "block title"
+msgid "Vacancies"
+msgstr "Vacatures"
+
+#: blocks/jobs/block.json
+msgctxt "block description"
+msgid "Compact list of published vacancies."
+msgstr "Compacte lijst met gepubliceerde vacatures."
+
+#: blocks/latest-jobs/block.json
+msgctxt "block title"
+msgid "Latest vacancies"
+msgstr "Laatste vacatures"
+
+#: blocks/latest-jobs/block.json
+msgctxt "block description"
+msgid "The most recently published vacancies, as a short list."
+msgstr "De meest recent gepubliceerde vacatures, als korte lijst."
+
+#: blocks/login/block.json
+msgctxt "block title"
+msgid "Account"
+msgstr "Account"
+
+#: blocks/login/block.json
+msgctxt "block description"
+msgid "Login form for candidates and contacts; shows the account menu once logged in."
+msgstr "Inlogformulier voor kandidaten en contactpersonen; toont na het inloggen het accountmenu."
+
+#: blocks/tags/block.json
+msgctxt "block title"
+msgid "Tag cloud"
+msgstr "Tagwolk"
+
+#: blocks/tags/block.json
+msgctxt "block description"
+msgid "Characteristics of the published vacancies as search links."
+msgstr "Kenmerken van de gepubliceerde vacatures als zoeklinks."

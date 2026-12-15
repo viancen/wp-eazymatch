@@ -1,6 +1,6 @@
 /* Native: volgt het thema (lettertype, kleuren, knoppen via theme.json). Geen eigen tokens nodig. */
 @layer eazymatch {
-	.emol-form-theme-native .emol {
+	:is(.emol-form-theme-native, .editor-styles-wrapper) .emol {
 		--emol-radius: 0.6rem;
 	}
 }

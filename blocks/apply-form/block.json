@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eazymatch/apply-form",
+	"title": "Application form",
+	"category": "eazymatch",
+	"icon": "feedback",
+	"description": "Application form for a vacancy (from the URL) or an open application.",
+	"keywords": [
+		"eazymatch",
+		"recruitment"
+	],
+	"textdomain": "wp-eazymatch",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"editorScript": "eazymatch-blocks",
+	"style": "eazymatch"
+}

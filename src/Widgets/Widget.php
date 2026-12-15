@@ -42,6 +42,24 @@ abstract class Widget extends WP_Widget
     }
 
     /**
+     * Voor het blok met dezelfde inhoud: titel als kop, zonder de omhulling van een widgetgebied.
+     *
+     * @param array<string, mixed> $instance
+     */
+    public function renderBlock(array $instance): string
+    {
+        $instance = $this->withDefaults($instance);
+        Plugin::get(Assets::class)->enqueue('widget');
+        $html = $this->content($instance);
+        if ($html === '') {
+            return '';
+        }
+        $title = (string) ($instance['title'] ?? '');
+
+        return ($title !== '' ? '<h2 class="emol-widget__title">' . esc_html($title) . '</h2>' : '') . $html;
+    }
+
+    /**
      * @param array<string, mixed> $new
      * @param array<string, mixed> $old
      *

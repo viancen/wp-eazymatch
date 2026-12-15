@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eazymatch/company-form",
+	"title": "Company registration",
+	"category": "eazymatch",
+	"icon": "building",
+	"description": "Registration form for companies, or a request for a candidate (from the URL).",
+	"keywords": [
+		"eazymatch",
+		"recruitment"
+	],
+	"textdomain": "wp-eazymatch",
+	"attributes": {
+		"applicantId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"editorScript": "eazymatch-blocks",
+	"style": "eazymatch"
+}

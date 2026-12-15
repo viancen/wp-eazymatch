@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eazymatch/latest-jobs",
+	"title": "Latest vacancies",
+	"category": "eazymatch",
+	"icon": "clock",
+	"description": "The most recently published vacancies, as a short list.",
+	"keywords": [
+		"eazymatch",
+		"recruitment"
+	],
+	"textdomain": "wp-eazymatch",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "number",
+			"default": 5
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"editorScript": "eazymatch-blocks",
+	"style": "eazymatch"
+}

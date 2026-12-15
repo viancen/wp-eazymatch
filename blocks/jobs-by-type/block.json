@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eazymatch/jobs-by-type",
+	"title": "Vacancies by characteristic",
+	"category": "eazymatch",
+	"icon": "filter",
+	"description": "Vacancies with one characteristic, as a short list.",
+	"keywords": [
+		"eazymatch",
+		"recruitment"
+	],
+	"textdomain": "wp-eazymatch",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"filter": {
+			"type": "string",
+			"default": "0"
+		},
+		"limit": {
+			"type": "number",
+			"default": 5
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"editorScript": "eazymatch-blocks",
+	"style": "eazymatch"
+}

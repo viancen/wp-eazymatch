@@ -1,6 +1,6 @@
 /* Atelier: warm dossier, onafhankelijk van het thema. */
 @layer eazymatch {
-	.emol-form-theme-atelier .emol {
+	:is(.emol-form-theme-atelier, .editor-styles-wrapper) .emol {
 		--emol-font: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
 		--emol-text: #2c261d;
 		--emol-muted: #6d6457;
@@ -21,10 +21,10 @@
 		--emol-ring: inset 0 -2px 0 #8a5a32;
 	}
 
-	.emol-form-theme-atelier .emol.emol-form,
-	.emol-form-theme-atelier .emol.emol-account,
-	.emol-form-theme-atelier .emol.emol-search,
-	.emol-form-theme-atelier .emol.emol-login {
+	:is(.emol-form-theme-atelier, .editor-styles-wrapper) .emol.emol-form,
+	:is(.emol-form-theme-atelier, .editor-styles-wrapper) .emol.emol-account,
+	:is(.emol-form-theme-atelier, .editor-styles-wrapper) .emol.emol-search,
+	:is(.emol-form-theme-atelier, .editor-styles-wrapper) .emol.emol-login {
 		--emol-surface: linear-gradient(90deg, #8a5a32 0 3px, transparent 3px), #f3efe6;
 		--emol-pad: 1.6rem 1.7rem 1.8rem;
 		--emol-shell-border: 1px solid #d8d0c2;

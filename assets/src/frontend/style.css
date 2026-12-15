@@ -837,3 +837,12 @@
 .emol a.emol-button--secondary {
 	color: var(--emol-accent);
 }
+
+/* Lijsten die geen opsomming zijn (thema's zetten vaak bolletjes op elke ul). */
+.emol .emol-widget__list,
+.emol .emol-tags,
+.emol .emol-pagination,
+.emol .emol-account__tabs ul,
+.emol .emol_checktree ul {
+	list-style: none;
+}
