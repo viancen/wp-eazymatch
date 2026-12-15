@@ -1,0 +1,32 @@
+/* Quartz: licht en ruim, zachte velden en een irisaccent. */
+@layer eazymatch {
+	.emol-form-theme-quartz .emol {
+		--emol-font: ui-sans-serif, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+		--emol-text: #2a2140;
+		--emol-muted: #6d6482;
+		--emol-label: #3d3358;
+		--emol-label-size: 0.9rem;
+		--emol-label-weight: 650;
+		--emol-field-bg: #fff;
+		--emol-border: #d6cfe8;
+		--emol-accent: #5b3cc4;
+		--emol-on-accent: #f7f4ff;
+		--emol-danger: #a12d5a;
+		--emol-danger-bg: #fbe6ee;
+		--emol-radius: 1.1rem;
+		--emol-button-radius: 999px;
+		--emol-gap: 1.05rem;
+		--emol-ring: 0 0 0 4px rgb(91 60 196 / 16%);
+	}
+
+	.emol-form-theme-quartz .emol.emol-form,
+	.emol-form-theme-quartz .emol.emol-account,
+	.emol-form-theme-quartz .emol.emol-search,
+	.emol-form-theme-quartz .emol.emol-login {
+		--emol-surface: #f4f1fb;
+		--emol-pad: 1.5rem 1.55rem 1.65rem;
+		--emol-shell-border: 1px solid #e4def2;
+		--emol-shell-radius: 1.35rem;
+		--emol-shadow: 0 18px 40px rgb(91 60 196 / 8%);
+	}
+}

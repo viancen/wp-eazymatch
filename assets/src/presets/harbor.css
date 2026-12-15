@@ -1,0 +1,31 @@
+/* Harbor: strak en koel, met een duidelijke focus. */
+@layer eazymatch {
+	.emol-form-theme-harbor .emol {
+		--emol-font: ui-sans-serif, "Segoe UI", system-ui, sans-serif;
+		--emol-text: #16323a;
+		--emol-muted: #5b7178;
+		--emol-label: #16323a;
+		--emol-label-size: 0.84rem;
+		--emol-label-weight: 700;
+		--emol-field-bg: #fff;
+		--emol-border: #c5d0d4;
+		--emol-accent: #1f7a6c;
+		--emol-on-accent: #f3fffc;
+		--emol-danger: #9f2a2a;
+		--emol-danger-bg: #fde8e8;
+		--emol-radius: 2px;
+		--emol-button-radius: 2px;
+		--emol-gap: 0.75rem;
+		--emol-ring: 0 0 0 2px #1f7a6c;
+	}
+
+	.emol-form-theme-harbor .emol.emol-form,
+	.emol-form-theme-harbor .emol.emol-account,
+	.emol-form-theme-harbor .emol.emol-search,
+	.emol-form-theme-harbor .emol.emol-login {
+		--emol-surface: #e8eef0;
+		--emol-pad: 1.25rem 1.3rem 1.4rem;
+		--emol-shell-border: 1px solid #c5d0d4;
+		--emol-shell-radius: 2px;
+	}
+}

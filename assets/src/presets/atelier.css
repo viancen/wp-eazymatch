@@ -1,0 +1,34 @@
+/* Atelier: warm dossier, onafhankelijk van het thema. */
+@layer eazymatch {
+	.emol-form-theme-atelier .emol {
+		--emol-font: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+		--emol-text: #2c261d;
+		--emol-muted: #6d6457;
+		--emol-label: #5a5144;
+		--emol-label-size: 0.78rem;
+		--emol-label-weight: 700;
+		--emol-label-track: 0.08em;
+		--emol-label-transform: uppercase;
+		--emol-field-bg: #fbf8f1;
+		--emol-border: #d8d0c2;
+		--emol-accent: #8a5a32;
+		--emol-on-accent: #fff8ef;
+		--emol-danger: #9b2c2c;
+		--emol-danger-bg: #f3d6d0;
+		--emol-radius: 0;
+		--emol-button-radius: 0;
+		--emol-field-shadow: inset 0 -1px 0 #b9ad97;
+		--emol-ring: inset 0 -2px 0 #8a5a32;
+	}
+
+	.emol-form-theme-atelier .emol.emol-form,
+	.emol-form-theme-atelier .emol.emol-account,
+	.emol-form-theme-atelier .emol.emol-search,
+	.emol-form-theme-atelier .emol.emol-login {
+		--emol-surface: linear-gradient(90deg, #8a5a32 0 3px, transparent 3px), #f3efe6;
+		--emol-pad: 1.6rem 1.7rem 1.8rem;
+		--emol-shell-border: 1px solid #d8d0c2;
+		--emol-shell-radius: 2px;
+		--emol-gap: 1.15rem;
+	}
+}

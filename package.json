@@ -1,0 +1,24 @@
+{
+	"name": "wp-eazymatch",
+	"version": "8.0.0",
+	"private": true,
+	"description": "EazyMatch WordPress plugin – build tooling",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.22"
+	},
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=assets/src --output-path=build && node tools/build-presets.mjs && node tools/vendor.mjs",
+		"start": "wp-scripts start --webpack-src-dir=assets/src --output-path=build",
+		"lint:js": "wp-scripts lint-js assets/src",
+		"lint:css": "wp-scripts lint-style \"assets/src/**/*.css\"",
+		"test:e2e": "playwright test",
+		"i18n": "node tools/i18n.mjs"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.49.0",
+		"@wordpress/scripts": "^37.0.0",
+		"altcha": "1.5.1"
+	},
+	"dependencies": {}
+}
