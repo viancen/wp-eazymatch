@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       EazyMatch
  * Plugin URI:        https://github.com/viancen/wp-eazymatch
- * Description:       Vacatures, sollicitaties, inschrijvingen en accounts uit EazyMatch op je WordPress-site.
+ * Description: Vacancies, applications, registrations and accounts from EazyMatch on your WordPress site.
  * Version:           8.0.0
  * Requires at least: 6.6
  * Requires PHP:      8.2

@@ -1,0 +1,2417 @@
+# Nederlandse vertaling van EazyMatch.
+msgid ""
+msgstr ""
+"Project-Id-Version: EazyMatch 8.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-eazymatch\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Nederlands\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T19:30:32+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-eazymatch\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: wp-eazymatch.php
+msgid "EazyMatch"
+msgstr "EazyMatch"
+
+#. Plugin URI of the plugin
+#: wp-eazymatch.php
+msgid "https://github.com/viancen/wp-eazymatch"
+msgstr "https://github.com/viancen/wp-eazymatch"
+
+#. Description of the plugin
+#: wp-eazymatch.php
+msgid "Vacancies, applications, registrations and accounts from EazyMatch on your WordPress site."
+msgstr "Vacatures, sollicitaties, inschrijvingen en accounts uit EazyMatch op je WordPress-site."
+
+#. Author URI of the plugin
+#: wp-eazymatch.php
+msgid "https://eazymatch-online.nl"
+msgstr "https://eazymatch-online.nl"
+
+#: src/Accounts/AccountForms.php:84
+msgid "Personal details"
+msgstr "Persoonlijke gegevens"
+
+#: src/Accounts/AccountForms.php:87
+msgid "Courses and knowledge"
+msgstr "Cursussen en kennis"
+
+#: src/Accounts/AccountForms.php:88
+#: src/Accounts/CandidateProfileForm.php:65
+msgid "Education"
+msgstr "Opleidingen"
+
+#: src/Accounts/AccountForms.php:89
+#: src/Accounts/CandidateProfileForm.php:66
+msgid "Work experience"
+msgstr "Werkervaring"
+
+#: src/Accounts/AccountForms.php:89
+msgid "Relevant work experience and other activities"
+msgstr "Relevante werkervaring en nevenactiviteiten"
+
+#: src/Accounts/AccountForms.php:90
+msgid "My documents"
+msgstr "Mijn documenten"
+
+#: src/Accounts/AccountForms.php:91
+#: src/Accounts/CandidateProfileForm.php:68
+#: templates/candidates/detail.php:35
+msgid "Match profile"
+msgstr "Matchprofiel"
+
+#: src/Accounts/CandidateAccount.php:44
+#: src/Accounts/CandidateAccount.php:80
+msgid "Edit profile"
+msgstr "Profiel wijzigen"
+
+#: src/Accounts/CandidateAccount.php:52
+#: src/Accounts/CompanyAccount.php:62
+#: src/Forms/Company/CompanyForm.php:155
+msgid "Your session has expired. Please try again."
+msgstr "Uw sessie is verlopen. Probeer het opnieuw."
+
+#: src/Accounts/CandidateAccount.php:60
+msgid "Please check the highlighted fields."
+msgstr "Controleer de gemarkeerde velden."
+
+#: src/Accounts/CandidateAccount.php:109
+msgid "Document not found"
+msgstr "Document niet gevonden"
+
+#: src/Accounts/CandidateAccount.php:109
+msgid "This document could not be found."
+msgstr "Dit document is niet gevonden."
+
+#: src/Accounts/CandidateProfileForm.php:46
+#: src/Forms/Apply/ApplyFields.php:71
+#: templates/account/login.php:28
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: src/Accounts/CandidateProfileForm.php:47
+#: templates/account/login.php:24
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#: src/Accounts/CandidateProfileForm.php:48
+#: src/Forms/Apply/ApplyFields.php:72
+msgid "Date of birth"
+msgstr "Geboortedatum"
+
+#: src/Accounts/CandidateProfileForm.php:49
+msgid "Available"
+msgstr "Beschikbaar"
+
+#: src/Accounts/CandidateProfileForm.php:50
+#: templates/candidates/detail.php:26
+msgid "Available from"
+msgstr "Beschikbaar vanaf"
+
+#: src/Accounts/CandidateProfileForm.php:51
+msgid "Available until"
+msgstr "Beschikbaar tot"
+
+#: src/Accounts/CandidateProfileForm.php:52
+#: templates/candidates/detail.php:22
+msgid "Gender"
+msgstr "Geslacht"
+
+#: src/Accounts/CandidateProfileForm.php:53
+#: src/Forms/Apply/ApplyFields.php:139
+#: src/Forms/Company/CompanyForm.php:192
+#: src/Forms/Company/CompanyForm.php:198
+msgid "First name"
+msgstr "Voornaam"
+
+#: src/Accounts/CandidateProfileForm.php:54
+#: src/Accounts/CandidateProfileForm.php:350
+#: src/Forms/Apply/ApplyFields.php:39
+#: src/Forms/Apply/ApplyFields.php:44
+#: src/Forms/Company/CompanyForm.php:194
+#: src/Forms/Company/CompanyForm.php:199
+msgid "Middle name"
+msgstr "Tussenvoegsel"
+
+#: src/Accounts/CandidateProfileForm.php:55
+#: src/Accounts/CandidateProfileForm.php:351
+#: src/Forms/Apply/ApplyFields.php:40
+#: src/Forms/Apply/ApplyFields.php:45
+#: src/Forms/Company/CompanyForm.php:195
+#: src/Forms/Company/CompanyForm.php:200
+msgid "Last name"
+msgstr "Achternaam"
+
+#: src/Accounts/CandidateProfileForm.php:56
+#: src/Forms/Apply/ApplyFields.php:38
+#: src/Forms/Company/CompanyForm.php:193
+msgid "Middle name and last name"
+msgstr "Tussenv. & achternaam"
+
+#: src/Accounts/CandidateProfileForm.php:57
+#: src/Forms/Apply/ApplyFields.php:67
+msgid "Job title"
+msgstr "Functie"
+
+#: src/Accounts/CandidateProfileForm.php:58
+msgid "Reference"
+msgstr "Referentie"
+
+#: src/Accounts/CandidateProfileForm.php:59
+#: src/Forms/Apply/ApplyFields.php:75
+msgid "Photo"
+msgstr "(Pas)foto"
+
+#: src/Accounts/CandidateProfileForm.php:60
+#: src/Forms/Apply/ApplyFields.php:74
+msgid "CV"
+msgstr "CV"
+
+#: src/Accounts/CandidateProfileForm.php:61
+#: src/Forms/Apply/ApplyFields.php:51
+#: src/Forms/Company/CompanyForm.php:205
+#: templates/account/company.php:49
+msgid "Address"
+msgstr "Adres"
+
+#: src/Accounts/CandidateProfileForm.php:62
+#: src/Accounts/CandidateProfileForm.php:364
+#: src/Forms/Apply/ApplyFields.php:68
+#: src/Forms/Company/CompanyForm.php:219
+#: templates/account/company.php:62
+msgid "Phone number"
+msgstr "Telefoon"
+
+#: src/Accounts/CandidateProfileForm.php:63
+#: src/Accounts/CandidateProfileForm.php:361
+#: src/Forms/Apply/ApplyFields.php:70
+#: src/Forms/Company/CompanyForm.php:218
+#: templates/account/company.php:67
+msgid "Email address"
+msgstr "E-mailadres"
+
+#: src/Accounts/CandidateProfileForm.php:64
+msgid "Skills"
+msgstr "Vaardigheden"
+
+#: src/Accounts/CandidateProfileForm.php:67
+msgid "Official documents"
+msgstr "Officiële documenten"
+
+#: src/Accounts/CandidateProfileForm.php:69
+msgid "Phase"
+msgstr "Fase"
+
+#: src/Accounts/CandidateProfileForm.php:70
+#: templates/account/company-applications.php:14
+#: templates/account/company-jobs.php:14
+msgid "Status"
+msgstr "Status"
+
+#: src/Accounts/CandidateProfileForm.php:71
+msgid "Characteristics"
+msgstr "Kenmerken"
+
+#: src/Accounts/CandidateProfileForm.php:341
+msgid "Yes"
+msgstr "Ja"
+
+#: src/Accounts/CandidateProfileForm.php:341
+msgid "No"
+msgstr "Nee"
+
+#: src/Accounts/CandidateProfileForm.php:346
+#: src/Candidates/CandidatePages.php:106
+msgid "Male"
+msgstr "Man"
+
+#: src/Accounts/CandidateProfileForm.php:346
+#: src/Candidates/CandidatePages.php:106
+msgid "Female"
+msgstr "Vrouw"
+
+#: src/Accounts/CandidateProfileForm.php:354
+#: src/Forms/Apply/ApplyFields.php:57
+#: src/Forms/Company/CompanyForm.php:211
+#: templates/account/company.php:52
+msgid "Street"
+msgstr "Straat"
+
+#: src/Accounts/CandidateProfileForm.php:355
+#: src/Forms/Apply/ApplyFields.php:53
+#: src/Forms/Apply/ApplyFields.php:58
+#: src/Forms/Company/CompanyForm.php:207
+#: src/Forms/Company/CompanyForm.php:212
+#: templates/account/company.php:53
+msgid "House number"
+msgstr "Huisnummer"
+
+#: src/Accounts/CandidateProfileForm.php:356
+#: src/Forms/Apply/ApplyFields.php:54
+#: src/Forms/Apply/ApplyFields.php:59
+#: src/Forms/Company/CompanyForm.php:208
+#: src/Forms/Company/CompanyForm.php:213
+#: templates/account/company.php:54
+msgid "Addition"
+msgstr "Toevoeging"
+
+#: src/Accounts/CandidateProfileForm.php:357
+#: src/Forms/Apply/ApplyFields.php:52
+#: src/Forms/Apply/ApplyFields.php:60
+#: src/Forms/Company/CompanyForm.php:206
+#: src/Forms/Company/CompanyForm.php:214
+#: templates/account/company.php:55
+msgid "Postcode"
+msgstr "Postcode"
+
+#: src/Accounts/CandidateProfileForm.php:358
+#: src/Forms/Apply/ApplyFields.php:61
+#: src/Forms/Company/CompanyForm.php:215
+#: templates/account/company.php:56
+#: templates/candidates/detail.php:20
+#: templates/jobs/item.php:56
+msgid "City"
+msgstr "Plaats"
+
+#: src/Accounts/CandidateProfileForm.php:375
+msgid "Name"
+msgstr "Naam"
+
+#: src/Accounts/CandidateProfileForm.php:376
+#: src/Accounts/CandidateProfileForm.php:393
+msgid "Description"
+msgstr "Omschrijving"
+
+#: src/Accounts/CandidateProfileForm.php:380
+#: src/Accounts/CandidateProfileForm.php:388
+#: src/Accounts/CandidateProfileForm.php:397
+msgid "Type"
+msgstr "Soort"
+
+#: src/Accounts/CandidateProfileForm.php:381
+msgid "Institute"
+msgstr "Instituut"
+
+#: src/Accounts/CandidateProfileForm.php:382
+msgid "Course"
+msgstr "Opleiding"
+
+#: src/Accounts/CandidateProfileForm.php:383
+#: src/Accounts/CandidateProfileForm.php:391
+msgid "From"
+msgstr "Van"
+
+#: src/Accounts/CandidateProfileForm.php:384
+#: src/Accounts/CandidateProfileForm.php:392
+msgid "Until"
+msgstr "Tot"
+
+#: src/Accounts/CandidateProfileForm.php:389
+msgid "Position"
+msgstr "Functie"
+
+#: src/Accounts/CandidateProfileForm.php:390
+msgid "Employer"
+msgstr "Werkgever"
+
+#: src/Accounts/CandidateProfileForm.php:398
+msgid "Number / description"
+msgstr "Nummer / omschrijving"
+
+#: src/Accounts/CandidateProfileForm.php:399
+msgid "Valid until"
+msgstr "Geldig tot"
+
+#: src/Accounts/CandidateProfileForm.php:400
+msgid "Document"
+msgstr "Document"
+
+#: src/Accounts/CompanyAccount.php:55
+#: src/Accounts/CompanyAccount.php:111
+#: src/Accounts/CompanyAccount.php:189
+#: src/Widgets/LoginWidget.php:37
+msgid "Company details"
+msgstr "Bedrijfsgegevens"
+
+#: src/Accounts/CompanyAccount.php:55
+msgid "Your details cannot be loaded right now. Please try again later."
+msgstr "Uw gegevens kunnen nu niet worden geladen. Probeer het later opnieuw."
+
+#: src/Accounts/CompanyAccount.php:77
+msgid "Your changes could not be saved right now. Please try again later."
+msgstr "Uw wijzigingen kunnen nu niet worden opgeslagen. Probeer het later opnieuw."
+
+#: src/Accounts/CompanyAccount.php:133
+msgid "Your {jobs}"
+msgstr "Uw {jobs}"
+
+#: src/Accounts/CompanyAccount.php:150
+msgid "Applications and invitations"
+msgstr "Sollicitaties en uitnodigingen"
+
+#: src/Accounts/CompanyAccount.php:192
+#: src/Widgets/LoginWidget.php:38
+#: src/Widgets/LoginWidget.php:54
+#: templates/account/profile.php:23
+msgid "Log out"
+msgstr "Uitloggen"
+
+#: src/Accounts/Login.php:33
+msgid "Too many failed attempts. Please wait 15 minutes and try again."
+msgstr "Te veel mislukte pogingen. Wacht 15 minuten en probeer het opnieuw."
+
+#: src/Accounts/Login.php:49
+msgid "Your login details are incorrect."
+msgstr "Uw inloggegevens zijn onjuist."
+
+#: src/Accounts/Login.php:79
+#: src/Widgets/LoginWidget.php:17
+#: templates/account/login.php:32
+msgid "Log in"
+msgstr "Inloggen"
+
+#: src/Candidates/CandidatePages.php:60
+msgid "The profiles cannot be loaded right now. Please try again later."
+msgstr "De profielen kunnen nu niet worden geladen. Probeer het later opnieuw."
+
+#: src/Candidates/CandidatePages.php:90
+msgid "Profile not found"
+msgstr "Profiel niet gevonden"
+
+#: src/Candidates/CandidatePages.php:90
+msgid "This profile is no longer available."
+msgstr "Dit profiel is niet meer beschikbaar."
+
+#. translators: %s: profile title
+#: src/Candidates/CandidatePages.php:99
+#, php-format
+msgid "CV - %s"
+msgstr "CV - %s"
+
+#: src/Candidates/CandidatePages.php:108
+msgid "immediately"
+msgstr "per direct"
+
+#: src/Candidates/CandidatePages.php:153
+msgid "Log in or register as a company to view the profiles."
+msgstr "Log in of schrijf u in als bedrijf om de profielen te bekijken."
+
+#: src/Compat/LegacyConstants.php:21
+msgctxt "EMOL_WIDGET_LOGIN"
+msgid "Login"
+msgstr "Inloggen"
+
+#: src/Compat/LegacyConstants.php:22
+msgctxt "EMOL_WIDGET_TOP5"
+msgid "Latest Jobs"
+msgstr "Laatste Vacatures"
+
+#: src/Compat/LegacyConstants.php:23
+msgctxt "EMOL_WIDGET_JOBTYPES"
+msgid "Jobs by type"
+msgstr "Vacatures op type"
+
+#: src/Compat/LegacyConstants.php:24
+msgctxt "EMOL_WIDGET_CVTYPES"
+msgid "CV by type"
+msgstr "CV's op type"
+
+#: src/Compat/LegacyConstants.php:25
+msgctxt "EMOL_WIDGET_CVSEARCH"
+msgid "CV Search"
+msgstr "CV's zoeken"
+
+#: src/Compat/LegacyConstants.php:26
+msgctxt "EMOL_WIDGET_JOBSEARCH"
+msgid "Job Search"
+msgstr "Vacatures zoeken"
+
+#: src/Compat/LegacyConstants.php:27
+msgctxt "EMOL_WIDGET_TAGS"
+msgid "Tagcloud"
+msgstr "Tagcloud"
+
+#: src/Compat/LegacyConstants.php:28
+msgctxt "EMOL_WIDGET_FREE_SEARCH"
+msgid "Search"
+msgstr "Vrij zoeken"
+
+#: src/Compat/LegacyConstants.php:29
+msgctxt "EMOL_WIDGET_SEARCH"
+msgid "Search"
+msgstr "Zoeken"
+
+#: src/Compat/LegacyConstants.php:30
+msgctxt "EMOL_WIDGET_LOCATION_SEARCH"
+msgid "Zipcode or city / range"
+msgstr "Postcode of plaats / straal"
+
+#: src/Compat/LegacyConstants.php:31
+msgctxt "EMOL_WIDGET_PROVINCE_SEARCH"
+msgid "State/Province"
+msgstr "Provincie"
+
+#: src/Compat/LegacyConstants.php:32
+msgctxt "EMOL_GRID_ADD"
+msgid "+ add new line"
+msgstr "+ nieuwe regel"
+
+#: src/Compat/LegacyConstants.php:33
+msgctxt "EMOL_KM"
+msgid "km"
+msgstr "km"
+
+#: src/Compat/LegacyConstants.php:34
+msgctxt "EMOL_JOBSEARCH_TOTAL"
+msgid "Total number of jobs: "
+msgstr "Totaal aantal vacatures: "
+
+#: src/Compat/LegacyConstants.php:35
+msgctxt "EMOL_JOBSEARCH_MORE"
+msgid "View all jobs. "
+msgstr "Alle vacatures"
+
+#: src/Compat/LegacyConstants.php:36
+msgctxt "EMOL_JOBSEARCH_APPLY"
+msgid "Apply "
+msgstr "direct solliciteren &raquo;"
+
+#: src/Compat/LegacyConstants.php:37
+msgctxt "EMOL_JOBSEARCH_HOURS"
+msgid "Hour"
+msgstr "Uur"
+
+#: src/Compat/LegacyConstants.php:38
+msgctxt "EMOL_JOBSEARCH_DATE"
+msgid "Date"
+msgstr "Plaatsingsdatum"
+
+#: src/Compat/LegacyConstants.php:39
+msgctxt "EMOL_CVSEARCH_TOTAL"
+msgid "Total number of cv's: "
+msgstr "Totaal aantal cv's: "
+
+#: src/Compat/LegacyConstants.php:40
+msgctxt "EMOL_CVSEARCH_PAGE"
+msgid "Page: "
+msgstr "Pagina: "
+
+#: src/Compat/LegacyConstants.php:41
+msgctxt "EMOL_CVSEARCH_MORE"
+msgid "View all cv's. "
+msgstr "Meer CV's? klik hier. "
+
+#: src/Compat/LegacyConstants.php:42
+msgctxt "EMOL_CVSEARCH_APPLY"
+msgid "Ask for more info."
+msgstr "meer informatie aanvragen"
+
+#: src/Compat/LegacyConstants.php:43
+msgctxt "EMOL_JOB_COMPETENCES"
+msgid "Features of this job "
+msgstr "Eigenschappen van deze vacature "
+
+#: src/Compat/LegacyConstants.php:44
+msgctxt "EMOL_JOB_NAME"
+msgid "Job "
+msgstr "Vacature "
+
+#: src/Compat/LegacyConstants.php:45
+msgctxt "EMOL_JOB_CODE"
+msgid "Code "
+msgstr "Code "
+
+#: src/Compat/LegacyConstants.php:46
+msgctxt "EMOL_JOB_APPLY_FREE"
+msgid "Open enrollment "
+msgstr "Inschrijven"
+
+#: src/Compat/LegacyConstants.php:47
+msgctxt "EMOL_JOB_PICTURE"
+msgid "&nbsp; "
+msgstr "&nbsp; "
+
+#: src/Compat/LegacyConstants.php:48
+msgctxt "EMOL_JOB_PLACE"
+msgid "Region "
+msgstr "Regio "
+
+#: src/Compat/LegacyConstants.php:49
+msgctxt "EMOL_JOB_DATE"
+msgid "Date "
+msgstr "Datum vacature "
+
+#: src/Compat/LegacyConstants.php:50
+msgctxt "EMOL_JOB_DESCRIPTION"
+msgid "Description "
+msgstr "Omschrijving "
+
+#: src/Compat/LegacyConstants.php:51
+msgctxt "EMOL_JOB_APPLY"
+msgid "Apply "
+msgstr "Solliciteer "
+
+#: src/Compat/LegacyConstants.php:52
+msgctxt "EMOL_JOB_APPLY_EMAIL"
+msgid "Apply with e-mail"
+msgstr "Solliciteer via e-mail"
+
+#: src/Compat/LegacyConstants.php:53
+msgctxt "EMOL_JOB_START"
+msgid "Startdate "
+msgstr "Startdatum "
+
+#: src/Compat/LegacyConstants.php:54
+msgctxt "EMOL_JOB_END"
+msgid "Enddate "
+msgstr "Einddatum "
+
+#: src/Compat/LegacyConstants.php:55
+msgctxt "EMOL_JOB_STATE"
+msgid "Status "
+msgstr "Status "
+
+#: src/Compat/LegacyConstants.php:56
+msgctxt "EMOL_JOB_COMPETENCE_EMPTY"
+msgid "None"
+msgstr "Geen"
+
+#: src/Compat/LegacyConstants.php:57
+msgctxt "EMOL_CV_NAME"
+msgid "CV "
+msgstr "CV "
+
+#: src/Compat/LegacyConstants.php:58
+msgctxt "EMOL_CV_DESCRIPTION"
+msgid "Description"
+msgstr "Omschrijving kandidaat"
+
+#: src/Compat/LegacyConstants.php:59
+msgctxt "EMOL_CV_PICTURE"
+msgid "&nbsp;"
+msgstr "&nbsp;"
+
+#: src/Compat/LegacyConstants.php:60
+msgctxt "EMOL_CV_MATCHPROFILE"
+msgid "Match profile"
+msgstr "Match profiel"
+
+#: src/Compat/LegacyConstants.php:61
+msgctxt "EMOL_CV_PLACE"
+msgid "Place"
+msgstr "Woonplaats"
+
+#: src/Compat/LegacyConstants.php:62
+msgctxt "EMOL_CV_BIRTHDATE"
+msgid "Date of birth"
+msgstr "Geboortejaar"
+
+#: src/Compat/LegacyConstants.php:63
+msgctxt "EMOL_CV_AGE"
+msgid "Age"
+msgstr "Leeftijd"
+
+#: src/Compat/LegacyConstants.php:64
+msgctxt "EMOL_CV_DIRECT"
+msgid "direct"
+msgstr "direct"
+
+#: src/Compat/LegacyConstants.php:65
+msgctxt "EMOL_CV_AVAILABLEFROM"
+msgid "Available from"
+msgstr "Beschikbaar vanaf"
+
+#: src/Compat/LegacyConstants.php:66
+msgctxt "EMOL_CV_REACT_FREE"
+msgid "Open registration"
+msgstr "Open aanmelding"
+
+#: src/Compat/LegacyConstants.php:67
+msgctxt "EMOL_REACT_FAIL_MSG"
+msgid "Your registration failed. Contact our helpdesk."
+msgstr "Uw aamelding is mislukt. Neem contact op met onze helpdesk."
+
+#: src/Compat/LegacyConstants.php:68
+msgctxt "EMOL_REACT_COMPANY"
+msgid "Company name"
+msgstr "Bedrijfsnaam"
+
+#: src/Compat/LegacyConstants.php:69
+msgctxt "EMOL_REACT_JOB"
+msgid "What job do you offer?"
+msgstr "Welke functie biedt u aan?"
+
+#: src/Compat/LegacyConstants.php:70
+msgctxt "EMOL_REACT_LOGO"
+msgid "Company logo (min. 200px wide)"
+msgstr "Bedrijfslogo (min. 200px breed)"
+
+#: src/Compat/LegacyConstants.php:71
+msgctxt "EMOL_REACT_JOBDOC"
+msgid "Job document"
+msgstr "Vacature document"
+
+#: src/Compat/LegacyConstants.php:72
+msgctxt "EMOL_REACT_CITY"
+msgid "Place"
+msgstr "Plaats"
+
+#: src/Compat/LegacyConstants.php:73
+msgctxt "EMOL_REACT_MESSAGE"
+msgid "Details of your request"
+msgstr "Details van uw aanvraag"
+
+#: src/Compat/LegacyConstants.php:74
+msgctxt "EMOL_REACT_SEND"
+msgid "Send inquiry"
+msgstr "Aanvraag versturen"
+
+#: src/Compat/LegacyConstants.php:75
+msgctxt "EMOL_REACT_BEHALF"
+msgid "on behalf of"
+msgstr "namens"
+
+#: src/Compat/LegacyConstants.php:76
+msgctxt "EMOL_REACT_COC"
+msgid "CoC"
+msgstr "KVK"
+
+#: src/Compat/LegacyConstants.php:77
+msgctxt "EMOL_REACT_DEPARTMENT"
+msgid "Department"
+msgstr "Afdeling"
+
+#: src/Compat/LegacyConstants.php:78
+msgctxt "EMOL_REACT_BPROFILE"
+msgid "Company profile"
+msgstr "Bedrijfsprofiel"
+
+#: src/Compat/LegacyConstants.php:79
+msgctxt "EMOL_REACT_BRANCHE"
+msgid "Line of business"
+msgstr "Branche"
+
+#: src/Compat/LegacyConstants.php:80
+msgctxt "EMOL_REACT_SIZE"
+msgid "Company size"
+msgstr "Bedrijfsgrootte"
+
+#: src/Compat/LegacyConstants.php:81
+msgctxt "EMOL_REACT_VIA"
+msgid "How did you find us?"
+msgstr "Hoe kwam u hier terecht?"
+
+#: src/Compat/LegacyConstants.php:82
+msgctxt "EMOL_REACT_GENDER"
+msgid "Gender"
+msgstr "Aanhef"
+
+#: src/Compat/LegacyConstants.php:83
+msgctxt "EMOL_REACT_MALE"
+msgid "Male"
+msgstr "Dhr."
+
+#: src/Compat/LegacyConstants.php:84
+msgctxt "EMOL_REACT_FEMALE"
+msgid "Female"
+msgstr "Mevr."
+
+#: src/Compat/LegacyConstants.php:85
+msgctxt "EMOL_FILL_IN_CAPTCHA"
+msgid "Enter the code..."
+msgstr "Vul de code in"
+
+#: src/Compat/LegacyConstants.php:86
+msgctxt "EMOL_CAPTCHA"
+msgid "Captcha-code"
+msgstr "Captcha-code"
+
+#: src/Compat/LegacyConstants.php:87
+msgctxt "EMOL_CAPTCHA_INCORRECT"
+msgid "Entered code incorrect"
+msgstr "Ingevoerde code incorrect"
+
+#: src/Compat/LegacyConstants.php:88
+msgctxt "EMOL_MENU_COMP_NAW"
+msgid "Company Info"
+msgstr "Bedrijfsgegevens"
+
+#: src/Compat/LegacyConstants.php:89
+msgctxt "EMOL_MENU_COMP_JOBS"
+msgid "Jobs"
+msgstr "Vacatures"
+
+#: src/Compat/LegacyConstants.php:90
+msgctxt "EMOL_MENU_COMP_APLIC"
+msgid "Applications &amp; Invitations"
+msgstr "Sollicitaties &amp; uitnodigingen"
+
+#: src/Compat/LegacyConstants.php:91
+msgctxt "EMOL_APPL_DATE"
+msgid "Date changed"
+msgstr "Datum gewijzigd"
+
+#: src/Compat/LegacyConstants.php:92
+msgctxt "EMOL_APPL_APPTITLE"
+msgid "Applicant"
+msgstr "Kandidaat"
+
+#: src/Compat/LegacyConstants.php:93
+msgctxt "EMOL_APPL_JOB"
+msgid "Job"
+msgstr "Vacature"
+
+#: src/Compat/LegacyConstants.php:94
+msgctxt "EMOL_APPL_STATE"
+msgid "Status"
+msgstr "Status"
+
+#: src/Compat/LegacyConstants.php:95
+msgctxt "EMOL_MENU_APP_NAW"
+msgid "Address details"
+msgstr "NAW gegevens"
+
+#: src/Compat/LegacyConstants.php:96
+msgctxt "EMOL_MENU_APP_CV"
+msgid "CV"
+msgstr "CV"
+
+#: src/Compat/LegacyConstants.php:97
+msgctxt "EMOL_MENU_APP_APLIC"
+msgid "Applications &amp; Invitations"
+msgstr "Sollicitaties &amp; uitnodigingen"
+
+#: src/Compat/LegacyConstants.php:98
+msgctxt "EMOL_MENU_APP_MATCH"
+msgid "Match profile (my wishes)"
+msgstr "Match profiel (mijn wensen)"
+
+#: src/Compat/LegacyConstants.php:99
+msgctxt "EMOL_ACCOUNT_SAVE"
+msgid "Save"
+msgstr "Opslaan"
+
+#: src/Compat/LegacyConstants.php:100
+msgctxt "EMOL_ACCOUNT_GENDER"
+msgid "Gender"
+msgstr "Geslacht"
+
+#: src/Compat/LegacyConstants.php:101
+msgctxt "EMOL_ACCOUNT_GENDER_MALE"
+msgid "Male"
+msgstr "Man"
+
+#: src/Compat/LegacyConstants.php:102
+msgctxt "EMOL_ACCOUNT_GENDER_FEMALE"
+msgid "Female"
+msgstr "Vrouw"
+
+#: src/Compat/LegacyConstants.php:103
+msgctxt "EMOL_ACCOUNT_APP_AVAILABLE"
+msgid "Available"
+msgstr "Beschikbaar"
+
+#: src/Compat/LegacyConstants.php:104
+msgctxt "EMOL_ACCOUNT_APP_AVAILABLE_FROM"
+msgid "from"
+msgstr "van"
+
+#: src/Compat/LegacyConstants.php:105
+msgctxt "EMOL_ACCOUNT_APP_AVAILABLE_TO"
+msgid "to"
+msgstr "tot"
+
+#: src/Compat/LegacyConstants.php:106
+msgctxt "EMOL_ACCOUNT_APP_PHOTO"
+msgid "Photo"
+msgstr "Foto"
+
+#: src/Compat/LegacyConstants.php:107
+msgctxt "EMOL_ACCOUNT_APP_CONTACTVIA"
+msgid "Found us through"
+msgstr "Contact via"
+
+#: src/Compat/LegacyConstants.php:108
+msgctxt "EMOL_ACCOUNT_APP_CV"
+msgid "CV"
+msgstr "CV document"
+
+#: src/Compat/LegacyConstants.php:109
+msgctxt "EMOL_ACCOUNT_APP_EMAIL"
+msgid "E-mail address"
+msgstr "E-mailadres"
+
+#: src/Compat/LegacyConstants.php:110
+msgctxt "EMOL_ACCOUNT_APP_TITLE"
+msgid "Job title"
+msgstr "Functie"
+
+#: src/Compat/LegacyConstants.php:111
+msgctxt "EMOL_ACCOUNT_APP_PASSWORD"
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: src/Compat/LegacyConstants.php:112
+msgctxt "EMOL_ACCOUNT_APP_USERNAME"
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#: src/Compat/LegacyConstants.php:113
+msgctxt "EMOL_ACCOUNT_APP_PHONE"
+msgid "Phone number"
+msgstr "Telefoonnummer"
+
+#: src/Compat/LegacyConstants.php:114
+msgctxt "EMOL_ACCOUNT_APP_CITY"
+msgid "City"
+msgstr "Woonplaats"
+
+#: src/Compat/LegacyConstants.php:115
+msgctxt "EMOL_ACCOUNT_APP_ZIPCODE"
+msgid "Zipcode"
+msgstr "Postcode"
+
+#: src/Compat/LegacyConstants.php:116
+msgctxt "EMOL_ACCOUNT_APP_ADDRESS"
+msgid "Street and housenumber"
+msgstr "Adres en huisnummer"
+
+#: src/Compat/LegacyConstants.php:117
+msgctxt "EMOL_ACCOUNT_APP_SHORTCODE"
+msgid "Shortcode"
+msgstr "Snelcode"
+
+#: src/Compat/LegacyConstants.php:118
+msgctxt "EMOL_ACCOUNT_APP_LASTNAME"
+msgid "Last name"
+msgstr "Achternaam"
+
+#: src/Compat/LegacyConstants.php:119
+msgctxt "EMOL_ACCOUNT_APP_MIDDLENAME"
+msgid "Middle name"
+msgstr "Tussenvoegsel"
+
+#: src/Compat/LegacyConstants.php:120
+msgctxt "EMOL_ACCOUNT_APP_COMBINEDLASTNAME"
+msgid "Middle name/Last name"
+msgstr "Tussenvoegsel/Achternaam"
+
+#: src/Compat/LegacyConstants.php:121
+msgctxt "EMOL_ACCOUNT_APP_FIRSTNAME"
+msgid "First name"
+msgstr "Voornaam"
+
+#: src/Compat/LegacyConstants.php:122
+msgctxt "EMOL_ACCOUNT_APP_FUNCTION"
+msgid "Job title"
+msgstr "Functie"
+
+#: src/Compat/LegacyConstants.php:123
+msgctxt "EMOL_ACCOUNT_APP_MANAGERCOMPANY"
+msgid "Holding"
+msgstr "Vestiging"
+
+#: src/Compat/LegacyConstants.php:124
+msgctxt "EMOL_ACCOUNT_APP_CVTITLE"
+msgid "Title of your CV"
+msgstr "Titel CV"
+
+#: src/Compat/LegacyConstants.php:125
+msgctxt "EMOL_ACCOUNT_APP_MOTIVATION"
+msgid "Motivation"
+msgstr "Motivatie"
+
+#: src/Compat/LegacyConstants.php:126
+msgctxt "EMOL_ACCOUNT_APP_AVAILABLEHOURS"
+msgid "hours available"
+msgstr "Aantal uur beschikbaar"
+
+#: src/Compat/LegacyConstants.php:127
+msgctxt "EMOL_ACCOUNT_APP_SALARY"
+msgid "Salaryindication"
+msgstr "Gewenst salaris"
+
+#: src/Compat/LegacyConstants.php:128
+msgctxt "EMOL_ACCOUNT_APP_SEARCHLOCATION"
+msgid "Working area/place"
+msgstr "Werkgebied/plaats"
+
+#: src/Compat/LegacyConstants.php:129
+msgctxt "EMOL_ACCOUNT_APP_COMPETENCE"
+msgid "Match profile"
+msgstr "Matchprofiel"
+
+#: src/Compat/LegacyConstants.php:130
+msgctxt "EMOL_ACCOUNT_APP_COMPETENCE_GROUP"
+msgid "Match group"
+msgstr "Matchgroep"
+
+#: src/Compat/LegacyConstants.php:131
+msgctxt "EMOL_ACCOUNT_APP_COMPETENCE_FORMELEMENT"
+msgid "Form element"
+msgstr "Formulier element"
+
+#: src/Compat/LegacyConstants.php:132
+msgctxt "EMOL_ACCOUNT_APP_COMPETENCE_LABEL"
+msgid "alternative label"
+msgstr "Alternatief label"
+
+#: src/Compat/LegacyConstants.php:133
+msgctxt "EMOL_ACCOUNT_APP_MARITALSTATUS"
+msgid "Marital status"
+msgstr "Burgerlijke staat"
+
+#: src/Compat/LegacyConstants.php:134
+msgctxt "EMOL_ACCOUNT_APP_SKILL_LABEL"
+msgid "Competence"
+msgstr "Competenties"
+
+#: src/Compat/LegacyConstants.php:135
+msgctxt "EMOL_ACCOUNT_APP_SKILL_TITLE_LABEL"
+msgid "name"
+msgstr "naam"
+
+#: src/Compat/LegacyConstants.php:136
+msgctxt "EMOL_ACCOUNT_APP_SKILL_DESCRIPTION_LABEL"
+msgid "description"
+msgstr "omschrijving"
+
+#: src/Compat/LegacyConstants.php:137
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_LABEL"
+msgid "Schooling"
+msgstr "Opleidingen"
+
+#: src/Compat/LegacyConstants.php:138
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_TYPE_LABEL"
+msgid "type"
+msgstr "type"
+
+#: src/Compat/LegacyConstants.php:139
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_TYPE_HIGH_LABEL"
+msgid "Highest level of education"
+msgstr "Hoogst genoten opleiding"
+
+#: src/Compat/LegacyConstants.php:140
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_INSTITUTE_LABEL"
+msgid "institute"
+msgstr "instituut"
+
+#: src/Compat/LegacyConstants.php:141
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_DEGREE_LABEL"
+msgid "degree"
+msgstr "opleiding"
+
+#: src/Compat/LegacyConstants.php:142
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_STARTDATE_LABEL"
+msgid "from"
+msgstr "van"
+
+#: src/Compat/LegacyConstants.php:143
+msgctxt "EMOL_ACCOUNT_APP_SCHOOLING_ENDDATE_LABEL"
+msgid "until"
+msgstr "tot"
+
+#: src/Compat/LegacyConstants.php:144
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_LABEL"
+msgid "Experience"
+msgstr "Werkervaring"
+
+#: src/Compat/LegacyConstants.php:145
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_TYPE_LABEL"
+msgid "type"
+msgstr "type"
+
+#: src/Compat/LegacyConstants.php:146
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_FUNCTION_LABEL"
+msgid "function"
+msgstr "functie"
+
+#: src/Compat/LegacyConstants.php:147
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_DESCRIPTION_LABEL"
+msgid "description"
+msgstr "omschrijving"
+
+#: src/Compat/LegacyConstants.php:148
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_COMPANY_LABEL"
+msgid "company"
+msgstr "bedrijf"
+
+#: src/Compat/LegacyConstants.php:149
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_STARTDATE_LABEL"
+msgid "from"
+msgstr "van"
+
+#: src/Compat/LegacyConstants.php:150
+msgctxt "EMOL_ACCOUNT_APP_EXPERIENCE_ENDDATE_LABEL"
+msgid "until"
+msgstr "tot"
+
+#: src/Compat/LegacyConstants.php:151
+msgctxt "EMOL_ACCOUNT_APP_IDENTIFICATION_LABEL"
+msgid "Official documents"
+msgstr "Officiele documenten"
+
+#: src/Compat/LegacyConstants.php:152
+msgctxt "EMOL_ACCOUNT_APP_IDENTIFICATION_TYPE_LABEL"
+msgid "type"
+msgstr "type"
+
+#: src/Compat/LegacyConstants.php:153
+msgctxt "EMOL_ACCOUNT_APP_IDENTIFICATION_NUMBER_LABEL"
+msgid "number"
+msgstr "nummer / omschrijving"
+
+#: src/Compat/LegacyConstants.php:154
+msgctxt "EMOL_ACCOUNT_APP_IDENTIFICATION_EXPARATIONDATE_LABEL"
+msgid "valid until"
+msgstr "geldig tot"
+
+#: src/Compat/LegacyConstants.php:155
+msgctxt "EMOL_ACCOUNT_APP_IDENTIFICATION_DOCUMENT_LABEL"
+msgid "document"
+msgstr "document"
+
+#: src/Compat/LegacyConstants.php:156
+msgctxt "EMOL_ALREADY_ONBOARD"
+msgid "Already signed up with us? Click here."
+msgstr "Staat u al ingeschreven bij ons? klik hier."
+
+#: src/Compat/LegacyConstants.php:157
+msgctxt "EMOL_IS_ALREADY_ONBOARD"
+msgid "You have already registered with us."
+msgstr "U staat reeds ingeschreven bij ons."
+
+#: src/Compat/LegacyConstants.php:158
+msgctxt "EMOL_ERR_REQUIRED"
+msgid "required"
+msgstr "verplicht veld"
+
+#: src/Compat/LegacyConstants.php:159
+msgctxt "EMOL_ERR_VALID_EMAIL"
+msgid "enter a valid e-mail address"
+msgstr "gebruik een geldig mailadres"
+
+#: src/Compat/LegacyConstants.php:160
+msgctxt "EMOL_ERR_MIN_CHAR_ZIPCODE"
+msgid "Enter at least 6 chars"
+msgstr "minimaal 6 karakters"
+
+#: src/Compat/LegacyConstants.php:161
+msgctxt "EMOL_ERR_MIN_CHAR_PASSWORD"
+msgid "Enter at least 5 chars"
+msgstr "minimaal 5 karakters"
+
+#: src/Compat/LegacyConstants.php:162
+msgctxt "EMOL_FORM_WAIT"
+msgid "Please wait"
+msgstr "Een moment geduld"
+
+#: src/Compat/LegacyConstants.php:163
+msgctxt "EMOL_ACCOUNT_EMPTY"
+msgid "<i>no description</i>"
+msgstr "<i>Geen omschrijving</i>"
+
+#: src/Compat/LegacyConstants.php:164
+msgctxt "EMOL_ACCOUNT_CHANGE"
+msgid "Change my data"
+msgstr "Wijzig mijn gegevens"
+
+#: src/Compat/LegacyConstants.php:165
+msgctxt "EMOL_SEARCH_READMORE"
+msgid "read more >> "
+msgstr "lees meer &raquo; "
+
+#: src/Compat/LegacyConstants.php:166
+msgctxt "EMOL_OR"
+msgid "or"
+msgstr "of"
+
+#: src/Compat/LegacyConstants.php:167
+msgctxt "EMOL_PAGE"
+msgid "Page: "
+msgstr "Pagina: "
+
+#: src/Compat/LegacyConstants.php:168
+msgctxt "EMOL_LOGGEDINAS"
+msgid "Logged on as: "
+msgstr "Ingelogd als "
+
+#: src/Compat/LegacyConstants.php:169
+msgctxt "EMOL_ACCOUNT_TITLE"
+msgid "Account"
+msgstr "Account"
+
+#: src/Compat/LegacyConstants.php:170
+msgctxt "EMOL_GENDER"
+msgid "Gender"
+msgstr "Geslacht"
+
+#: src/Compat/LegacyConstants.php:171
+msgctxt "EMOL_BIRTHDATE"
+msgid "Date of birth"
+msgstr "Geboortedatum"
+
+#: src/Compat/LegacyConstants.php:172
+msgctxt "EMOL_MALE"
+msgid "Man"
+msgstr "Man"
+
+#: src/Compat/LegacyConstants.php:173
+msgctxt "EMOL_FEMALE"
+msgid "Female"
+msgstr "Vrouw"
+
+#: src/Compat/LegacyConstants.php:174
+msgctxt "EMOL_REACT"
+msgid "Comment"
+msgstr "Reageren"
+
+#: src/Compat/LegacyConstants.php:175
+msgctxt "EMOL_APPLY"
+msgid "Apply"
+msgstr "Solliciteren"
+
+#: src/Compat/LegacyConstants.php:176
+msgctxt "EMOL_FIRSTNAME"
+msgid "First name"
+msgstr "Voornaam"
+
+#: src/Compat/LegacyConstants.php:177
+msgctxt "EMOL_MIDDLENAME"
+msgid "Middle name"
+msgstr "Tussenv."
+
+#: src/Compat/LegacyConstants.php:178
+msgctxt "EMOL_LASTNAME"
+msgid "Last name"
+msgstr "Achternaam"
+
+#: src/Compat/LegacyConstants.php:179
+msgctxt "EMOL_BSN"
+msgid "Social security nr"
+msgstr "BSN nummer"
+
+#: src/Compat/LegacyConstants.php:180
+msgctxt "EMOL_ADDRESS"
+msgid "Address"
+msgstr "Adres"
+
+#: src/Compat/LegacyConstants.php:181
+msgctxt "EMOL_NATIONALITY"
+msgid "Nationality"
+msgstr "Nationaliteit"
+
+#: src/Compat/LegacyConstants.php:182
+msgctxt "EMOL_STREET"
+msgid "Street"
+msgstr "Straat"
+
+#: src/Compat/LegacyConstants.php:183
+msgctxt "EMOL_HOUSENUMBER"
+msgid "housnr."
+msgstr "huisnr."
+
+#: src/Compat/LegacyConstants.php:184
+msgctxt "EMOL_EXTENSION"
+msgid "exten."
+msgstr "toev."
+
+#: src/Compat/LegacyConstants.php:185
+msgctxt "EMOL_ZIPCODE"
+msgid "Zipcode"
+msgstr "Postcode"
+
+#: src/Compat/LegacyConstants.php:186
+msgctxt "EMOL_CITY"
+msgid "Place"
+msgstr "Woonplaats"
+
+#: src/Compat/LegacyConstants.php:187
+msgctxt "EMOL_COUNTRY"
+msgid "Country"
+msgstr "Land"
+
+#: src/Compat/LegacyConstants.php:188
+msgctxt "EMOL_PHONE"
+msgid "Phone number"
+msgstr "Telefoon"
+
+#: src/Compat/LegacyConstants.php:189
+msgctxt "EMOL_CONTACTVIA"
+msgid "How did you find us?"
+msgstr "Hoe kwam u hier terecht?"
+
+#: src/Compat/LegacyConstants.php:190
+msgctxt "EMOL_EMAIL"
+msgid "E-mail address"
+msgstr "E-mailadres"
+
+#: src/Compat/LegacyConstants.php:191
+msgctxt "EMOL_ON"
+msgid "On"
+msgstr "Aan"
+
+#: src/Compat/LegacyConstants.php:192
+msgctxt "EMOL_OFF"
+msgid "Off"
+msgstr "Uit"
+
+#: src/Compat/LegacyConstants.php:193
+msgctxt "EMOL_ONLINE"
+msgid "Online"
+msgstr "Online"
+
+#: src/Compat/LegacyConstants.php:194
+msgctxt "EMOL_OFFLINE"
+msgid "Offline"
+msgstr "Offline"
+
+#: src/Compat/LegacyConstants.php:195
+msgctxt "EMOL_YES"
+msgid "Yes"
+msgstr "Ja"
+
+#: src/Compat/LegacyConstants.php:196
+msgctxt "EMOL_YES_REQ"
+msgid "Yes + required"
+msgstr "Ja + verplicht"
+
+#: src/Compat/LegacyConstants.php:197
+msgctxt "EMOL_REQ"
+msgid "Required"
+msgstr "Verplicht"
+
+#: src/Compat/LegacyConstants.php:198
+msgctxt "EMOL_NO"
+msgid "No"
+msgstr "Nee"
+
+#: src/Compat/LegacyConstants.php:199
+msgctxt "EMOL_BACK"
+msgid "Back"
+msgstr "Terug"
+
+#: src/Compat/LegacyConstants.php:200
+msgctxt "EMOL_LOGIN_USER"
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#: src/Compat/LegacyConstants.php:201
+msgctxt "EMOL_LOGIN_PASS"
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: src/Compat/LegacyConstants.php:202
+msgctxt "EMOL_APPLY_CV"
+msgid "CV"
+msgstr "CV"
+
+#: src/Compat/LegacyConstants.php:203
+msgctxt "EMOL_APPLY_PICTURE"
+msgid "Photo"
+msgstr "(Pas)foto"
+
+#: src/Compat/LegacyConstants.php:204
+msgctxt "EMOL_APPLY_MOTIVATION"
+msgid "Motivation"
+msgstr "Motivatie"
+
+#: src/Compat/LegacyConstants.php:205
+msgctxt "EMOL_APPLY_MATCHPROFILE"
+msgid "Your match profile"
+msgstr "Uw match profiel"
+
+#: src/Compat/LegacyConstants.php:206
+msgctxt "EMOL_APPLY_LINKEDIN"
+msgid "Apply with LinkedIn"
+msgstr "Solliciteer met LinkedIn"
+
+#: src/Compat/LegacyConstants.php:207
+msgctxt "EMOL_APPLY_SEND"
+msgid "Send your application"
+msgstr "Sollicitatie verzenden"
+
+#: src/Compat/LegacyConstants.php:208
+msgctxt "EMOL_APPLY_MANDATORY"
+msgid "(*=required)"
+msgstr "(*=verplicht veld)"
+
+#: src/Compat/LegacyConstants.php:209
+msgctxt "EMOL_APPLY_HEADER"
+msgid "You are applying for the vacancy:"
+msgstr "Je solliciteert op de volgende vacature:"
+
+#: src/Compat/LegacyConstants.php:210
+msgctxt "EMOL_ACCOUNT_APP_MSG_SAVED"
+msgid "Your new data is sent to us for approval. It may take some time before changes are visible!"
+msgstr "Uw nieuwe gegevens zijn verstuurd naar ons ter goedkeuring. Het kan dus even duren voordat je wijzigingen zichtbaar zijn!"
+
+#: src/Compat/LegacyConstants.php:211
+msgctxt "EMOL_ACCOUNT_APP_MSG_MUTATION"
+msgid "Note: The modified data is not yet not finalized and incorporated. When you apply to a job these changes will not be passed."
+msgstr "Let op: De door jou gewijzigde gegevens zijn nog niet definitief verwerkt in ons systeem. Bij je sollicitaties zullen deze wijzigingen nog niet worden doorgegeven."
+
+#: src/Compat/LegacyConstants.php:212
+msgctxt "EMOL_ACCOUNT_COMP_MSG_MUTATION"
+msgid "Note: The modified data is not yet finalized and incorporated into our system."
+msgstr "Let op: De door u gewijzigde gegevens zijn nog niet definitief verwerkt in ons systeem."
+
+#: src/Compat/LegacyConstants.php:213
+msgctxt "EMOL_APPLY_FAIL_MSG"
+msgid "Something went wrong in your application. Please try again."
+msgstr "Er ging iets fout tijdens uw sollicitatie, daarom is deze niet verstuurd. Probeer het alstublieft nog een keer."
+
+#: src/Compat/LegacyConstants.php:214
+msgctxt "EMOL_MENU_LOGIN"
+msgid "Login"
+msgstr "Login"
+
+#: src/Compat/LegacyConstants.php:215
+msgctxt "EMOL_MENU_LOGOUT"
+msgid "Logout"
+msgstr "Uitloggen"
+
+#: src/Compat/LegacyConstants.php:216
+msgctxt "EMOL_ADMIN_GLOBAL"
+msgid "EazyMatch"
+msgstr "EazyMatch"
+
+#: src/Compat/LegacyConstants.php:217
+msgctxt "EMOL_ADMIN_MANAGER"
+msgid "Managers"
+msgstr "Managers"
+
+#: src/Compat/LegacyConstants.php:218
+msgctxt "EMOL_ADMIN_STYLESHEET"
+msgid "Styling"
+msgstr "Styling"
+
+#: src/Compat/LegacyConstants.php:219
+msgctxt "EMOL_ADMIN_SHARING"
+msgid "Connectivity"
+msgstr "Connectiviteit"
+
+#: src/Compat/LegacyConstants.php:220
+msgctxt "EMOL_ADMIN_SHORTCODES"
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+#: src/Compat/LegacyConstants.php:221
+msgctxt "EMOL_ADMIN_THEME"
+msgid "EazyTheme"
+msgstr "EazyTheme"
+
+#: src/Compat/LegacyConstants.php:222
+msgctxt "EMOL_ADMIN_FORM"
+msgid "Forms"
+msgstr "Formulieren"
+
+#: src/Compat/LegacyConstants.php:223
+msgctxt "EMOL_ADMIN_FORM_APP_BIRTH"
+msgid "Date of birth"
+msgstr "Geboortedatum"
+
+#: src/Compat/LegacyConstants.php:224
+msgctxt "EMOL_ADMIN_FORM_APP_PHOTO"
+msgid "Photo"
+msgstr "(Pas)foto"
+
+#: src/Compat/LegacyConstants.php:225
+msgctxt "EMOL_ADMIN_FORM_APP_CV"
+msgid "CV"
+msgstr "CV"
+
+#: src/Compat/LegacyConstants.php:226
+msgctxt "EMOL_ADMIN_ACC_FORM"
+msgid "Account forms"
+msgstr "Accountformulieren"
+
+#: src/Compat/LegacyConstants.php:227
+msgctxt "EMOL_ADMIN_LICENCE"
+msgid "Your Licence"
+msgstr "Uw licentie"
+
+#: src/Compat/LegacyConstants.php:228
+msgctxt "EMOL_ADMIN_FILTERS"
+msgid "Filter on type (no selection = everything)"
+msgstr "Filter op type (geen selectie = alles)"
+
+#: src/Compat/LegacyConstants.php:229
+msgctxt "EMOL_ADMIN_ACCOUNT"
+msgid "Accounts"
+msgstr "Accounts"
+
+#: src/Compat/LegacyConstants.php:230
+msgctxt "EMOL_ADMIN_JOB"
+msgid "Jobs"
+msgstr "Vacatures"
+
+#: src/Compat/LegacyConstants.php:231
+msgctxt "EMOL_ADMIN_CV"
+msgid "Resume-DB"
+msgstr "CV-database"
+
+#: src/Compat/LegacyConstants.php:232
+msgctxt "EMOL_ADMIN_CV_SECURE"
+msgid "login required"
+msgstr "Alleen wanneer ingelogd"
+
+#: src/Compat/LegacyConstants.php:233
+msgctxt "EMOL_ADMIN_CV_ERROR_SECURE"
+msgid "Message when no access"
+msgstr "Melding geen toegang"
+
+#: src/Compat/LegacyConstants.php:234
+msgctxt "EMOL_ADMIN_SETTINGS"
+msgid "Settings"
+msgstr "Instellingen"
+
+#: src/Compat/LegacyConstants.php:235
+msgctxt "EMOL_ADMIN_MSGNORESULT"
+msgid "Message on no results"
+msgstr "Bericht bij geen resultaat"
+
+#: src/Compat/LegacyConstants.php:236
+msgctxt "EMOL_ADMIN_MSGJOBOFFLINE"
+msgid "Message on offline job"
+msgstr "Bericht bij opvragen verlopen vacature"
+
+#: src/Compat/LegacyConstants.php:237
+msgctxt "EMOL_ADMIN_RESULTSPERPAGE"
+msgid "Amount of results per page"
+msgstr "Aantal resultaten per pagina"
+
+#: src/Compat/LegacyConstants.php:238
+msgctxt "EMOL_ADMIN_SAVEMSG"
+msgid "Settings saved. NOTE: if you changed your url structure, update your permalinks!"
+msgstr "Instellingen opgeslagen. LET OP: Vergeet niet uw Permalinks bij te werken wanneer u de url structuur gewijzigd heeft!"
+
+#: src/Compat/LegacyConstants.php:239
+msgctxt "EMOL_ADMIN_SAVED"
+msgid "Saved."
+msgstr "Opgeslagen."
+
+#: src/Compat/LegacyConstants.php:240
+msgctxt "EMOL_ADMIN_BREAKING_UPDATE"
+msgid "This update contains breaking changes:"
+msgstr "Deze update bevat breaking changes:"
+
+#: src/Compat/LegacyConstants.php:241
+msgctxt "EMOL_ADMIN_FORM_APP"
+msgid "Applicant subscription form"
+msgstr "Kandidaat formulier"
+
+#: src/Compat/LegacyConstants.php:242
+msgctxt "EMOL_ADMIN_FORM_COMPANY"
+msgid "Company subscription form"
+msgstr "Bedrijven formulier"
+
+#: src/Compat/LegacyConstants.php:243
+msgctxt "EMOL_ADMIN_JOBDISPLAY_URL"
+msgid "Job url"
+msgstr "Vacature weergave url"
+
+#: src/Compat/LegacyConstants.php:244
+msgctxt "EMOL_ADMIN_JOBDISPLAY_PAGE"
+msgid "Job page"
+msgstr "Vacature weergave pagina"
+
+#: src/Compat/LegacyConstants.php:245
+msgctxt "EMOL_ADMIN_JOBSEARCH_PAGE"
+msgid "Job search page"
+msgstr "Job zoek page"
+
+#: src/Compat/LegacyConstants.php:246
+msgctxt "EMOL_ADMIN_JOBSEARCH_URL"
+msgid "Job search url"
+msgstr "Vacature zoek url"
+
+#: src/Compat/LegacyConstants.php:247
+msgctxt "EMOL_ADMIN_APPLY_EMAIL"
+msgid "Apply with e-mail"
+msgstr "Solliciteer via e-mail"
+
+#: src/Compat/LegacyConstants.php:248
+msgctxt "EMOL_ADMIN_APPLY_EMAIL_TEXT"
+msgid "Text button, apply with e-mail"
+msgstr "Tekst button e-mail sollicitatie"
+
+#: src/Compat/LegacyConstants.php:249
+msgctxt "EMOL_ADMIN_JOB_TEXTS"
+msgid "Textblocks"
+msgstr "Tekstblokken"
+
+#: src/Compat/LegacyConstants.php:250
+msgctxt "EMOL_ADMIN_APPLY_PAGE"
+msgid "Apply page"
+msgstr "Sollicitatie pagina"
+
+#: src/Compat/LegacyConstants.php:251
+msgctxt "EMOL_ADMIN_JOBSEARCH_LOGOS"
+msgid "Logo's companys visible?"
+msgstr "Logo's bedrijven zichtbaar?"
+
+#: src/Compat/LegacyConstants.php:252
+msgctxt "EMOL_ADMIN_JOBSEARCH_DESCR"
+msgid "Short description in search result?"
+msgstr "Korte omschrijving in zoekresultaat?"
+
+#: src/Compat/LegacyConstants.php:253
+msgctxt "EMOL_ADMIN_JOBSEARCH_REGIO"
+msgid "Region in search result?"
+msgstr "Regio in zoekresultaat?"
+
+#: src/Compat/LegacyConstants.php:254
+msgctxt "EMOL_ADMIN_JOBSEARCH_CITY"
+msgid "Cityname in search results?"
+msgstr "Plaatsnaam in zoekresultaat?"
+
+#: src/Compat/LegacyConstants.php:255
+msgctxt "EMOL_ADMIN_JOBSEARCH_DATE"
+msgid "Date"
+msgstr "Plaatsingsdatum"
+
+#: src/Compat/LegacyConstants.php:256
+msgctxt "EMOL_ADMIN_JOBSEARCH_STARTDATE"
+msgid "Start date"
+msgstr "Start datum"
+
+#: src/Compat/LegacyConstants.php:257
+msgctxt "EMOL_ADMIN_JOBSEARCH_ENDDATE"
+msgid "End date"
+msgstr "Eind datum"
+
+#: src/Compat/LegacyConstants.php:258
+msgctxt "EMOL_ADMIN_JOBSEARCH_HOURS"
+msgid "Hours"
+msgstr "Beschikbare uren"
+
+#: src/Compat/LegacyConstants.php:259
+msgctxt "EMOL_ADMIN_JOBHEADER"
+msgid "Job heading"
+msgstr "Vacature kop"
+
+#: src/Compat/LegacyConstants.php:260
+msgctxt "EMOL_ADMIN_APPLY_PROCESS_DIRECT"
+msgid "Sollicitatie direct opnemen in systeem"
+msgstr "Sollicitatie direct opnemen in systeem"
+
+#: src/Compat/LegacyConstants.php:261
+msgctxt "EMOL_ADMIN_APPLYING"
+msgid "Apply settings"
+msgstr "Sollicitatie instellingen"
+
+#: src/Compat/LegacyConstants.php:262
+msgctxt "EMOL_ADMIN_APPLY_URL"
+msgid "Apply url"
+msgstr "Sollicitatie url"
+
+#: src/Compat/LegacyConstants.php:263
+msgctxt "EMOL_ADMIN_APPLY_URL_REDIRECT"
+msgid "Url to thankyou page"
+msgstr "Url met bedankpagina"
+
+#: src/Compat/LegacyConstants.php:264
+msgctxt "EMOL_ADMIN_APPLY_URL_FREE"
+msgid "Url for open application"
+msgstr "Url voor open inschrijving"
+
+#: src/Compat/LegacyConstants.php:265
+msgctxt "EMOL_ADMIN_MSGAFTERAPPLY"
+msgid "Message after application"
+msgstr "Bericht na inschrijving/soll."
+
+#: src/Compat/LegacyConstants.php:266
+msgctxt "EMOL_ADMIN_JOBCOMPEXCLUDE"
+msgid "Matchprofiel parts to exclude"
+msgstr "Matchprofiel items niet weergeven"
+
+#: src/Compat/LegacyConstants.php:267
+msgctxt "EMOL_WARNING_ALREADY_APPLYED"
+msgid "Warning existing application"
+msgstr "Waarschuwing bestaande sollicitatie"
+
+#: src/Compat/LegacyConstants.php:268
+msgctxt "EMOL_ADMIN_CVDISPLAY_URL"
+msgid "CV url"
+msgstr "CV weergave url"
+
+#: src/Compat/LegacyConstants.php:269
+msgctxt "EMOL_ADMIN_CV_PICTURE"
+msgid "Display photos"
+msgstr "Foto's weergeven"
+
+#: src/Compat/LegacyConstants.php:270
+msgctxt "EMOL_ADMIN_CV_DESC"
+msgid "Description in results"
+msgstr "Omschrijving in resultaat"
+
+#: src/Compat/LegacyConstants.php:271
+msgctxt "EMOL_ADMIN_CV_HEADER"
+msgid "CV heading"
+msgstr "CV kop"
+
+#: src/Compat/LegacyConstants.php:272
+msgctxt "EMOL_ADMIN_CVSEARCH_URL"
+msgid "Search url"
+msgstr "CV zoeken url"
+
+#: src/Compat/LegacyConstants.php:273
+msgctxt "EMOL_ADMIN_REACTING"
+msgid "Comment settings (for company\\'s)"
+msgstr "Reageer instellingen"
+
+#: src/Compat/LegacyConstants.php:274
+msgctxt "EMOL_ADMIN_REACT_URL"
+msgid "Url for comments"
+msgstr "Url voor reacties"
+
+#: src/Compat/LegacyConstants.php:275
+msgctxt "EMOL_ADMIN_REACT_FREE_URL"
+msgid "Url for open registration"
+msgstr "Url voor open aanmelding"
+
+#: src/Compat/LegacyConstants.php:276
+msgctxt "EMOL_ADMIN_MSGAFTERREACT"
+msgid "Thanks for your registration!"
+msgstr "Bedankt voor uw aanmelding."
+
+#: src/Compat/LegacyConstants.php:277
+msgctxt "EMOL_AVG_READ_CONFIRM"
+msgid "Ik heb de privacy statement gelezen en ga hiermee akkoord"
+msgstr "Ik heb de privacy statement gelezen en ga hiermee akkoord"
+
+#: src/Compat/LegacyConstants.php:278
+msgctxt "EMOL_AVG_TITLE"
+msgid "Privacyverklaring / Wet AVG"
+msgstr "Privacyverklaring / Wet AVG"
+
+#: src/Compat/LegacyConstants.php:279
+msgctxt "EMOL_AVG"
+msgid "Privacystatement:"
+msgstr "\n<p class=\"emol-avg-p\">Wij vragen om uw persoonsgegevens. De persoonsgegevens in het formulier zullen wij gebruiken met de volgende redenen:</p>\n\n\t<h3 class=\"emol-avg-h\">GEGEVENS</h3>\n<p class=\"emol-avg-p\">\n\tWij verzamelen de gegevens/informatie\n\t<ul>\n\t<li>Voor- en achternaam</li>\n\t<li>Contactgegevens (adresgegevens, telefoonnummer, e-mailadres)</li>\n\t<li>Arbeidsverleden en wensen </li>\n\t<li>Profielgegevens (vaardigheden en competenties)</li>\n\t<li>Curriculum Vitae</li> \n\t</ul>\n</p>\n\n\t<h3 class=\"emol-avg-h\">IDENTITEIT</h3>\n<p class=\"emol-avg-p\">\n\t<ul>\n\t<li>de verantwoordelijke voor het verzamelen en verwerken van uw gegevens is bereikbaar via telefoonnummer <strong>{avg_phone}</strong> of e-mail <strong>{avg_email}</strong></li>\n\t<li>de aangestelde functionaris voor gegevensbescherming is <strong>{avg_name}</strong></li>\n\t</ul>\n</p>\n\n\n\t<h3 class=\"emol-avg-h\">DOEL</h3>\n<p class=\"emol-avg-p\">\n\t<ul>\n\t<li>uw gegevens worden verzameld ten behoeve van ons arbeidsbemiddelingstraject</li>\n\t<li>om eventueel contact met u op te nemen omtrent uw profiel en wensen </li>\n\t<li>voor het uitvoeren van activiteiten als werving, selectie, en aanbieden/voorstellen/bemiddelen/plaatsen richting onze opdrachtgevers</li>\n\t</ul>\n</p>\n\n\n<h3 class=\"emol-avg-h\">BEWAARTERMIJN</h3>\n<p class=\"emol-avg-p\">\nWij bewaren uw persoonsgegevens niet langer dan strikt nodig is om de doelen te realiseren, waarvoor uw gegevens worden verzameld.\n</p>\n\n<h3 class=\"emol-avg-h\">DELEN</h3>\n<p class=\"emol-avg-p\">\nWij delen uw persoonsgegevens met derden indien dit zinvol is voor de uitvoering van ons arbeidsbemiddelingstraject, of om te voldoen aan een wettelijke verplichting. Indien een opdrachtgever in het buiten de EU opereert kan het delen buiten EU-lamden plaatsvinden.\n</p>\n\n<h3 class=\"emol-avg-h\">RECHTEN</h3>\n<p class=\"emol-avg-p\">\nU heeft het recht om uw persoonsgegevens in te zien, te corrigeren of te verwijderen. \nU kunt een verzoek tot inzage, correctie of verwijdering, alsmede toestemming deze te delen met derden sturen naar {avg_email}. Wij zullen zo snel mogelijk, maar binnen vier weken, op uw verzoek reageren.\n</p>\n\n<h3 class=\"emol-avg-h\">BEVEILIGEN</h3>\n<p class=\"emol-avg-p\">\nWe nemen de bescherming van uw gegevens serieus en neemt passende maatregelen om misbruik, verlies, onbevoegde toegang, ongewenste openbaarmaking en ongeoorloofde wijziging tegen te gaan. \nOnze website maakt gebruik van een betrouwbaar SSL Certificaat om te borgen dat uw persoonsgegevens niet in verkeerde handen vallen. \nAls u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, \nof indien u meer informatie wenst over de beveiliging van door ons verzamelde persoonsgegevens, neem dan contact met de hierboven aangegeven verantwoordelijke.\n</p>\n"
+
+#: src/Compat/LegacyConstants.php:280
+msgctxt "EMOL_ADMIN_FORM_AVG"
+msgid "Privacy"
+msgstr "AVG wet"
+
+#: src/Compat/LegacyConstants.php:281
+msgctxt "EMOL_ADMIN_FORM_THEME"
+msgid "Form appearance"
+msgstr "Formulierweergave"
+
+#: src/Compat/LegacyConstants.php:282
+msgctxt "EMOL_ADMIN_FORM_THEME_JQUERY"
+msgid "jQuery UI"
+msgstr "jQuery UI"
+
+#: src/Compat/LegacyConstants.php:283
+msgctxt "EMOL_ADMIN_FORM_THEME_JQUERY_HINT"
+msgid "Current implementation. Forms keep using the selected jQuery UI theme."
+msgstr "Huidige implementatie. Formulieren gebruiken het gekozen jQuery UI-thema."
+
+#: src/Compat/LegacyConstants.php:284
+msgctxt "EMOL_ADMIN_FORM_THEME_NATIVE"
+msgid "Native"
+msgstr "Native"
+
+#: src/Compat/LegacyConstants.php:285
+msgctxt "EMOL_ADMIN_FORM_THEME_NATIVE_HINT"
+msgid "Modern layout that inherits type, colour and buttons from your WordPress theme."
+msgstr "Moderne layout die lettertype, kleur en knopstijl van je WordPress-thema volgt."
+
+#: src/Compat/LegacyConstants.php:286
+msgctxt "EMOL_ADMIN_FORM_THEME_ATELIER"
+msgid "Atelier"
+msgstr "Atelier"
+
+#: src/Compat/LegacyConstants.php:287
+msgctxt "EMOL_ADMIN_FORM_THEME_ATELIER_HINT"
+msgid "EazyMatch theme: a warm application dossier, independent of the site theme."
+msgstr "Eigen EazyMatch-thema: warm dossier, onafhankelijk van je website-thema."
+
+#: src/Compat/LegacyConstants.php:288
+msgctxt "EMOL_ADMIN_FORM_THEME_HARBOR"
+msgid "Harbor"
+msgstr "Harbor"
+
+#: src/Compat/LegacyConstants.php:289
+msgctxt "EMOL_ADMIN_FORM_THEME_HARBOR_HINT"
+msgid "EazyMatch theme: cool and precise, with a clear focus state on the active row."
+msgstr "Eigen EazyMatch-thema: strak en koel, met duidelijke focus op het actieve veld."
+
+#: src/Compat/LegacyConstants.php:290
+msgctxt "EMOL_ADMIN_FORM_THEME_QUARTZ"
+msgid "Quartz"
+msgstr "Quartz"
+
+#: src/Compat/LegacyConstants.php:291
+msgctxt "EMOL_ADMIN_FORM_THEME_QUARTZ_HINT"
+msgid "EazyMatch theme: light and open, with soft fields and an iris accent."
+msgstr "Eigen EazyMatch-thema: licht en ruim, met zachte velden en een iris-accent."
+
+#: src/Compat/LegacyConstants.php:292
+msgctxt "EMOL_ADMIN_FORM_THEME_SIGNAL"
+msgid "Signal"
+msgstr "Signal"
+
+#: src/Compat/LegacyConstants.php:293
+msgctxt "EMOL_ADMIN_FORM_THEME_SIGNAL_HINT"
+msgid "EazyMatch theme: industrial, with asphalt black and a signal-orange accent."
+msgstr "Eigen EazyMatch-thema: industrieel, met asfaltzwart en een oranje signaalkleur."
+
+#: src/Compat/LegacyConstants.php:294
+msgctxt "EMOL_AVG_NAME"
+msgid "Name"
+msgstr "Verantwoordelijke"
+
+#: src/Compat/LegacyConstants.php:295
+msgctxt "EMOL_AVG_EMAIL"
+msgid "E-mail"
+msgstr "E-mail"
+
+#: src/Compat/LegacyConstants.php:296
+msgctxt "EMOL_AVG_PHONE"
+msgid "Phonenumber"
+msgstr "Telefoonnummer"
+
+#: src/Cron.php:20
+msgid "Every 6 hours"
+msgstr "Elke 6 uur"
+
+#: src/Forms/Apply/ApplyFields.php:32
+#: src/Forms/Company/CompanyForm.php:187
+msgid "Salutation"
+msgstr "Aanhef"
+
+#: src/Forms/Apply/ApplyFields.php:32
+#: src/Forms/Company/CompanyForm.php:187
+msgid "Mr."
+msgstr "Dhr."
+
+#: src/Forms/Apply/ApplyFields.php:32
+#: src/Forms/Company/CompanyForm.php:187
+msgid "Ms."
+msgstr "Mevr."
+
+#: src/Forms/Apply/ApplyFields.php:62
+msgid "Country"
+msgstr "Land"
+
+#: src/Forms/Apply/ApplyFields.php:65
+msgid "Nationality"
+msgstr "Nationaliteit"
+
+#: src/Forms/Apply/ApplyFields.php:66
+msgid "Marital status"
+msgstr "Burgerlijke staat"
+
+#: src/Forms/Apply/ApplyFields.php:69
+msgid "Second phone number"
+msgstr "Telefoon 2"
+
+#: src/Forms/Apply/ApplyFields.php:73
+msgid "Citizen service number (BSN)"
+msgstr "Burgerservicenummer (BSN)"
+
+#: src/Forms/Apply/ApplyFields.php:76
+msgid "Branch"
+msgstr "Vestiging"
+
+#: src/Forms/Apply/ApplyFields.php:88
+msgid "Highest level of education"
+msgstr "Hoogst genoten opleiding"
+
+#: src/Forms/Apply/ApplyFields.php:89
+msgid "Preferred work area"
+msgstr "Werkgebied/plaats"
+
+#: src/Forms/Apply/ApplyFields.php:90
+msgid "Hours available per week"
+msgstr "Aantal uur beschikbaar"
+
+#: src/Forms/Apply/ApplyFields.php:91
+msgid "Desired salary"
+msgstr "Gewenst salaris"
+
+#: src/Forms/Apply/ApplyFields.php:96
+msgid "How did you find us?"
+msgstr "Hoe kwam u hier terecht?"
+
+#: src/Forms/Apply/ApplyFields.php:112
+msgid "Motivation"
+msgstr "Motivatie"
+
+#: src/Forms/Apply/ApplyFields.php:128
+msgid "I have read the privacy statement and agree to it"
+msgstr "Ik heb de privacyverklaring gelezen en ga hiermee akkoord"
+
+#. translators: 1: allowed extensions, 2: maximum size
+#: src/Forms/Apply/ApplyFields.php:145
+#, php-format
+msgid "%1$s, maximum %2$s"
+msgstr "%1$s, maximaal %2$s"
+
+#: src/Forms/Apply/ApplyForm.php:46
+msgid "Thank you for your application."
+msgstr "Bedankt voor uw sollicitatie."
+
+#: src/Forms/Apply/ApplyForm.php:49
+msgid "Something went wrong with your application. Please try again."
+msgstr "Er ging iets mis met uw sollicitatie. Probeer het opnieuw."
+
+#: src/Forms/Apply/ApplyForm.php:54
+msgid "Your application could not be sent. Please check the form and try again."
+msgstr "Uw sollicitatie kon niet worden verzonden. Controleer het formulier en probeer het opnieuw."
+
+#: src/Forms/Apply/ApplyForm.php:64
+msgid "Send application"
+msgstr "Sollicitatie verzenden"
+
+#: src/Forms/Apply/ApplyForm.php:76
+msgid "Open application"
+msgstr "Open sollicitatie"
+
+#. translators: %s: job name
+#: src/Forms/Apply/ApplyForm.php:80
+#, php-format
+msgid "Apply for \"%s\""
+msgstr "Solliciteren op \"%s\""
+
+#: src/Forms/Apply/ApplyForm.php:105
+#: src/Forms/Company/CompanyForm.php:86
+msgid "Please confirm that you are not a robot."
+msgstr "Bevestig dat u geen robot bent."
+
+#: src/Forms/Apply/ApplyForm.php:115
+#: src/Forms/Apply/ApplyForm.php:228
+msgid "Your application could not be sent right now. Please try again later."
+msgstr "Uw sollicitatie kan nu niet worden verzonden. Probeer het later opnieuw."
+
+#: src/Forms/Apply/ApplyForm.php:252
+#: src/Forms/Company/CompanyForm.php:270
+msgid "Please choose a file."
+msgstr "Kies een bestand."
+
+#: src/Forms/Apply/ApplyForm.php:294
+msgid "You are applying for the {job}:"
+msgstr "U solliciteert op de {job}:"
+
+#: src/Forms/Apply/ApplyForm.php:304
+msgid "You have already applied for this {job}."
+msgstr "U hebt al gesolliciteerd op deze {job}."
+
+#: src/Forms/Apply/ApplyForm.php:310
+msgid "Applying as"
+msgstr "Solliciteren als"
+
+#: src/Forms/Company/CompanyForm.php:38
+msgid "Thank you for your registration."
+msgstr "Bedankt voor uw inschrijving."
+
+#: src/Forms/Company/CompanyForm.php:41
+msgid "Your registration failed. Please contact us."
+msgstr "Uw inschrijving is mislukt. Neem contact met ons op."
+
+#: src/Forms/Company/CompanyForm.php:57
+msgid "Send request"
+msgstr "Aanvraag verzenden"
+
+#: src/Forms/Company/CompanyForm.php:66
+msgid "Respond to {applicant}"
+msgstr "Reageren op {applicant}"
+
+#: src/Forms/Company/CompanyForm.php:66
+msgid "Register your {company}"
+msgstr "Schrijf uw {company} in"
+
+#: src/Forms/Company/CompanyForm.php:97
+msgid "Your request could not be sent right now. Please try again later."
+msgstr "Uw aanvraag kan nu niet worden verzonden. Probeer het later opnieuw."
+
+#: src/Forms/Company/CompanyForm.php:188
+#: templates/account/company.php:44
+msgid "Company name"
+msgstr "Bedrijfsnaam"
+
+#: src/Forms/Company/CompanyForm.php:220
+msgid "Department"
+msgstr "Afdeling"
+
+#: src/Forms/Company/CompanyForm.php:221
+#: templates/account/company.php:71
+msgid "Chamber of Commerce number"
+msgstr "KvK-nummer"
+
+#: src/Forms/Company/CompanyForm.php:222
+#: src/Forms/Company/CompanyForm.php:246
+#: templates/account/company-applications.php:14
+#: templates/account/company-jobs.php:14
+msgid "{Job}"
+msgstr "{Job}"
+
+#: src/Forms/Company/CompanyForm.php:223
+msgid "Which position do you offer?"
+msgstr "Welke functie biedt u aan?"
+
+#: src/Forms/Company/CompanyForm.php:224
+msgid "{Job} document"
+msgstr "{Job}document"
+
+#: src/Forms/Company/CompanyForm.php:226
+#: templates/account/company.php:95
+msgid "Company logo (at least 200px wide)"
+msgstr "Bedrijfslogo (minimaal 200px breed)"
+
+#: src/Forms/Company/CompanyForm.php:227
+#: src/Forms/Company/CompanyForm.php:248
+msgid "Details of your request"
+msgstr "Omschrijving van uw aanvraag"
+
+#: src/Forms/Company/CompanyForm.php:239
+msgid "on behalf of"
+msgstr "namens"
+
+#: src/Forms/FormState.php:58
+#: src/Forms/FormState.php:76
+msgid "This field is required."
+msgstr "Dit veld is verplicht."
+
+#: src/Forms/FormState.php:64
+msgid "Enter a valid date."
+msgstr "Vul een geldige datum in."
+
+#: src/Forms/FormState.php:82
+msgid "Enter a valid email address."
+msgstr "Vul een geldig e-mailadres in."
+
+#: src/Frontend/Routes.php:58
+msgid "{Jobs}"
+msgstr "{Jobs}"
+
+#: src/Frontend/Routes.php:81
+msgid "Profiles"
+msgstr "Profielen"
+
+#: src/Jobs/JobPages.php:76
+msgid "The vacancies cannot be loaded right now. Please try again later."
+msgstr "De vacatures kunnen nu niet worden geladen. Probeer het later opnieuw."
+
+#: src/Jobs/JobPages.php:109
+msgid "{Job} not available"
+msgstr "{Job} niet beschikbaar"
+
+#: src/Jobs/JobPages.php:143
+#: src/Widgets/SearchWidget.php:15
+#: templates/jobs/search-form.php:34
+msgid "Search"
+msgstr "Zoeken"
+
+#: src/Security/Uploads.php:62
+#: src/Security/Uploads.php:70
+#: src/Security/Uploads.php:86
+msgid "The file could not be uploaded."
+msgstr "Het bestand kon niet worden geüpload."
+
+#. translators: %s: maximum file size, e.g. "10 MB"
+#: src/Security/Uploads.php:67
+#, php-format
+msgid "The file is too large (maximum %s)."
+msgstr "Het bestand is te groot (maximaal %s)."
+
+#. translators: %s: list of allowed file extensions
+#: src/Security/Uploads.php:81
+#, php-format
+msgid "This file type is not allowed. Allowed: %s."
+msgstr "Dit bestandstype is niet toegestaan. Toegestaan: %s."
+
+#: src/Seo/Sharing.php:43
+msgid "Email"
+msgstr "E-mail"
+
+#: src/Widgets/CandidatesByTypeWidget.php:18
+msgid "Profiles by type"
+msgstr "Profielen per soort"
+
+#: src/Widgets/CandidatesByTypeWidget.php:18
+msgid "Profiles from the CV database with one characteristic."
+msgstr "Profielen uit de cv-database met één kenmerk."
+
+#: src/Widgets/CandidatesByTypeWidget.php:24
+#: src/Widgets/JobsByTypeWidget.php:26
+#: src/Widgets/LatestJobsWidget.php:25
+#: src/Widgets/LoginWidget.php:22
+#: src/Widgets/SearchWidget.php:21
+#: src/Widgets/TagsWidget.php:24
+msgid "Title"
+msgstr "Titel"
+
+#: src/Widgets/CandidatesByTypeWidget.php:25
+#: src/Widgets/JobsByTypeWidget.php:27
+msgid "Characteristic"
+msgstr "Kenmerk"
+
+#: src/Widgets/CandidatesByTypeWidget.php:26
+#: src/Widgets/JobsByTypeWidget.php:29
+#: src/Widgets/LatestJobsWidget.php:27
+msgid "Show description"
+msgstr "Omschrijving tonen"
+
+#: src/Widgets/JobsByTypeWidget.php:20
+msgid "Jobs by type"
+msgstr "Vacatures per soort"
+
+#: src/Widgets/JobsByTypeWidget.php:20
+msgid "Vacancies with one characteristic."
+msgstr "Vacatures met één kenmerk."
+
+#: src/Widgets/JobsByTypeWidget.php:28
+#: src/Widgets/LatestJobsWidget.php:26
+msgid "Number of items"
+msgstr "Aantal items"
+
+#: src/Widgets/JobsByTypeWidget.php:52
+msgid "All"
+msgstr "Alle"
+
+#: src/Widgets/LatestJobsWidget.php:19
+msgid "Latest jobs"
+msgstr "Laatste vacatures"
+
+#: src/Widgets/LatestJobsWidget.php:19
+msgid "The most recent published vacancies."
+msgstr "De meest recent gepubliceerde vacatures."
+
+#: src/Widgets/LoginWidget.php:17
+msgid "Login for candidates and contacts."
+msgstr "Inloggen voor kandidaten en contactpersonen."
+
+#: src/Widgets/LoginWidget.php:52
+msgid "My details"
+msgstr "Mijn gegevens"
+
+#: src/Widgets/SearchWidget.php:15
+msgid "Search form for vacancies."
+msgstr "Zoekformulier voor vacatures."
+
+#: src/Widgets/SearchWidget.php:22
+msgid "Button text"
+msgstr "Tekst van de knop"
+
+#: src/Widgets/SearchWidget.php:23
+msgid "Text of the reset link"
+msgstr "Tekst van de link om alles te tonen"
+
+#: src/Widgets/TagsWidget.php:18
+msgid "Tag cloud"
+msgstr "Tagwolk"
+
+#: src/Widgets/TagsWidget.php:18
+msgid "Competences of the published vacancies as search links."
+msgstr "Kenmerken van de gepubliceerde vacatures als zoeklinks."
+
+#: src/Widgets/TagsWidget.php:25
+msgid "Text before each tag"
+msgstr "Tekst voor elke tag"
+
+#: src/Widgets/TagsWidget.php:26
+msgid "Tags per group"
+msgstr "Tags per groep"
+
+#: templates/account/company-applications.php:14
+msgid "Date changed"
+msgstr "Datum gewijzigd"
+
+#: templates/account/company-applications.php:14
+msgid "{Applicant}"
+msgstr "{Applicant}"
+
+#: templates/account/company-applications.php:23
+msgid "No description"
+msgstr "Geen omschrijving"
+
+#: templates/account/company-jobs.php:14
+#: templates/jobs/item.php:66
+msgid "Start date"
+msgstr "Startdatum"
+
+#: templates/account/company-jobs.php:14
+#: templates/jobs/item.php:72
+msgid "End date"
+msgstr "Einddatum"
+
+#: templates/account/company-jobs.php:22
+msgid "Online"
+msgstr "Online"
+
+#: templates/account/company-jobs.php:22
+msgid "Offline"
+msgstr "Offline"
+
+#: templates/account/company-menu.php:6
+msgid "Account"
+msgstr "Account"
+
+#: templates/account/company.php:30
+msgid "Your changes have been sent to us for approval. It may take a little while before they are processed."
+msgstr "Uw wijzigingen zijn ter goedkeuring naar ons verstuurd. Het kan even duren voordat ze zijn verwerkt."
+
+#: templates/account/company.php:32
+msgid "Note: your changes have not been processed yet. You see the changed details below."
+msgstr "Let op: uw wijzigingen zijn nog niet verwerkt. Hieronder ziet u de gewijzigde gegevens."
+
+#: templates/account/company.php:75
+msgid "Line of business"
+msgstr "Branche"
+
+#: templates/account/company.php:83
+msgid "Company size"
+msgstr "Bedrijfsgrootte"
+
+#: templates/account/company.php:91
+msgid "Company profile"
+msgstr "Bedrijfsprofiel"
+
+#: templates/account/company.php:100
+msgid "Save"
+msgstr "Opslaan"
+
+#: templates/account/fields/grid.php:20
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: templates/account/fields/grid.php:33
+msgid "+ Add line"
+msgstr "+ Regel toevoegen"
+
+#: templates/account/fields/select.php:8
+#: templates/forms/field.php:111
+msgid "Choose…"
+msgstr "Kies…"
+
+#: templates/account/profile.php:18
+msgid "Profile sections"
+msgstr "Onderdelen van het profiel"
+
+#: templates/account/profile.php:29
+msgid "Your changes have been saved."
+msgstr "Uw wijzigingen zijn opgeslagen."
+
+#: templates/account/profile.php:46
+msgid "Save changes"
+msgstr "Wijzigingen opslaan"
+
+#: templates/candidates/detail.php:24
+msgid "Age"
+msgstr "Leeftijd"
+
+#: templates/candidates/detail.php:30
+msgid "About this {applicant}"
+msgstr "Over deze {applicant}"
+
+#: templates/candidates/detail.php:40
+#: templates/candidates/item.php:24
+msgid "Request more information"
+msgstr "Meer informatie aanvragen"
+
+#: templates/candidates/item.php:25
+#: templates/jobs/item.php:86
+msgid "Read more"
+msgstr "Lees meer"
+
+#: templates/candidates/list.php:21
+#: templates/widgets/candidate-list.php:27
+msgid "View all profiles"
+msgstr "Bekijk alle profielen"
+
+#. translators: 1: number of profiles, 2: current page, 3: number of pages
+#: templates/candidates/results.php:28
+#, php-format
+msgid "Profiles: %1$s, page %2$s of %3$s"
+msgstr "Profielen: %1$s, pagina %2$s van %3$s"
+
+#: templates/forms/field.php:62
+msgid "Day"
+msgstr "Dag"
+
+#: templates/forms/field.php:63
+msgid "Month"
+msgstr "Maand"
+
+#: templates/forms/field.php:64
+msgid "Year"
+msgstr "Jaar"
+
+#: templates/forms/field.php:96
+msgid "Read the privacy statement"
+msgstr "Lees de privacyverklaring"
+
+#: templates/forms/form.php:31
+msgid "Please check the following"
+msgstr "Controleer het volgende"
+
+#: templates/forms/form.php:57
+msgid "Fields marked with <span class=\"emol-required\" aria-hidden=\"true\">*</span> are required."
+msgstr "Velden met een <span class=\"emol-required\" aria-hidden=\"true\">*</span> zijn verplicht."
+
+#: templates/forms/form.php:66
+msgid "I am not a robot"
+msgstr "Ik ben geen robot"
+
+#: templates/forms/form.php:67
+msgid "Verifying…"
+msgstr "Bezig met controleren…"
+
+#: templates/forms/form.php:68
+msgid "Verified"
+msgstr "Gecontroleerd"
+
+#: templates/forms/form.php:69
+msgid "Verification failed. Please try again."
+msgstr "Controle mislukt. Probeer het opnieuw."
+
+#: templates/forms/form.php:76
+msgid "Please wait…"
+msgstr "Een moment geduld…"
+
+#: templates/forms/form.php:78
+msgid "Back"
+msgstr "Terug"
+
+#: templates/jobs/detail.php:17
+msgid "Apply"
+msgstr "Solliciteer"
+
+#: templates/jobs/detail.php:42
+msgid "Code"
+msgstr "Code"
+
+#: templates/jobs/detail.php:47
+#: templates/jobs/item.php:53
+msgid "Region"
+msgstr "Regio"
+
+#: templates/jobs/detail.php:52
+msgid "{Job} date"
+msgstr "{Job}datum"
+
+#: templates/jobs/detail.php:73
+msgid "Features of this {job}"
+msgstr "Kenmerken van deze {job}"
+
+#: templates/jobs/item.php:31
+msgid "None"
+msgstr "Geen"
+
+#: templates/jobs/item.php:60
+msgid "Posted on"
+msgstr "Geplaatst op"
+
+#: templates/jobs/item.php:78
+msgid "Hours"
+msgstr "Uren"
+
+#: templates/jobs/item.php:85
+msgid "Apply now"
+msgstr "Direct solliciteren"
+
+#: templates/jobs/not-found.php:15
+msgid "Unfortunately this {job} has been filled."
+msgstr "Helaas is deze {job} al vervuld."
+
+#: templates/jobs/not-found.php:17
+#: templates/widgets/job-list.php:35
+msgid "View all {jobs}"
+msgstr "Bekijk alle {jobs}"
+
+#. translators: 1: number of jobs, 2: current page, 3: number of pages
+#: templates/jobs/results.php:28
+#, php-format
+msgid "{Jobs}: %1$s, page %2$s of %3$s"
+msgstr "{Jobs}: %1$s, pagina %2$s van %3$s"
+
+#: templates/jobs/search-form.php:41
+msgid "Postcode or city / distance"
+msgstr "Postcode of plaats / afstand"
+
+#: templates/jobs/search-form.php:44
+msgid "Distance"
+msgstr "Afstand"
+
+#. translators: %d: distance in kilometres
+#: templates/jobs/search-form.php:50
+#, php-format
+msgid "%d km"
+msgstr "%d km"
+
+#: templates/jobs/search-form.php:60
+msgid "Province"
+msgstr "Provincie"
+
+#: templates/jobs/search-form.php:63
+msgid "All provinces"
+msgstr "Alle provincies"
+
+#: templates/jobs/search-form.php:77
+msgid "No preference"
+msgstr "Geen voorkeur"
+
+#: templates/partials/pagination.php:23
+msgid "Pages"
+msgstr "Pagina's"
+
+#: templates/partials/pagination.php:26
+msgid "First page"
+msgstr "Eerste pagina"
+
+#: templates/partials/pagination.php:27
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+#: templates/partials/pagination.php:39
+msgid "Next page"
+msgstr "Volgende pagina"
+
+#: templates/partials/pagination.php:40
+msgid "Last page"
+msgstr "Laatste pagina"
+
+#: templates/partials/sharing.php:13
+#: templates/partials/sharing.php:15
+msgid "Share"
+msgstr "Delen"
+
+#: templates/partials/sharing.php:18
+msgid "(opens in a new window)"
+msgstr "(opent in een nieuw venster)"
+
+#: templates/widgets/account.php:13
+msgid "Logged in as"
+msgstr "Ingelogd als"
+
+#. translators: 1: required PHP version, 2: required WordPress version, 3: current PHP version, 4: current WordPress version
+#: wp-eazymatch.php:40
+#, php-format
+msgid "EazyMatch 8 needs PHP %1$s and WordPress %2$s or newer. This site runs PHP %3$s and WordPress %4$s. The plugin is not active."
+msgstr "EazyMatch 8 heeft PHP %1$s en WordPress %2$s of nieuwer nodig. Deze site draait PHP %3$s en WordPress %4$s. De plugin is niet actief."
+
+#: build/frontend.js:1
+msgid "This is not a valid email address"
+msgstr "Dit is een ongeldig e-mailadres"
+
+#: build/frontend.js:1
+msgid "This field is required or not filled in correctly"
+msgstr "Dit veld is niet of niet goed ingevuld"
+
+#: build/frontend.js:1
+msgid "Are you sure you want to remove this line?"
+msgstr "Weet u zeker dat u deze regel wilt verwijderen?"
