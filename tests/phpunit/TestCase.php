@@ -62,9 +62,12 @@ abstract class TestCase extends WP_UnitTestCase
             $result = $result(...array_values($arguments));
         }
 
+        // ['__error' => 'melding']: Core meldt een fout (bijvoorbeeld een methode die een oude Core niet kent).
+        $body = is_array($result) && isset($result['__error']) ? ['success' => false, 'message' => $result['__error']] : ['success' => true, 'result' => $result];
+
         return [
             'headers' => [],
-            'body' => (string) wp_json_encode(['success' => true, 'result' => $result]),
+            'body' => (string) wp_json_encode($body),
             'response' => ['code' => 200, 'message' => 'OK'],
             'cookies' => [],
             'filename' => null,

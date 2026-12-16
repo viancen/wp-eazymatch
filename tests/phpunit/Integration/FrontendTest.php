@@ -17,7 +17,7 @@ final class FrontendTest extends TestCase
         self::assertSame(['jobs', 'searchjobs', 'jobpage', 'job', 'apply', 'cv', 'react'], array_keys(Shortcodes::registry()));
 
         $blocks = array_filter(array_keys(\WP_Block_Type_Registry::get_instance()->get_all_registered()), static fn (string $n): bool => str_starts_with($n, 'eazymatch/'));
-        self::assertCount(12, $blocks);
+        self::assertCount(13, $blocks); // 12 weergaven + het paginablok
     }
 
     public function test_job_list_uses_the_published_jobs_and_escapes_them(): void
