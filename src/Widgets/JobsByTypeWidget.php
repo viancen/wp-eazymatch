@@ -40,7 +40,7 @@ final class JobsByTypeWidget extends Widget
             'prefix' => 'emol_typejobs',
             'jobs' => Plugin::get(JobRepository::class)->siteSearch($filter, 0, (int) $instance['limit']),
             'show_description' => (bool) $instance['show_description'],
-            'more_url' => Urls::jobSearch(Options::slug('emol_job_search_page') !== '' ? '' : 'all'),
+            'more_url' => Urls::jobSearch('all'),
             'empty' => Options::string('emol_job_no_result'),
         ]);
     }

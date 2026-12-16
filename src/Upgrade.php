@@ -40,6 +40,8 @@ final class Upgrade
             foreach (['emol_sharing_trovit', 'emol_sharing_simplyhired', 'emol_sharing_uitzendbureau', 'emol_sharing_tiny'] as $option) {
                 delete_option($option);
             }
+            // De taal volgt voortaan WordPress.
+            delete_option('emol_lang');
             delete_option('emol_rewrite_signature');
         }
 

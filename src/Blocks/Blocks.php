@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace EazyMatch\WordPress\Blocks;
 
 use EazyMatch\WordPress\Frontend\Shortcodes;
+use EazyMatch\WordPress\Pages\PageContent;
+use EazyMatch\WordPress\Pages\Pages;
 use EazyMatch\WordPress\Plugin;
 use EazyMatch\WordPress\Widgets\CandidatesByTypeWidget;
 use EazyMatch\WordPress\Widgets\JobsByTypeWidget;
@@ -54,7 +56,7 @@ final class Blocks
         wp_register_script('eazymatch-blocks', plugins_url('build/blocks.js', EMOL_FILE), $asset['dependencies'], $asset['version'], true);
         wp_set_script_translations('eazymatch-blocks', 'wp-eazymatch', EMOL_DIR . '/languages');
 
-        foreach (array_merge(array_keys(self::VIEWS), array_keys(self::WIDGETS)) as $name) {
+        foreach (array_merge(array_keys(self::VIEWS), array_keys(self::WIDGETS), ['page']) as $name) {
             register_block_type(EMOL_DIR . '/blocks/' . $name, [
                 'render_callback' => fn (array $attributes, string $content, WP_Block $block): string => $this->render($name, $attributes),
             ]);
@@ -72,19 +74,27 @@ final class Blocks
     /** Keuzelijsten voor de blokinstellingen (kenmerken uit Core, een uur gecachet). */
     public function editorData(): void
     {
-        if (! Plugin::api()->isConfigured()) {
-            return;
+        $functions = [];
+        foreach (Pages::labels() as $function => $label) {
+            if (Pages::definitions()[$function]['route'] !== null) {
+                $functions[] = ['value' => $function, 'label' => $label['title'], 'description' => $label['description']];
+            }
         }
+        $configured = Plugin::api()->isConfigured();
         wp_add_inline_script('eazymatch-blocks', 'window.eazymatchBlocks = ' . wp_json_encode([
-            'jobCharacteristics' => self::options(JobsByTypeWidget::characteristics('Jobvaluestatus')),
-            'candidateCharacteristics' => self::options(JobsByTypeWidget::characteristics('Applicantvaluestatus')),
+            'pageFunctions' => $functions,
+            'jobCharacteristics' => $configured ? self::options(JobsByTypeWidget::characteristics('Jobvaluestatus')) : [],
+            'candidateCharacteristics' => $configured ? self::options(JobsByTypeWidget::characteristics('Applicantvaluestatus')) : [],
         ]) . ';', 'before');
     }
 
     /** @param array<string, mixed> $attributes */
     public function render(string $name, array $attributes): string
     {
-        if (isset(self::VIEWS[$name])) {
+        if ($name === 'page') {
+            // De Router heeft het subadres al afgehandeld (zie PageContent); op een andere pagina toont het blok niets.
+            $html = Plugin::get(PageContent::class)->body((string) ($attributes['function'] ?? '')) ?? '';
+        } elseif (isset(self::VIEWS[$name])) {
             $html = Plugin::get(Shortcodes::class)->render(['view' => self::VIEWS[$name]] + self::shortcodeAttributes($name, $attributes));
         } else {
             $class = self::WIDGETS[$name];

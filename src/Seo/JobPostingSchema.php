@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace EazyMatch\WordPress\Seo;
 
+use EazyMatch\WordPress\Core\CompanyProfile;
+use EazyMatch\WordPress\Core\CoreLogo;
+use EazyMatch\WordPress\Plugin;
 use EazyMatch\WordPress\Routing\Urls;
 use EazyMatch\WordPress\Settings\Options;
 use EazyMatch\WordPress\Support\Dates;
@@ -39,10 +42,23 @@ final class JobPostingSchema
     public static function data(array $job): array
     {
         $description = trim((string) ($job['description'] ?? ''));
-        $country = Options::string('emol_base_country') ?: 'NL';
+        $profile = Plugin::get(CompanyProfile::class);
+        $base = $profile->address();
+        // Werkplek: het adres van de vacature, anders het bedrijfsadres (instelling of EazyMatch).
+        $jobAddress = is_array($job['Address'] ?? null) ? $job['Address'] : [];
+        $hasJobAddress = trim((string) ($jobAddress['city'] ?? '')) !== '';
+        $address = $hasJobAddress ? [
+            'street' => trim((string) ($jobAddress['street'] ?? '') . ' ' . (string) ($jobAddress['housenumber'] ?? '') . ' ' . (string) ($jobAddress['extension'] ?? '')),
+            'zipcode' => (string) ($jobAddress['zipcode'] ?? ''),
+            'city' => (string) $jobAddress['city'],
+            'region' => (string) ($jobAddress['Province']['name'] ?? ''),
+            'country' => $base['country'],
+        ] : $base;
 
-        $organization = ['@type' => 'Organization', 'name' => get_bloginfo('name'), 'sameAs' => home_url('/')];
-        $logo = get_site_icon_url(512);
+        $organization = ['@type' => 'Organization', 'name' => $profile->name() ?: get_bloginfo('name'), 'sameAs' => home_url('/')];
+        $logoId = (int) get_option(CoreLogo::ATTACHMENT_OPTION) ?: (int) get_option('emol_theme_logo_id');
+        $logo = $logoId > 0 ? (string) wp_get_attachment_image_url($logoId, 'full') : '';
+        $logo = $logo !== '' ? $logo : get_site_icon_url(512);
         if ($logo !== '') {
             $organization['logo'] = $logo;
         }
@@ -54,17 +70,17 @@ final class JobPostingSchema
             'description' => $description !== '' ? $description : (string) ($job['name'] ?? ''),
             'datePosted' => self::date($job['startpublished'] ?? null) ?? gmdate('c'),
             'employmentType' => self::employmentTypes($job),
-            'identifier' => ['@type' => 'PropertyValue', 'name' => get_bloginfo('name'), 'value' => (string) ($job['id'] ?? '')],
+            'identifier' => ['@type' => 'PropertyValue', 'name' => $organization['name'], 'value' => (string) ($job['id'] ?? '')],
             'url' => Urls::job($job),
             'jobLocation' => [
                 '@type' => 'Place',
                 'address' => array_filter([
                     '@type' => 'PostalAddress',
-                    'streetAddress' => Options::string('emol_base_address'),
-                    'addressLocality' => Options::string('emol_base_city'),
-                    'addressRegion' => Options::string('emol_base_region'),
-                    'postalCode' => Options::string('emol_base_zipcode'),
-                    'addressCountry' => $country,
+                    'streetAddress' => trim(preg_replace('/\s+/', ' ', $address['street']) ?? ''),
+                    'addressLocality' => $address['city'],
+                    'addressRegion' => $address['region'],
+                    'postalCode' => $address['zipcode'],
+                    'addressCountry' => $address['country'],
                 ], static fn ($value) => $value !== ''),
             ],
             'hiringOrganization' => $organization,

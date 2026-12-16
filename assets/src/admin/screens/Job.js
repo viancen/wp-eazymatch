@@ -1,13 +1,13 @@
 import { Button, CheckboxControl, TextControl } from '@wordpress/components';
 import { useMemo } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { post, useScreenData } from '../api';
+import { post, screenUrl, useScreenData } from '../api';
 import CompetenceSelect from '../components/CompetenceSelect';
 import Screen from '../components/Screen';
 import Section from '../components/Section';
 import Tree from '../components/Tree';
 import useDraft from '../components/useDraft';
-import { NumberField, PageSelect, SettingsContext, Slug, Text, Textarea, Toggle } from '../components/fields';
+import { NumberField, SettingsContext, Text, Textarea, Toggle } from '../components/fields';
 import { useSiteSettings } from '../settings';
 
 export default function Job() {
@@ -58,18 +58,10 @@ export default function Job() {
 				needsConnection
 				connected={data?.connected}
 			>
-				<Section title={__('Addresses', 'wp-eazymatch')} description={__('These addresses are created by the plugin; a page with this name must not exist.', 'wp-eazymatch')}>
-					<Slug name="emol_job_url" label={__('Vacancy address', 'wp-eazymatch')} help={__('For example: vacancy-detail', 'wp-eazymatch')} />
-					<Slug name="emol_job_search_url" label={__('Search address', 'wp-eazymatch')} help={__('For example: search-vacancies', 'wp-eazymatch')} />
-					<Slug name="emol_apply_url" label={__('Application address', 'wp-eazymatch')} help={__('For example: apply-vacancy', 'wp-eazymatch')} />
-					<Slug name="emol_apply_url_free" label={__('Open application address', 'wp-eazymatch')} help={__('For example: open-application', 'wp-eazymatch')} />
-				</Section>
-
-				<Section title={__('Pages', 'wp-eazymatch')} description={__('Your own WordPress pages with an EazyMatch block or shortcode. When set, these are used instead of the addresses above.', 'wp-eazymatch')}>
-					<PageSelect name="emol_job_page" pages={data?.pages} label={__('Vacancy page', 'wp-eazymatch')} help={__('Page with [eazymatch view="job"]', 'wp-eazymatch')} />
-					<PageSelect name="emol_job_search_page" pages={data?.pages} label={__('Search results page', 'wp-eazymatch')} help={__('Page with [eazymatch view="jobpage"]', 'wp-eazymatch')} />
-					<PageSelect name="emol_apply_page" pages={data?.pages} label={__('Application page', 'wp-eazymatch')} help={__('Page with [eazymatch view="apply"]', 'wp-eazymatch')} />
-					<PageSelect name="emol_apply_url_success_redirect" pages={data?.pages} label={__('Thank-you page', 'wp-eazymatch')} help={__('Shown after a successful application.', 'wp-eazymatch')} />
+				<Section title={__('Pages', 'wp-eazymatch')}>
+					<p>
+						{__('The vacancy overview, vacancy, application and thank-you pages are managed under Pages.', 'wp-eazymatch')} <a href={screenUrl('pages')}>{__('Go to Pages', 'wp-eazymatch')}</a>
+					</p>
 				</Section>
 
 				<Section title={__('Search results', 'wp-eazymatch')}>

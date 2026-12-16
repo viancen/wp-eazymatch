@@ -12,9 +12,15 @@ import Styling from './screens/Styling';
 import Sharing from './screens/Sharing';
 import Shortcodes from './screens/Shortcodes';
 import Theme from './screens/Theme';
+import Setup from './screens/Setup';
+import Pages from './screens/Pages';
+import Locked from './components/Locked';
+import { config } from './api';
 
 const SCREENS = {
 	global: Global,
+	setup: Setup,
+	pages: Pages,
 	job: Job,
 	managers: Managers,
 	cv: Cv,
@@ -34,12 +40,15 @@ function Snackbars() {
 	return <SnackbarList className="eazymatch-admin__snackbars" notices={notices} onRemove={removeNotice} />;
 }
 
+/** Zonder werkende verbinding alleen Verbinding, de installatie en het shortcode-overzicht. */
+const OPEN = ['global', 'setup', 'shortcodes'];
+
 export default function App({ screen }) {
-	const Screen = SCREENS[screen] || Global;
+	const Screen = !config.connected && !OPEN.includes(screen) ? Locked : SCREENS[screen] || Global;
 
 	return (
 		<>
-			<Screen />
+			<Screen screen={screen} />
 			<Snackbars />
 		</>
 	);

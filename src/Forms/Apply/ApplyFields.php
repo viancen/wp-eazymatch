@@ -117,14 +117,16 @@ final class ApplyFields
     /** Privacyverklaring (EazyMatch › AVG wet), met de plaatshouders {avg_phone}, {avg_email}, {avg_name}. */
     public static function consentField(): ?Field
     {
+        $contact = \EazyMatch\WordPress\Plugin::get(\EazyMatch\WordPress\Core\CompanyProfile::class)->privacyContact();
         $statement = trim(Options::string('emol_frm_avg'));
         if ($statement === '') {
             return null;
         }
         $statement = strtr($statement, [
-            '{avg_phone}' => Options::string('emol_frm_avg_phone'),
-            '{avg_email}' => Options::string('emol_frm_avg_email'),
-            '{avg_name}' => Options::string('emol_frm_avg_name'),
+            // Eigen invulling (Privacy), anders de bedrijfsgegevens uit EazyMatch.
+            '{avg_phone}' => $contact['phone'],
+            '{avg_email}' => $contact['email'],
+            '{avg_name}' => $contact['name'],
         ]);
 
         return new Field('emol-avg-check', 'consent', __('I have read the privacy statement and agree to it', 'wp-eazymatch'), true, id: 'emol-avg-check', row: 'emol-avg-row', html: $statement);

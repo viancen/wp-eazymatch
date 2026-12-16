@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eazymatch/page",
+	"title": "EazyMatch page",
+	"category": "eazymatch",
+	"icon": "admin-page",
+	"description": "The content of an EazyMatch page (vacancy, application form, account …); what it shows follows from the address.",
+	"keywords": ["eazymatch", "recruitment"],
+	"textdomain": "wp-eazymatch",
+	"attributes": {
+		"function": {
+			"type": "string",
+			"default": "jobs"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": ["wide", "full"],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "eazymatch-blocks",
+	"style": "eazymatch"
+}

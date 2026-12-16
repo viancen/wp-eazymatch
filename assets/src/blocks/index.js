@@ -68,6 +68,12 @@ const settings = {
 			showDescription: toggle(__('Show description', 'wp-eazymatch')),
 		},
 	},
+	'eazymatch/page': {
+		preview: false,
+		controls: {
+			function: select(__('Function', 'wp-eazymatch'), data.pageFunctions),
+		},
+	},
 	'eazymatch/candidates-by-type': {
 		controls: {
 			title: text(__('Title', 'wp-eazymatch')),
@@ -111,7 +117,11 @@ function edit(name) {
 					</InspectorControls>
 				)}
 				{config.preview === false ? (
-					<Placeholder icon={getBlockType(name)?.icon?.src} label={getBlockType(name)?.title} instructions={getBlockType(name)?.description} />
+					<Placeholder
+						icon={getBlockType(name)?.icon?.src}
+						label={name === 'eazymatch/page' ? (data.pageFunctions || []).find((f) => f.value === attributes.function)?.label || getBlockType(name)?.title : getBlockType(name)?.title}
+						instructions={name === 'eazymatch/page' ? (data.pageFunctions || []).find((f) => f.value === attributes.function)?.description || getBlockType(name)?.description : getBlockType(name)?.description}
+					/>
 				) : (
 					<ServerSideRender block={name} attributes={attributes} skipBlockSupportAttributes />
 				)}

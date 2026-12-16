@@ -8,13 +8,17 @@ use EazyMatch\WordPress\Accounts\AccountForms;
 use EazyMatch\WordPress\Accounts\CandidateProfileForm;
 use EazyMatch\WordPress\Api\ApiException;
 use EazyMatch\WordPress\Cache\ApiCache;
+use EazyMatch\WordPress\Core\CompanyProfile;
+use EazyMatch\WordPress\Core\CoreLogo;
 use EazyMatch\WordPress\Frontend\Shortcodes;
 use EazyMatch\WordPress\Jobs\JobFilter;
 use EazyMatch\WordPress\Jobs\JobTexts;
+use EazyMatch\WordPress\Pages\Pages;
 use EazyMatch\WordPress\Plugin;
 use EazyMatch\WordPress\Routing\Urls;
 use EazyMatch\WordPress\Seo\Sharing;
 use EazyMatch\WordPress\Settings\Options;
+use EazyMatch\WordPress\Theme\ThemeInstaller;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -31,6 +35,7 @@ use WP_REST_Server;
 final class RestController
 {
     public const NAMESPACE = 'eazymatch/v1';
+    public const CONNECTED_OPTION = 'emol_connection_ok';
 
     public function routes(): void
     {
@@ -44,6 +49,13 @@ final class RestController
             ]);
         };
 
+        // Publiek: foto van de manager van een gepubliceerde vacature (contactblok), met HTTP-cache.
+        register_rest_route(self::NAMESPACE, '/manager-photo/(?P<job>\d+)', [
+            'methods' => WP_REST_Server::READABLE,
+            'callback' => [$this, 'managerPhoto'],
+            'permission_callback' => '__return_true',
+        ]);
+
         $route('data/(?P<screen>[a-z-]+)', WP_REST_Server::READABLE, [$this, 'data']);
         $route('job', WP_REST_Server::CREATABLE, [$this, 'saveJob']);
         $route('managers', WP_REST_Server::CREATABLE, [$this, 'saveManagers']);
@@ -52,6 +64,11 @@ final class RestController
         $route('secret', WP_REST_Server::CREATABLE, [$this, 'secret']);
         $route('connection', WP_REST_Server::CREATABLE, [$this, 'connection']);
         $route('cache', WP_REST_Server::DELETABLE, [$this, 'flushCache']);
+        $route('theme/install', WP_REST_Server::CREATABLE, [$this, 'installTheme']);
+        $route('theme/activate', WP_REST_Server::CREATABLE, [$this, 'activateTheme']);
+        $route('theme/logo', WP_REST_Server::CREATABLE, [$this, 'importLogo']);
+        $route('pages/create', WP_REST_Server::CREATABLE, [$this, 'createPages']);
+        $route('pages/assign', WP_REST_Server::CREATABLE, [$this, 'assignPage']);
         $route('account-forms', WP_REST_Server::CREATABLE, [$this, 'saveAccountForm']);
         $route('account-forms/(?P<id>\d+)', WP_REST_Server::EDITABLE, [$this, 'saveAccountForm']);
         $route('account-forms/(?P<id>\d+)', WP_REST_Server::DELETABLE, [$this, 'deleteAccountForm']);
@@ -60,22 +77,28 @@ final class RestController
     public function data(WP_REST_Request $request): WP_REST_Response|WP_Error
     {
         $screen = (string) $request['screen'];
+        $core = self::connected();
         $data = [
-            'connected' => Plugin::api()->isConfigured(),
+            'connected' => $core,
             'instance' => Options::string('emol_instance'),
         ];
-        $core = Plugin::api()->isConfigured();
 
         return new WP_REST_Response($data + match ($screen) {
+            'status' => [
+                'configured' => Plugin::api()->isConfigured(),
+                'pagesComplete' => self::pagesData()['complete'],
+                'theme' => self::theme(),
+            ],
             'global' => [
+                'companies' => $core ? self::companies() : [],
+                'address' => $core ? Plugin::get(CompanyProfile::class)->address() : null,
                 'hasSecret' => Options::string('emol_secret') !== '',
                 'version' => EMOL_VERSION,
                 'presets' => self::presets(),
-                'connection' => $core ? self::testConnection(false) : null,
+                'connection' => Plugin::api()->isConfigured() ? ['ok' => $core, 'message' => $core ? __('Connected to EazyMatch.', 'wp-eazymatch') : __('No connection yet. Check the details and test the connection.', 'wp-eazymatch')] : null,
                 'theme' => self::theme(),
             ],
             'job' => [
-                'pages' => self::pages(),
                 'competences' => $core ? self::flatTree(Plugin::get(ApiCache::class)->tryRemember('competence', 'tree', [], [])) : [],
                 'jobTexts' => $core ? self::jobTexts() : [],
                 'statusTree' => $core ? self::treeChildren('Jobstatus') : [],
@@ -88,7 +111,7 @@ final class RestController
                 'terms' => ['job' => Plugin::terms()->singular('job'), 'jobs' => Plugin::terms()->plural('job')],
             ],
             'managers' => [
-                'users' => $core ? self::users() : [],
+                'users' => $core ? self::managers() : [],
                 'settings' => (object) Options::array('emol_manager_settings'),
             ],
             'cv' => [
@@ -108,6 +131,9 @@ final class RestController
                 'jobTexts' => $core ? self::jobTexts() : [],
             ],
             'theme' => ['theme' => self::theme(), 'defaultColor' => '#1f5eff'],
+            'avg' => ['contact' => $core ? self::coreContact() : null],
+            'styling' => ['presets' => self::presets()],
+            'pages', 'setup' => self::pagesData(),
             default => [],
         });
     }
@@ -199,6 +225,95 @@ final class RestController
         return new WP_REST_Response(['saved' => true]);
     }
 
+    public function installTheme(): WP_REST_Response|WP_Error
+    {
+        $result = Plugin::get(ThemeInstaller::class)->install();
+
+        return is_wp_error($result) ? $result : new WP_REST_Response(['theme' => self::theme()]);
+    }
+
+    public function activateTheme(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $result = Plugin::get(ThemeInstaller::class)->activate((bool) $request->get_param('frontPage'));
+
+        return is_wp_error($result) ? $result : new WP_REST_Response(['done' => $result, 'theme' => self::theme()]);
+    }
+
+    /** Het logo uit EazyMatch (opnieuw) ophalen en als themalogo gebruiken. */
+    public function importLogo(): WP_REST_Response|WP_Error
+    {
+        $id = Plugin::get(CoreLogo::class)->import(true);
+        if ($id <= 0) {
+            return new WP_Error('eazymatch_logo', __('EazyMatch has no logo for this company.', 'wp-eazymatch'), ['status' => 404]);
+        }
+        update_option('emol_theme_logo_id', $id);
+
+        return new WP_REST_Response(['logoId' => $id, 'theme' => self::theme()]);
+    }
+
+    /** Stuurt de foto als afbeelding (geen JSON) en stopt; 404 zonder foto. */
+    public function managerPhoto(WP_REST_Request $request): WP_REST_Response
+    {
+        $jobId = (int) $request['job'];
+        $key = 'emol_mphoto_' . $jobId;
+        $photo = get_transient($key);
+        if ($photo === false) {
+            $result = Plugin::api()->tryCall('job', 'getManagerPicturePublished', [$jobId]);
+            $photo = is_array($result) ? ['type' => (string) ($result['type'] ?? ''), 'content' => (string) ($result['content'] ?? '')] : [];
+            set_transient($key, $photo, 12 * HOUR_IN_SECONDS);
+        }
+        $bytes = is_array($photo) ? base64_decode((string) ($photo['content'] ?? ''), true) : false;
+        $type = is_array($photo) ? (string) ($photo['type'] ?? '') : '';
+        if ($bytes === false || $bytes === '' || ! in_array($type, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true)) {
+            return new WP_REST_Response(null, 404);
+        }
+        header('Content-Type: ' . $type);
+        header('Content-Length: ' . strlen($bytes));
+        header('Cache-Control: public, max-age=86400');
+        header('X-Content-Type-Options: nosniff');
+        echo $bytes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- afbeelding, type gecontroleerd
+        exit;
+    }
+
+    /** Maak de ontbrekende EazyMatch-pagina's aan (alle, of de meegegeven functies). */
+    public function createPages(WP_REST_Request $request): WP_REST_Response
+    {
+        $functions = $request->get_param('functions');
+        $functions = is_array($functions) ? array_values(array_intersect(array_map('strval', $functions), array_keys(Pages::definitions()))) : null;
+        $created = Pages::createMissing($functions);
+
+        return new WP_REST_Response(['created' => array_keys($created)] + self::pagesData());
+    }
+
+    /** Koppel een functie aan een bestaande pagina (0 = loskoppelen); zet het blok erin als het ontbreekt. */
+    public function assignPage(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $function = (string) $request->get_param('function');
+        $pageId = (int) $request->get_param('pageId');
+        if (! isset(Pages::definitions()[$function])) {
+            return new WP_Error('eazymatch_function', __('Unknown function.', 'wp-eazymatch'), ['status' => 400]);
+        }
+        $blockAdded = false;
+        if ($pageId > 0) {
+            $page = get_post($pageId);
+            if (! $page instanceof \WP_Post || $page->post_type !== 'page') {
+                return new WP_Error('eazymatch_page', __('This page does not exist.', 'wp-eazymatch'), ['status' => 400]);
+            }
+            foreach (array_keys(Pages::definitions()) as $other) {
+                if ($other !== $function && Pages::id($other) === $pageId) {
+                    return new WP_Error('eazymatch_page', __('This page is already used for another function.', 'wp-eazymatch'), ['status' => 400]);
+                }
+            }
+            $blockAdded = Pages::ensureBlock($function, $page);
+            if ($page->post_status !== 'publish' && $page->post_status !== 'private') {
+                wp_update_post(['ID' => $pageId, 'post_status' => 'publish']);
+            }
+        }
+        Pages::set($function, $pageId);
+
+        return new WP_REST_Response(['blockAdded' => $blockAdded] + self::pagesData());
+    }
+
     /** Het API-geheim: alleen schrijven, nooit lezen. Leeg laten = niet wijzigen. */
     public function secret(WP_REST_Request $request): WP_REST_Response
     {
@@ -264,27 +379,81 @@ final class RestController
         return new WP_REST_Response(self::accountForms());
     }
 
-    /** @return array{ok: bool, message: string} */
-    private static function testConnection(bool $fresh): array
+    /** @return array<string, mixed> */
+    private static function pagesData(): array
     {
+        $functions = [];
+        $labels = Pages::labels();
+        foreach (Pages::definitions() as $function => $definition) {
+            $id = Pages::id($function);
+            $page = $id > 0 ? get_post($id) : null;
+            $legacy = $definition['virtualOption'] !== null ? Options::slug($definition['virtualOption']) : '';
+            $functions[] = [
+                'key' => $function,
+                'title' => $labels[$function]['title'],
+                'description' => $labels[$function]['description'],
+                'pageId' => $id,
+                'pageTitle' => $page instanceof \WP_Post ? $page->post_title : '',
+                'url' => $id > 0 ? (string) get_permalink($id) : '',
+                'editUrl' => $id > 0 ? (string) get_edit_post_link($id, 'raw') : '',
+                'hasContent' => $page instanceof \WP_Post ? (Pages::hasEazyMatchContent($page) || $definition['route'] === null) : false,
+                'slug' => Pages::preferredSlug($function),
+                'legacy' => $legacy !== '' ? Urls::home($legacy) : '',
+            ];
+        }
+        $pages = get_pages(['sort_column' => 'post_title', 'post_status' => 'publish,private,draft']);
+
+        return [
+            'functions' => $functions,
+            'pageOptions' => array_map(static fn (\WP_Post $page): array => ['value' => $page->ID, 'label' => ($page->post_title !== '' ? $page->post_title : __('(no title)', 'wp-eazymatch')) . ' — /' . get_page_uri($page)], is_array($pages) ? $pages : []),
+            'logoutOptions' => array_merge([['value' => '', 'label' => __('Home page', 'wp-eazymatch')]], array_map(static fn (\WP_Post $page): array => ['value' => get_page_uri($page), 'label' => $page->post_title . ' — /' . get_page_uri($page)], is_array($pages) ? $pages : [])),
+            'complete' => array_reduce($functions, static fn (bool $carry, array $f): bool => $carry && $f['pageId'] > 0, true),
+        ];
+    }
+
+    /**
+     * Test de verbinding met een echte aanvraag (een sessiesleutel alleen bewijst niet dat het geheim klopt)
+     * en onthoudt het resultaat: zonder werkende verbinding staan de andere schermen op slot.
+     *
+     * @return array{ok: bool, message: string}
+     */
+    public static function testConnection(bool $fresh): array
+    {
+        if (! Plugin::api()->isConfigured()) {
+            delete_option(self::CONNECTED_OPTION);
+
+            return ['ok' => false, 'message' => __('Fill in the API address, instance name, key and secret.', 'wp-eazymatch')];
+        }
         if ($fresh) {
             Plugin::api()->resetSiteKey();
         }
         try {
-            Plugin::api()->siteKey();
+            Plugin::api()->call('job', 'getPublished', [1]);
+            update_option(self::CONNECTED_OPTION, time(), true);
 
             return ['ok' => true, 'message' => __('Connected to EazyMatch.', 'wp-eazymatch')];
         } catch (ApiException $e) {
+            delete_option(self::CONNECTED_OPTION);
+
             return ['ok' => false, 'message' => sprintf(/* translators: %s: error from EazyMatch */ __('No connection: %s', 'wp-eazymatch'), $e->getMessage())];
         }
     }
 
-    /** @return list<array{value: string, label: string}> */
-    private static function pages(): array
+    /** Werkt de verbinding (laatst getest)? Een site van 7.x met ingevulde gegevens wordt één keer getest. */
+    public static function connected(): bool
     {
-        $pages = get_pages(['sort_column' => 'post_title', 'post_status' => 'publish,private,draft']);
+        if (! Plugin::api()->isConfigured()) {
+            return false;
+        }
+        if (get_option(self::CONNECTED_OPTION)) {
+            return true;
+        }
+        if (get_transient('emol_connection_tried')) {
+            return false;
+        }
+        set_transient('emol_connection_tried', 1, 5 * MINUTE_IN_SECONDS);
 
-        return array_map(static fn (\WP_Post $page): array => ['value' => $page->post_name, 'label' => $page->post_title . ' (' . $page->post_name . ')'], is_array($pages) ? $pages : []);
+        return self::testConnection(false)['ok'];
     }
 
     /** Boom als platte lijst met diepte; niveau 0 is een groep (niet te kiezen, zoals in 7.x). @return list<array{id: int, name: string, level: int}> */
@@ -316,6 +485,67 @@ final class RestController
         $texts = Plugin::get(ApiCache::class)->tryRemember('form', 'getJobTextDescription', [], []);
 
         return array_values(array_map(static fn ($text): array => ['id' => $text['id'] ?? null, 'label' => (string) ($text['label'] ?? '')], array_filter(is_array($texts) ? $texts : [], 'is_array')));
+    }
+
+    /** Bedrijven (vestigingen) uit EazyMatch voor de keuze op het scherm Verbinding. @return list<array<string, mixed>> */
+    private static function companies(): array
+    {
+        return array_map(static fn (array $company): array => [
+            'id' => (int) ($company['id'] ?? 0),
+            'name' => (string) ($company['name'] ?? ''),
+            'main' => ! empty($company['main']),
+            'email' => (string) ($company['email'] ?? ''),
+            'phone' => (string) ($company['phone'] ?? ''),
+            'address' => is_array($company['address'] ?? null) ? $company['address'] : [],
+        ], Plugin::get(CompanyProfile::class)->companies());
+    }
+
+    /** De standaard-verantwoordelijke uit EazyMatch (voor de privacyverklaring). @return array{name: string, email: string, phone: string} */
+    private static function coreContact(): array
+    {
+        $profile = Plugin::get(CompanyProfile::class);
+
+        return ['name' => $profile->name(), 'email' => $profile->email(), 'phone' => $profile->phone()];
+    }
+
+    /**
+     * Managers van de gepubliceerde vacatures, met hun gegevens uit EazyMatch (naam, e-mail, telefoon, foto).
+     * Medewerkers zonder gepubliceerde vacature staan er ook in (uit de gebruikerslijst), zonder Core-gegevens.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function managers(): array
+    {
+        $cache = Plugin::get(ApiCache::class);
+        $jobs = $cache->tryRemember('job', 'getPublished', [0], []);
+        $byManager = [];
+        foreach (is_array($jobs) ? $jobs : [] as $job) {
+            $manager = (int) ($job['manager_id'] ?? 0);
+            if ($manager > 0 && ! isset($byManager[$manager])) {
+                $byManager[$manager] = (int) ($job['id'] ?? 0);
+            }
+        }
+        $list = [];
+        foreach ($byManager as $personId => $jobId) {
+            $contact = $cache->tryRemember('job', 'getManagerContactPublished', [$jobId], null, HOUR_IN_SECONDS);
+            $contact = is_array($contact) ? $contact : [];
+            $list[$personId] = [
+                'id' => $personId,
+                'fullname' => (string) ($contact['name'] ?? ''),
+                'core' => ['name' => (string) ($contact['name'] ?? ''), 'email' => (string) ($contact['email'] ?? ''), 'phone' => (string) ($contact['phone'] ?? ''), 'photo' => ! empty($contact['hasPicture']) ? rest_url('eazymatch/v1/manager-photo/' . $jobId) : ''],
+                'jobs' => count(array_filter(is_array($jobs) ? $jobs : [], static fn ($job): bool => (int) ($job['manager_id'] ?? 0) === $personId)),
+            ];
+        }
+        foreach (self::users() as $user) {
+            if (! isset($list[$user['id']])) {
+                $list[$user['id']] = $user + ['core' => null, 'jobs' => 0];
+            } elseif ($list[$user['id']]['fullname'] === '') {
+                $list[$user['id']]['fullname'] = $user['fullname'];
+            }
+        }
+        usort($list, static fn (array $a, array $b): int => [$b['jobs'] > 0, $a['fullname']] <=> [$a['jobs'] > 0, $b['fullname']]);
+
+        return $list;
     }
 
     /** @return list<array{id: int, fullname: string}> */
@@ -355,11 +585,14 @@ final class RestController
     /** @return array{available: bool, active: bool, downloadUrl: string, setupUrl: string} */
     private static function theme(): array
     {
-        return [
-            'available' => is_dir(EMOL_DIR . '/theme/eazymatch-recruitment'),
-            'active' => function_exists('emr_setup_pages'),
+        $status = Plugin::get(ThemeInstaller::class)->status();
+
+        return $status + [
             'downloadUrl' => wp_nonce_url(admin_url('admin-post.php?action=emol_download_theme'), 'emol_download_theme'),
-            'setupUrl' => admin_url('admin.php?page=emol-theme'),
+            'customizeUrl' => admin_url('customize.php'),
+            'forceUpdateUrl' => wp_nonce_url(admin_url('admin-post.php?action=emol_theme_force_update'), 'emol_theme_force_update'),
+            'hasLogo' => (int) get_option('emol_theme_logo_id') > 0,
+            'coreLogo' => (bool) (Plugin::get(CompanyProfile::class)->company()['hasLogo'] ?? false),
         ];
     }
 

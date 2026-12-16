@@ -86,6 +86,10 @@ final class Plugin
     {
         Upgrade::run();
         delete_option('emol_rewrite_signature');
+        // Nieuwe site (nog geen verbinding): na het activeren naar de installatie.
+        if (! get_option('emol_connection_ok')) {
+            update_option('emol_setup_redirect', 1, false);
+        }
     }
 
     public static function deactivate(): void
@@ -104,6 +108,7 @@ final class Plugin
         Cron::register();
 
         self::get(Router::class)->register();
+        self::get(Pages\PageContent::class)->register();
         self::get(Frontend\Routes::class)->register();
         self::get(Frontend\Shortcodes::class)->register();
         self::get(Frontend\Assets::class)->register();
@@ -115,6 +120,7 @@ final class Plugin
         self::get(Update\GitHubUpdater::class)->register();
 
         self::get(Admin\Settings::class)->register();
+        self::get(Theme\ThemeInstaller::class)->register();
         if (is_admin()) {
             self::get(Admin\Admin::class)->register();
         }
@@ -131,12 +137,13 @@ final class Plugin
             Locale::class => new Locale(),
             Terms::class => new Terms(self::get(ApiCache::class), self::get(Locale::class)),
             VirtualPage::class => new VirtualPage(),
-            Router::class => new Router(self::get(VirtualPage::class)),
+            Router::class => new Router(self::get(VirtualPage::class), self::get(Pages\PageContent::class)),
             Jobs\JobRepository::class => new Jobs\JobRepository(self::get(Client::class), self::get(ApiCache::class)),
             Jobs\JobPages::class => new Jobs\JobPages(self::get(Jobs\JobRepository::class)),
             Candidates\CandidateRepository::class => new Candidates\CandidateRepository(self::get(Client::class), self::get(ApiCache::class)),
             Candidates\CandidatePages::class => new Candidates\CandidatePages(self::get(Candidates\CandidateRepository::class), self::get(VisitorSession::class)),
             Lists\Lists::class => new Lists\Lists(self::get(ApiCache::class)),
+            Core\CompanyProfile::class => new Core\CompanyProfile(self::get(ApiCache::class)),
             Forms\Apply\ApplyFields::class => new Forms\Apply\ApplyFields(self::get(Lists\Lists::class)),
             default => new $class(),
         };

@@ -47,3 +47,37 @@ if (! function_exists('eazymatch_current_job')) {
         return Plugin::get(\EazyMatch\WordPress\Seo\SeoHooks::class)->currentJob();
     }
 }
+
+if (! function_exists('eazymatch_page_url')) {
+    /**
+     * Adres van een EazyMatch-pagina, bijvoorbeeld `eazymatch_page_url('jobs')` voor de vacaturepagina of
+     * `eazymatch_page_url('account', 'edit')`. Functies: jobs, job, apply, open_application, thanks,
+     * candidates, candidate, employers, account, company_account. Zonder pagina het adres zoals de plugin het
+     * zelf maakt (virtueel adres van 7.x).
+     */
+    function eazymatch_page_url(string $function, string $action = ''): string
+    {
+        $url = \EazyMatch\WordPress\Routing\Urls::page($function, $action);
+        if ($url !== '') {
+            return $url;
+        }
+
+        return match ($function) {
+            'jobs' => \EazyMatch\WordPress\Routing\Urls::jobSearch('all'),
+            'open_application', 'apply' => \EazyMatch\WordPress\Routing\Urls::openApplication(),
+            'employers' => \EazyMatch\WordPress\Routing\Urls::companyRegistration(),
+            'candidates' => \EazyMatch\WordPress\Routing\Urls::cvSearch(),
+            'account' => \EazyMatch\WordPress\Routing\Urls::account($action !== '' ? $action : 'edit'),
+            'company_account' => \EazyMatch\WordPress\Routing\Urls::companyAccount($action !== '' ? $action : 'edit'),
+            default => home_url('/'),
+        };
+    }
+}
+
+if (! function_exists('eazymatch_page_function')) {
+    /** De EazyMatch-functie van een pagina (standaard de huidige), of null. */
+    function eazymatch_page_function(?int $pageId = null): ?string
+    {
+        return \EazyMatch\WordPress\Pages\Pages::functionFor($pageId ?? (int) get_queried_object_id());
+    }
+}

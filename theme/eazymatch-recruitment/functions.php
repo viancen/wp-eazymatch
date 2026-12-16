@@ -194,6 +194,10 @@ function emr_eazymatch_page_url( $option ) {
  * @return string
  */
 function emr_jobs_url() {
+	if ( function_exists( 'eazymatch_page_url' ) ) {
+		return eazymatch_page_url( 'jobs' );
+	}
+
 	$url = emr_eazymatch_page_url( 'emol_job_search_page' );
 
 	if ( '' !== $url ) {
@@ -242,6 +246,16 @@ function emr_page_has_eazymatch_view( $post_id, $view = '' ) {
 
 	if ( ! $post instanceof WP_Post ) {
 		return false;
+	}
+
+	// EazyMatch 8: pagina's met het blok "EazyMatch-pagina" (functie job, apply, account …).
+	if ( function_exists( 'eazymatch_page_function' ) ) {
+		$function = eazymatch_page_function( $post->ID );
+		$map      = array( 'job' => 'job', 'apply' => 'apply', 'open_application' => 'apply', 'jobs' => 'jobpage', 'candidates' => 'cv', 'employers' => 'react' );
+
+		if ( null !== $function && ( '' === $view || ( isset( $map[ $function ] ) && $map[ $function ] === $view ) ) ) {
+			return true;
+		}
 	}
 
 	if ( ! has_shortcode( $post->post_content, 'eazymatch' ) ) {
@@ -294,4 +308,4 @@ add_filter( 'excerpt_more', 'emr_excerpt_more' );
 
 require_once EMR_DIR . '/inc/template-tags.php';
 require_once EMR_DIR . '/inc/customizer.php';
-require_once EMR_DIR . '/inc/setup-wizard.php';
+require_once EMR_DIR . '/inc/setup.php';

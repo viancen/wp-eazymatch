@@ -13,6 +13,8 @@ final class Admin
     /** slug => [scherm, titel] */
     private const SCREENS = [
         'emol-admin' => 'global',
+        'emol-setup' => 'setup',
+        'emol-pages' => 'pages',
         'emol-job' => 'job',
         'emol-manager' => 'managers',
         'emol-cv' => 'cv',
@@ -32,6 +34,7 @@ final class Admin
         add_action('admin_menu', [$this, 'menu']);
         add_action('admin_enqueue_scripts', [$this, 'assets']);
         add_action('admin_post_emol_download_theme', [$this, 'downloadTheme']);
+        add_action('admin_init', [$this, 'setupRedirect']);
         add_filter('plugin_action_links_' . plugin_basename(EMOL_FILE), [$this, 'actionLinks']);
     }
 
@@ -48,14 +51,7 @@ final class Admin
     {
         $slug = sanitize_key(wp_unslash((string) ($_GET['page'] ?? 'emol-admin'))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen welk scherm
         $screen = self::SCREENS[$slug] ?? 'global';
-        printf('<div class="wrap eazymatch-admin-wrap"><div id="eazymatch-admin" data-screen="%s"></div>', esc_attr($screen));
-        // De pagina-installatie van het meegeleverde thema (een eigen formulier van het thema).
-        if ($screen === 'theme' && function_exists('emr_render_setup_section')) {
-            echo '<div class="eazymatch-admin__theme-setup">';
-            emr_render_setup_section();
-            echo '</div>';
-        }
-        echo '</div>';
+        printf('<div class="wrap eazymatch-admin-wrap"><div id="eazymatch-admin" data-screen="%s"></div></div>', esc_attr($screen));
     }
 
     public function assets(string $hook): void
@@ -73,9 +69,24 @@ final class Admin
             'adminUrl' => admin_url('admin.php'),
             'logo' => plugins_url('assets/img/eazymatch-logo.png', EMOL_FILE),
             'version' => EMOL_VERSION,
+            'connected' => RestController::connected(),
         ]) . ';', 'before');
         wp_enqueue_media(); // logo en managerfoto's
         wp_enqueue_editor(); // privacyverklaring (zoals 7.x met de klassieke editor)
+    }
+
+    /** Eén keer na het activeren op een nieuwe site: naar de installatie. */
+    public function setupRedirect(): void
+    {
+        if (! get_option('emol_setup_redirect') || wp_doing_ajax() || ! current_user_can('manage_options')) {
+            return;
+        }
+        delete_option('emol_setup_redirect');
+        if (isset($_GET['activate-multi'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen of er meer tegelijk zijn geactiveerd
+            return;
+        }
+        wp_safe_redirect(admin_url('admin.php?page=emol-setup'));
+        exit;
     }
 
     /** @param list<string> $links @return list<string> */
@@ -127,6 +138,8 @@ final class Admin
     {
         return [
             'global' => __('Connection', 'wp-eazymatch'),
+            'setup' => __('Setup', 'wp-eazymatch'),
+            'pages' => __('Pages', 'wp-eazymatch'),
             'job' => __('Vacancies', 'wp-eazymatch'),
             'managers' => __('Managers', 'wp-eazymatch'),
             'cv' => __('CV database', 'wp-eazymatch'),

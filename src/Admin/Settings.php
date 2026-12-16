@@ -73,6 +73,7 @@ final class Settings
         // Inloggegevens of adres van de API gewijzigd: oude sessiesleutel weg, cache leeg.
         foreach (['emol_service_url', 'emol_instance', 'emol_key', 'emol_secret'] as $option) {
             add_action('update_option_' . $option, static function (): void {
+                delete_option(RestController::CONNECTED_OPTION);
                 Plugin::api()->resetSiteKey();
                 Plugin::get(\EazyMatch\WordPress\Cache\ApiCache::class)->flush();
             });
@@ -110,13 +111,13 @@ final class Settings
 
         // Het geheim staat bewust niet in /wp/v2/settings: het wordt nooit teruggegeven (zie RestController::secret()).
         register_setting(self::GROUP, 'emol_secret', ['type' => 'string', 'default' => '', 'show_in_rest' => false, 'sanitize_callback' => 'sanitize_text_field']);
-        register_setting(self::GROUP, 'emol_lang', $string(static fn ($value): string => in_array($value, ['nl-NL', 'en-EN'], true) ? $value : 'nl-NL', 'nl-NL'));
         register_setting(self::GROUP, 'emol_form_theme', $string(static fn ($value): string => in_array($value, Assets::PRESETS, true) ? $value : 'native', 'native'));
         register_setting(self::GROUP, 'emol_job_amount_pp', ['type' => 'integer', 'default' => 15, 'show_in_rest' => true, 'sanitize_callback' => static fn ($value): int => max(1, min(100, (int) $value ?: 15))]);
         register_setting(self::GROUP, 'emol_cv_amount_pp', ['type' => 'integer', 'default' => 15, 'show_in_rest' => true, 'sanitize_callback' => static fn ($value): int => max(1, min(100, (int) $value ?: 15))]);
         register_setting(self::GROUP, 'emol_frm_avg', $string('wp_kses_post'));
         register_setting(self::GROUP, 'emol_stylesheet', $string(static fn ($value): string => wp_strip_all_tags((string) $value)));
         register_setting(self::GROUP, 'emol_theme_brand_color', $string(static fn ($value): string => (string) (sanitize_hex_color((string) $value) ?: '#1f5eff'), '#1f5eff'));
+        register_setting(self::GROUP, 'emol_profile_company_id', ['type' => 'integer', 'default' => 0, 'show_in_rest' => true, 'sanitize_callback' => 'absint']);
         register_setting(self::GROUP, 'emol_theme_logo_id', ['type' => 'integer', 'default' => 0, 'show_in_rest' => true, 'sanitize_callback' => 'absint']);
     }
 

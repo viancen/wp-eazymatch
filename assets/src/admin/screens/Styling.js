@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import { useScreenData } from '../api';
 import Screen from '../components/Screen';
 import Section from '../components/Section';
 import { SettingsContext, Textarea, Toggle } from '../components/fields';
@@ -6,10 +7,23 @@ import { useSiteSettings } from '../settings';
 
 export default function Styling() {
 	const settings = useSiteSettings();
+	const { data, error } = useScreenData('styling');
 
 	return (
 		<SettingsContext.Provider value={settings}>
-			<Screen screen="styling" intro={__('Fine-tune the look on top of the chosen form style (Connection › Look of the forms).', 'wp-eazymatch')} loading={settings.loading} dirty={settings.hasEdits} onSave={settings.save}>
+			<Screen screen="styling" intro={__('The look of the vacancies and forms on your website.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits} onSave={settings.save}>
+				<Section title={__('Look of the forms', 'wp-eazymatch')}>
+					<div className="eazymatch-admin__presets" role="radiogroup" aria-label={__('Look of the forms', 'wp-eazymatch')}>
+						{(data?.presets || []).map((preset) => (
+							<label key={preset.value} className={`eazymatch-admin__preset eazymatch-admin__preset--${preset.value}${settings.values.emol_form_theme === preset.value ? ' is-selected' : ''}`}>
+								<input type="radio" name="emol_form_theme" value={preset.value} checked={settings.values.emol_form_theme === preset.value} onChange={() => settings.set('emol_form_theme', preset.value)} />
+								<span className="eazymatch-admin__preset-preview" aria-hidden="true" />
+								<strong>{preset.label}</strong>
+								<span>{preset.hint}</span>
+							</label>
+						))}
+					</div>
+				</Section>
 				<Section title={__('Content', 'wp-eazymatch')}>
 					<Toggle name="emol_strip_html" label={__('Remove HTML from vacancy and profile texts', 'wp-eazymatch')} help={__('Shows the texts as plain paragraphs, without the formatting from EazyMatch.', 'wp-eazymatch')} />
 				</Section>

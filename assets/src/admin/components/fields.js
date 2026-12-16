@@ -30,21 +30,6 @@ export function Text({ name, label, help, type = 'text', placeholder }) {
 	return <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label={label} help={help} type={type} placeholder={placeholder} value={value ?? ''} onChange={setValue} />;
 }
 
-export function Slug({ name, label, help }) {
-	const [value, setValue] = useSetting(name);
-	return (
-		<TextControl
-			__next40pxDefaultSize
-			__nextHasNoMarginBottom
-			label={label}
-			help={help}
-			value={value ?? ''}
-			onChange={(next) => setValue(next.replace(/[^a-z0-9-_/]/gi, '').toLowerCase())}
-			className="eazymatch-admin__slug"
-		/>
-	);
-}
-
 export function Textarea({ name, label, help, rows = 4, code = false }) {
 	const [value, setValue] = useSetting(name);
 	return <TextareaControl __nextHasNoMarginBottom label={label} help={help} rows={rows} value={value ?? ''} onChange={setValue} className={code ? 'eazymatch-admin__code' : ''} />;
@@ -58,10 +43,6 @@ export function Toggle({ name, label, help }) {
 export function Select({ name, label, help, options }) {
 	const [value, setValue] = useSetting(name);
 	return <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom label={label} help={help} value={value ?? ''} options={options} onChange={setValue} />;
-}
-
-export function PageSelect({ name, label, help, pages }) {
-	return <Select name={name} label={label} help={help} options={[{ value: '', label: __('— Select a page —', 'wp-eazymatch') }, ...(pages || [])]} />;
 }
 
 export function NumberField({ name, label, help, min = 1, max = 100 }) {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace EazyMatch\WordPress\Jobs;
 
+use EazyMatch\WordPress\Cache\ApiCache;
+use EazyMatch\WordPress\Plugin;
 use EazyMatch\WordPress\Routing\Urls;
 use EazyMatch\WordPress\Settings\Options;
 use EazyMatch\WordPress\Support\Str;
@@ -200,25 +202,41 @@ final class JobPresenter
         return $first === false || $first === null ? [] : $walk($competences);
     }
 
-    /** Contactblok van de manager (beheer › Managers), als dat aan staat. @param array<string, mixed> $job */
+    /**
+     * Contactblok van de manager, als dat aan staat (beheer › Managers). Naam, e-mail, telefoon en foto komen
+     * uit EazyMatch (de manager van de vacature); per manager kan de beheerder ze in WordPress aanpassen.
+     *
+     * @param array<string, mixed> $job
+     */
     private static function manager(array $job): ?array
     {
         if (! Options::bool('emol_view_manager_contact')) {
             return null;
         }
+        $jobId = (int) ($job['id'] ?? 0);
+        $core = Plugin::get(ApiCache::class)->tryRemember('job', 'getManagerContactPublished', [$jobId], null, HOUR_IN_SECONDS);
+        $core = is_array($core) ? $core : [];
+        $personId = (int) ($core['person_id'] ?? ($job['manager_id'] ?? 0));
         $managers = Options::array('emol_manager_settings');
-        $settings = $managers[$job['manager_id'] ?? ''] ?? null;
-        if (! is_array($settings)) {
-            return null;
+        $own = is_array($managers[$personId] ?? null) ? $managers[$personId] : [];
+        $pick = static fn (string $ownKey, string $coreKey): string => trim((string) ($own[$ownKey] ?? '')) !== '' ? trim((string) $own[$ownKey]) : (string) ($core[$coreKey] ?? '');
+
+        $name = $pick('displayname', 'name');
+        if ($name === '') {
+            return null; // geen manager bekend (of een Core zonder deze methode en niets ingevuld)
+        }
+        $photo = trim((string) ($own['photo'] ?? ''));
+        if ($photo === '' && ! empty($core['hasPicture'])) {
+            $photo = rest_url('eazymatch/v1/manager-photo/' . $jobId);
         }
 
         return [
             'heading' => Options::string('emol_view_manager_heading'),
-            'photo' => (string) ($settings['photo'] ?? ''),
-            'name' => (string) ($settings['displayname'] ?? ''),
-            'email' => (string) ($settings['email'] ?? ''),
-            'phone' => (string) ($settings['phone'] ?? ''),
-            'text' => (string) ($settings['text'] ?? ''),
+            'photo' => $photo,
+            'name' => $name,
+            'email' => $pick('email', 'email'),
+            'phone' => $pick('phone', 'phone'),
+            'text' => (string) ($own['text'] ?? ''),
         ];
     }
 }

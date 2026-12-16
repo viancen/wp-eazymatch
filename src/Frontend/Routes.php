@@ -15,13 +15,15 @@ use EazyMatch\WordPress\Forms\Company\CompanyForm;
 use EazyMatch\WordPress\Http\Request;
 use EazyMatch\WordPress\Http\Response;
 use EazyMatch\WordPress\Jobs\JobPages;
+use EazyMatch\WordPress\Pages\Pages;
 use EazyMatch\WordPress\Plugin;
 use EazyMatch\WordPress\Routing\Router;
 use EazyMatch\WordPress\Routing\Urls;
 use EazyMatch\WordPress\Seo\SeoHooks;
 use EazyMatch\WordPress\Settings\Options;
+use EazyMatch\WordPress\Support\Str;
 
-/** Koppelt de virtuele URL's van 7.x aan de onderdelen. */
+/** Koppelt de routes (EazyMatch-pagina's en de virtuele adressen van 7.x) aan de onderdelen. */
 final class Routes
 {
     public function register(): void
@@ -29,10 +31,13 @@ final class Routes
         $router = Plugin::get(Router::class);
 
         $router->on('job', function (string $id): Response {
-            $detail = Plugin::get(JobPages::class)->detail((int) $id);
+            if ($id === '') {
+                return Response::redirect(Urls::jobSearch(), 302); // de vacaturepagina zonder vacature
+            }
+            $detail = Plugin::get(JobPages::class)->detail(Str::idFromSlug($id));
             Plugin::get(SeoHooks::class)->useJob($detail['job']);
             Plugin::get(Assets::class)->enqueue('job');
-            $canonical = $detail['job'] !== null && Options::slug('emol_job_page') !== '' ? Urls::job($detail['job']) : '';
+            $canonical = $detail['job'] !== null && Pages::uri('job') !== '' ? Urls::job($detail['job']) : '';
 
             return Response::page($detail['title'], $detail['html'], $detail['status'], canonical: $canonical);
         });
@@ -40,11 +45,21 @@ final class Routes
         $router->on('apply', function (string $id): Response {
             Plugin::get(Assets::class)->enqueue('apply');
             $form = Plugin::get(ApplyForm::class);
+            $jobId = Str::idFromSlug($id);
 
-            return Response::page($form->title((int) $id), $form->render((int) $id), 200, Plugin::session()->isLoggedIn());
+            return Response::page($form->title($jobId), $form->render($jobId), 200, Plugin::session()->isLoggedIn());
         });
 
-        $router->on('open_application', static fn (): Response => Response::redirect(Urls::openApplication(), 301));
+        // Op de eigen pagina: het formulier; het oude virtuele adres verwijst door naar waar het nu staat.
+        $router->on('open_application', function () use ($router): Response {
+            if (! $router->onPage()) {
+                return Response::redirect(Urls::openApplication(), 301);
+            }
+            Plugin::get(Assets::class)->enqueue('apply');
+            $form = Plugin::get(ApplyForm::class);
+
+            return Response::page($form->title(0), $form->render(0), 200, Plugin::session()->isLoggedIn());
+        });
 
         $router->on('submit_application', function (): Response {
             Plugin::get(Assets::class)->enqueue('apply');
@@ -69,8 +84,11 @@ final class Routes
         });
 
         $router->on('cv', function (string $id): Response {
+            if ($id === '') {
+                return Response::redirect(Urls::cvSearch(), 302);
+            }
             Plugin::get(Assets::class)->enqueue('cv');
-            $detail = Plugin::get(CandidatePages::class)->detail((int) $id);
+            $detail = Plugin::get(CandidatePages::class)->detail(Str::idFromSlug($id));
 
             return Response::page($detail['title'], $detail['html'], $detail['status'], Options::bool('emol_cv_secure'));
         });
@@ -78,7 +96,7 @@ final class Routes
         $router->on('cv_search', function (string $query): Response {
             Plugin::get(Assets::class)->enqueue('cv');
 
-            return Response::page(Options::string('emol_cv_header') ?: __('Profiles', 'wp-eazymatch'), Plugin::get(CandidatePages::class)->results($query), 200, Options::bool('emol_cv_secure'));
+            return Response::page(Options::string('emol_cv_header') ?: __('Profiles', 'wp-eazymatch'), Plugin::get(CandidatePages::class)->results($query !== '' ? $query : 'all'), 200, Options::bool('emol_cv_secure'));
         });
 
         $router->on('account', function (string $action): Response {

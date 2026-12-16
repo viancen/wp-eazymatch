@@ -6,6 +6,7 @@ namespace EazyMatch\WordPress\Feeds;
 
 use EazyMatch\WordPress\Api\Batch;
 use EazyMatch\WordPress\Cache\ApiCache;
+use EazyMatch\WordPress\Core\CompanyProfile;
 use EazyMatch\WordPress\Http\Response;
 use EazyMatch\WordPress\Jobs\JobFilter;
 use EazyMatch\WordPress\Jobs\JobRepository;
@@ -213,9 +214,9 @@ final class Feeds
                 . '    <date>' . self::cdata(self::date('D, d M Y H:i:s O', $job['created'] ?? null)) . "</date>\n"
                 . '    <referencenumber>' . self::cdata((string) ($job['id'] ?? '')) . "</referencenumber>\n"
                 . '    <url>' . self::cdata(Urls::job($job)) . "</url>\n"
-                . '    <company>' . self::cdata(ucfirst(Options::string('emol_instance'))) . "</company>\n"
+                . '    <company>' . self::cdata(self::companyName()) . "</company>\n"
                 . (! empty($job['Address']['city']) ? '    <city>' . self::cdata((string) $job['Address']['city']) . "</city>\n" : '')
-                . '    <country>' . self::cdata(Options::string('emol_base_country') ?: 'NL') . "</country>\n"
+                . '    <country>' . self::cdata(Plugin::get(CompanyProfile::class)->address()['country']) . "</country>\n"
                 . (! empty($job['Address']['zipcode']) ? '    <postalcode>' . self::cdata((string) $job['Address']['zipcode']) . "</postalcode>\n" : '')
                 . '    <description>' . self::cdata($texts[0]) . "</description>\n"
                 . '    <salary>' . self::cdata($texts[5]) . "</salary>\n"
@@ -292,7 +293,7 @@ final class Feeds
                         '@type' => 'PostalAddress',
                         'addressLocality' => (string) ($job['Address']['city'] ?? ''),
                         'postalCode' => (string) ($job['Address']['zipcode'] ?? ''),
-                        'addressCountry' => Options::string('emol_base_country') ?: 'NL',
+                        'addressCountry' => Plugin::get(CompanyProfile::class)->address()['country'],
                     ],
                 ],
                 'salaryCurrency' => 'EUR',
@@ -324,6 +325,12 @@ final class Feeds
     private static function x(string $value): string
     {
         return htmlspecialchars($value, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+
+    /** Bedrijfsnaam voor de feeds: uit EazyMatch, anders de instantienaam (zoals 7.x). */
+    private static function companyName(): string
+    {
+        return Plugin::get(CompanyProfile::class)->name() ?: ucfirst(Options::string('emol_instance'));
     }
 
     private static function cdata(string $value): string

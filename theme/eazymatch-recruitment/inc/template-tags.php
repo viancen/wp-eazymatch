@@ -93,6 +93,10 @@ function emr_cta_url() {
 		return $url;
 	}
 
+	if ( function_exists( 'eazymatch_page_url' ) ) {
+		return eazymatch_page_url( 'open_application' );
+	}
+
 	$free = get_option( 'emol_apply_url_free' );
 
 	if ( ! empty( $free ) ) {
