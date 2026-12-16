@@ -47,129 +47,118 @@ Bij een update mag de bestaande pluginmap worden vervangen nadat een back-up is
 gemaakt. De instellingen staan in de WordPress-database en blijven normaal
 gesproken behouden.
 
-## 3. De EazyMatch-verbinding instellen
+## 3. De installatie-assistent
 
-1. Open in het WordPress-dashboard **EazyMatch > Verbinding**.
-2. Vul de volgende velden in:
+Na het activeren opent de plugin **EazyMatch > Installatie**. In vier stappen staat
+de site klaar; je kunt de assistent later altijd opnieuw openen.
+
+1. **Verbinding.** Vul in wat je van EazyMatch hebt gekregen:
 
    - **API-adres:** normaal `https://api.eazymatch.cloud`;
    - **Instance-naam:** de instancenaam van het EazyMatch-account;
    - **Key:** de verstrekte API-key;
    - **Secret:** het verstrekte API-secret (wordt na opslaan nooit meer getoond;
-     laat het veld leeg om het bewaarde secret te houden);
-   - **Taal:** bijvoorbeeld Nederlands.
+     laat het veld leeg om het bewaarde secret te houden).
 
-3. Vul desgewenst het bedrijfsadres en de account-adressen in.
-4. Klik op **Wijzigingen opslaan**. De plugin test daarna meteen de verbinding en
-   toont bovenaan of die gelukt is.
+   Klik op **Opslaan en testen**. Pas als EazyMatch antwoordt, kun je verder.
+   Zolang er geen werkende verbinding is, tonen de andere EazyMatch-schermen
+   alleen een knop naar de assistent.
+2. **Pagina's.** Met **Alle ontbrekende pagina's aanmaken** maakt de plugin per
+   functie een gewone, gepubliceerde WordPress-pagina met het blok
+   *EazyMatch-pagina*. Of kies per functie een bestaande pagina in de lijst (zie
+   hoofdstuk 5).
+3. **Thema (optioneel).** Met één klik het meegeleverde thema **EazyMatch
+   Recruitment** installeren en activeren (zie hoofdstuk 6). Je eigen thema werkt
+   ook.
+4. **Klaar.** Links naar je vacaturepagina en de belangrijkste instellingen.
 
-Met **Verbinding testen** controleer je de verbinding later opnieuw; **Cache legen**
-haalt alle gegevens uit EazyMatch opnieuw op (de plugin bewaart vacatures, lijsten
-en termen een paar minuten, nooit persoonsgegevens). Een gewijzigde key, secret,
-instance of API-adres maakt de oude verbinding en de cache automatisch ongeldig.
+**Taal:** de plugin volgt de taal van WordPress (**Instellingen > Algemeen >
+Sitetaal**, of de profieltaal van de beheerder in het dashboard). Een aparte
+taalinstelling is er niet meer.
 
-## 4. Permalinks voorbereiden
+**EazyMatch > Verbinding** bevat dezelfde verbindingsvelden, **Verbinding testen**
+en **Cache legen** (de plugin bewaart vacatures, lijsten en termen een paar
+minuten, nooit persoonsgegevens). Een gewijzigde key, secret, instance of
+API-adres maakt de oude verbinding en de cache automatisch ongeldig; tot er
+opnieuw getest is, gaan de schermen op slot.
 
-De plugin gebruikt leesbare URL's voor vacaturedetails, zoekfilters en
-sollicitaties.
+### Bedrijfsgegevens
 
-1. Ga naar **Instellingen > Permalinks**.
-2. Kies **Berichtnaam** of een andere niet-lege aangepaste structuur.
-3. Klik op **Wijzigingen opslaan**.
+Naam, adres, e-mail, telefoon en logo van je bedrijf komen uit EazyMatch (de
+gelicenseerde bedrijven). Ze worden gebruikt voor Google for Jobs, de feeds en de
+privacyverklaring. Heb je meer vestigingen, kies dan onder **Verbinding** welke de
+website gebruikt (standaard het hoofdbedrijf). Vul een adresveld alleen in als je
+iets anders wilt dan in EazyMatch; leeg = uit EazyMatch. Een EazyMatch-versie die
+deze gegevens nog niet levert, werkt zoals 7.x met alleen de WordPress-velden.
 
-Na het wijzigen van een EazyMatch-pagina of -adres vernieuwt de plugin de
-routeringsregels zelf. Opnieuw opslaan van de permalinks mag, maar is niet meer
-nodig.
+## 4. Permalinks
 
-## 5. De benodigde WordPress-pagina's maken
+De plugin gebruikt leesbare URL's voor vacatures, zoekfilters en sollicitaties.
+Kies onder **Instellingen > Permalinks** **Berichtnaam** of een andere niet-lege
+structuur. Na het wijzigen van een EazyMatch-pagina vernieuwt de plugin de
+routeringsregels zelf.
 
-Maak eerst de onderstaande pagina's via **Pagina's > Nieuwe pagina toevoegen**.
+## 5. De EazyMatch-pagina's
 
-- **Blokeditor (aanbevolen):** voeg een blok uit de categorie **EazyMatch** toe,
-  bijvoorbeeld *Zoekformulier vacatures* en *Zoekresultaten vacatures*. Je ziet
-  meteen een voorbeeld; de instellingen staan in de zijbalk. Zie
-  [Blokken](#blokken).
-- **Klassieke editor of pagebuilder:** plak de shortcode in de inhoud, of gebruik
-  het blok **Shortcode** of de shortcode-widget van Elementor, Divi enz.
+Elke functie is een gewone WordPress-pagina met het blok **EazyMatch-pagina**.
+Werk je met de klassieke editor of een pagebuilder, dan is het blok niet nodig: de
+plugin zet de inhoud dan onder de eigen tekst van de pagina. Beheer ze onder
+**EazyMatch > Pagina's**: per functie een keuzelijst met je pagina's, een knop om
+een ontbrekende pagina aan te maken, en links om te bekijken of te bewerken.
 
-Blok en shortcode tonen precies hetzelfde. Plak shortcodes niet in een HTML- of
-PHP-blok.
+| Functie | Standaardadres | Wat de pagina toont |
+| --- | --- | --- |
+| Vacatures | `/vacatures/` | zoekformulier en resultaten; filters als `/vacatures/free,zorg/` |
+| Vacature | `/vacature/` | één vacature: `/vacature/wondverpleegkundige-6/` |
+| Solliciteer | `/solliciteren/` | formulier voor een vacature: `/solliciteren/wondverpleegkundige-6/` |
+| Open sollicitatie | `/open-sollicitatie/` | solliciteren zonder vacature |
+| Bedankt | `/bedankt/` | na een geslaagde sollicitatie; eigen tekst |
+| Kandidaten | `/kandidaten/` | geanonimiseerde profielen met zoeken |
+| Kandidaat | `/kandidaat/` | één profiel: `/kandidaat/{naam}-3/` |
+| Werkgevers | `/werkgevers/` | inschrijving van bedrijven en aanvragen voor een kandidaat |
+| Mijn account | `/mijn-account/` | inloggen en profiel voor kandidaten |
+| Werkgeversaccount | `/werkgeversaccount/` | inloggen en gegevens voor contactpersonen |
 
-> Gebruik je het meegeleverde **EazyMatch Recruitment**-thema, dan maakt het thema
-> deze pagina's voor je aan: **EazyMatch > EazyTheme > Pagina's aanmaken**.
+- Je mag een pagina hernoemen, een andere slug geven, in een menu zetten of eigen
+  tekst en blokken boven of onder het EazyMatch-blok zetten. Adressen eronder
+  (een vacature, `/mijn-account/edit/`) volgen de pagina vanzelf.
+- In het paginaoverzicht van WordPress staat bij zo'n pagina "EazyMatch: …".
+- Een pagina die in de prullenbak gaat, wordt ontkoppeld; de assistent en het
+  scherm Pagina's melden dat hij ontbreekt.
+- Een pagina die al voor een andere functie gebruikt wordt, kun je niet nog eens
+  kiezen.
 
-### Pagina 1: Vacatures
+**Bijwerken vanaf 7.x:** had je virtuele adressen (bijvoorbeeld
+`vacature-detail`), dan krijgt de nieuwe pagina dat adres, zodat bestaande links
+gewoon werken. Kies je een pagina met een ander adres, dan sturen de oude
+adressen permanent (301) door naar de pagina, ook voor zoekmachines.
 
-- Titel: `Vacatures`
-- Aanbevolen slug: `vacatures`
-- Inhoud:
+## 6. Het thema EazyMatch Recruitment
 
-```text
-[eazymatch view="searchjobs" settings="title=Zoek een vacature|button=Zoeken|reset=Alle vacatures tonen"]
+Onder **EazyMatch > EazyTheme** (en in stap 3 van de assistent):
 
-[eazymatch view="jobpage"]
-```
+- **Thema installeren en activeren:** kopieert het meegeleverde thema naar
+  `wp-content/themes/eazymatch-recruitment` en activeert het. Alleen als je site
+  ze nog niet heeft, maakt de plugin daarbij een **hoofdmenu** (Home, Vacatures,
+  Open sollicitatie, Werkgevers, Mijn account), zet het **logo** uit EazyMatch en
+  (als je dat aanvinkt) een homepagina met zoekbalk als voorpagina.
+- **Bijwerken:** het thema wordt met de plugin mee bijgewerkt. Heb je bestanden
+  van het thema zelf aangepast, dan gebeurt dat niet en meldt het dashboard dat er
+  een nieuwe versie is (met **Toch bijwerken**). Zet eigen aanpassingen daarom in
+  een child-thema; dat blijft altijd ongemoeid.
+- **Kleur en logo:** blijven bewaard als je van thema wisselt. **Logo uit
+  EazyMatch gebruiken** haalt het logo opnieuw op.
+- Kan WordPress op je server zelf geen thema's installeren (geen schrijfrechten),
+  dan biedt het scherm het thema als zipbestand aan om via **Weergave > Thema's >
+  Nieuw thema** te uploaden.
 
-De eerste shortcode toont het zoekformulier. De tweede toont de resultaten en
-verwerkt filters uit de URL.
+### Contactpersoon bij een vacature
 
-### Pagina 2: Vacature
-
-- Titel: `Vacature`
-- Aanbevolen slug: `vacature`
-- Inhoud:
-
-```text
-[eazymatch view="job"]
-```
-
-Deze pagina is de container voor één vacature. Het vacature-ID wordt automatisch
-via de URL aan de pagina doorgegeven.
-
-### Pagina 3: Solliciteren
-
-- Titel: `Solliciteren`
-- Aanbevolen slug: `solliciteren`
-- Inhoud:
-
-```text
-[eazymatch view="apply"]
-```
-
-Deze pagina toont het sollicitatieformulier voor de gekozen vacature.
-
-### Pagina 4: Bedankt
-
-- Titel: `Bedankt voor je sollicitatie`
-- Aanbevolen slug: `bedankt`
-- Inhoud: een normale bevestigingstekst zonder EazyMatch-shortcode.
-
-Publiceer alle vier de pagina's voordat je ze in EazyMatch selecteert.
-
-## 6. De pagina's aan EazyMatch koppelen
-
-Ga naar **EazyMatch > Vacatures** en kies onder **Pagina's**:
-
-| Instelling | Te kiezen pagina |
-| --- | --- |
-| Vacaturepagina | Vacature |
-| Zoekresultatenpagina | Vacatures |
-| Sollicitatiepagina | Solliciteren |
-| Bedankpagina | Bedankt voor je sollicitatie |
-
-Onder **Adressen** staan adressen die de plugin zelf maakt (virtuele pagina's). Ze
-worden gebruikt als er geen pagina gekozen is, en voor oudere links, widgets en
-feeds. Vul alleen een slug in, zonder domeinnaam en zonder `/`. Voorbeeld:
-
-| Instelling | Voorbeeldslug |
-| --- | --- |
-| Vacature weergave url | `vacature-detail` |
-| Zoek-url | `vacatures-zoeken` |
-| Sollicitatie-url | `reageren-vacature` |
-| Url voor open sollicitatie | `open-sollicitatie` |
-
-Maak geen gewone WordPress-pagina's met deze slugs en gebruik een slug niet voor
-twee instellingen. Klik op **Wijzigingen opslaan**.
+Naam, e-mail, telefoon en foto van de contactpersoon komen uit EazyMatch (de
+manager van de vacature). Onder **EazyMatch > Managers** zet je het contactblok
+aan en vul je per manager alleen iets in als je iets anders wilt tonen. De foto
+wordt via de site zelf geleverd (`/wp-json/eazymatch/v1/manager-photo/{vacature}`),
+alleen voor gepubliceerde vacatures.
 
 ## 7. Vacatures op andere pagina's plaatsen
 
@@ -346,15 +335,16 @@ gebruikt worden.
 Controleer na de configuratie minimaal het volgende:
 
 1. **EazyMatch > Verbinding** toont *Verbonden met EazyMatch*.
-2. De pagina **Vacatures** toont gepubliceerde vacatures.
-3. Zoeken en het wissen van filters werken.
-4. Een vacature opent op de pagina **Vacature** en geeft geen 404-fout.
-5. De sollicitatieknop opent het juiste formulier.
-6. Verplichte velden en de ALTCHA-controle worden correct gevalideerd.
-7. Een testsollicitatie komt in de juiste EazyMatch-omgeving binnen.
-8. De bedankpagina of succesmelding verschijnt na verzenden.
-9. De weergave werkt op mobiel en desktop.
-10. Caching en een cookiebanner blokkeren het formulier niet.
+2. **EazyMatch > Pagina's** toont bij elke functie *Gekoppeld*.
+3. De pagina **Vacatures** toont gepubliceerde vacatures.
+4. Zoeken en het wissen van filters werken.
+5. Een vacature opent op de pagina **Vacature** en geeft geen 404-fout.
+6. De sollicitatieknop opent het juiste formulier.
+7. Verplichte velden en de ALTCHA-controle worden correct gevalideerd.
+8. Een testsollicitatie komt in de juiste EazyMatch-omgeving binnen.
+9. De bedankpagina of succesmelding verschijnt na verzenden.
+10. De weergave werkt op mobiel en desktop.
+11. Caching en een cookiebanner blokkeren het formulier niet.
 
 ## 13. Problemen oplossen
 
@@ -365,8 +355,8 @@ testen**. De melding bovenaan noemt de fout uit EazyMatch.
 
 ### Een vacature- of sollicitatielink geeft een 404-fout
 
-Controleer of de geselecteerde pagina's gepubliceerd zijn, alle slugs uniek zijn
-en de slugs onder **Adressen** niet als gewone pagina bestaan. Leeg daarna de
+Controleer onder **EazyMatch > Pagina's** of alle functies een gepubliceerde pagina
+hebben (badge *Gekoppeld*). Leeg daarna de
 websitecache. Een vervallen vacature geeft bewust *410 (verdwenen)*, zodat
 zoekmachines hem uit hun index halen.
 
@@ -410,6 +400,10 @@ Wel anders:
 | Sessies | Cookie + tijdelijke opslag i.p.v. PHP-sessies (cachebaar) |
 | Teksten | Via WordPress-vertalingen (`wp-eazymatch`), termen uit EazyMatch |
 | Updates | Via GitHub (Update URI), zoals andere plugins |
+| Pagina's | Elke functie is een echte WordPress-pagina; open **EazyMatch > Installatie** of **Pagina's** en klik op *Alle ontbrekende pagina's aanmaken*. Oude virtuele adressen sturen door (301) |
+| Taal | Volgt de taal van WordPress; de taalinstelling (`emol_lang`) is vervallen |
+| Bedrijfsgegevens, manager, logo | Uit EazyMatch; de WordPress-velden gelden alleen nog als uitzondering |
+| Feeds en Google for Jobs | Bedrijfsnaam uit EazyMatch (was de instancenaam); werklocatie = adres van de vacature |
 
 Maak vooraf een back-up, werk de plugin bij en controleer de punten uit
 [Oplevercontrole](#12-oplevercontrole).

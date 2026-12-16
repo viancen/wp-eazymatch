@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T19:44:11+00:00\n"
+"POT-Creation-Date: 2026-12-16T23:48:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-eazymatch\n"
@@ -68,31 +68,31 @@ msgstr "Mijn documenten"
 msgid "Match profile"
 msgstr "Matchprofiel"
 
-#: src/Accounts/CandidateAccount.php:44
-#: src/Accounts/CandidateAccount.php:80
+#: src/Accounts/CandidateAccount.php:46
+#: src/Accounts/CandidateAccount.php:82
 msgid "Edit profile"
 msgstr "Profiel wijzigen"
 
-#: src/Accounts/CandidateAccount.php:52
-#: src/Accounts/CompanyAccount.php:62
+#: src/Accounts/CandidateAccount.php:54
+#: src/Accounts/CompanyAccount.php:64
 #: src/Forms/Company/CompanyForm.php:155
 msgid "Your session has expired. Please try again."
 msgstr "Uw sessie is verlopen. Probeer het opnieuw."
 
-#: src/Accounts/CandidateAccount.php:60
+#: src/Accounts/CandidateAccount.php:62
 msgid "Please check the highlighted fields."
 msgstr "Controleer de gemarkeerde velden."
 
-#: src/Accounts/CandidateAccount.php:109
+#: src/Accounts/CandidateAccount.php:111
 msgid "Document not found"
 msgstr "Document niet gevonden"
 
-#: src/Accounts/CandidateAccount.php:109
+#: src/Accounts/CandidateAccount.php:111
 msgid "This document could not be found."
 msgstr "Dit document is niet gevonden."
 
 #: src/Accounts/CandidateProfileForm.php:46
-#: src/Forms/Apply/ApplyFields.php:71
+#: src/Forms/Apply/ApplyFields.php:73
 #: templates/account/login.php:28
 msgid "Password"
 msgstr "Wachtwoord"
@@ -103,7 +103,7 @@ msgid "Username"
 msgstr "Gebruikersnaam"
 
 #: src/Accounts/CandidateProfileForm.php:48
-#: src/Forms/Apply/ApplyFields.php:72
+#: src/Forms/Apply/ApplyFields.php:74
 #: build/admin.js:1
 msgid "Date of birth"
 msgstr "Geboortedatum"
@@ -127,7 +127,7 @@ msgid "Gender"
 msgstr "Geslacht"
 
 #: src/Accounts/CandidateProfileForm.php:53
-#: src/Forms/Apply/ApplyFields.php:139
+#: src/Forms/Apply/ApplyFields.php:143
 #: src/Forms/Company/CompanyForm.php:192
 #: src/Forms/Company/CompanyForm.php:198
 #: build/admin.js:1
@@ -136,8 +136,8 @@ msgstr "Voornaam"
 
 #: src/Accounts/CandidateProfileForm.php:54
 #: src/Accounts/CandidateProfileForm.php:368
-#: src/Forms/Apply/ApplyFields.php:39
-#: src/Forms/Apply/ApplyFields.php:44
+#: src/Forms/Apply/ApplyFields.php:41
+#: src/Forms/Apply/ApplyFields.php:46
 #: src/Forms/Company/CompanyForm.php:194
 #: src/Forms/Company/CompanyForm.php:199
 #: build/admin.js:1
@@ -146,8 +146,8 @@ msgstr "Tussenvoegsel"
 
 #: src/Accounts/CandidateProfileForm.php:55
 #: src/Accounts/CandidateProfileForm.php:369
-#: src/Forms/Apply/ApplyFields.php:40
-#: src/Forms/Apply/ApplyFields.php:45
+#: src/Forms/Apply/ApplyFields.php:42
+#: src/Forms/Apply/ApplyFields.php:47
 #: src/Forms/Company/CompanyForm.php:195
 #: src/Forms/Company/CompanyForm.php:200
 #: build/admin.js:1
@@ -155,13 +155,13 @@ msgid "Last name"
 msgstr "Achternaam"
 
 #: src/Accounts/CandidateProfileForm.php:56
-#: src/Forms/Apply/ApplyFields.php:38
+#: src/Forms/Apply/ApplyFields.php:40
 #: src/Forms/Company/CompanyForm.php:193
 msgid "Middle name and last name"
 msgstr "Tussenv. & achternaam"
 
 #: src/Accounts/CandidateProfileForm.php:57
-#: src/Forms/Apply/ApplyFields.php:67
+#: src/Forms/Apply/ApplyFields.php:69
 #: build/admin.js:1
 msgid "Job title"
 msgstr "Functie"
@@ -171,19 +171,19 @@ msgid "Reference"
 msgstr "Referentie"
 
 #: src/Accounts/CandidateProfileForm.php:59
-#: src/Forms/Apply/ApplyFields.php:75
+#: src/Forms/Apply/ApplyFields.php:77
 #: build/admin.js:1
 msgid "Photo"
 msgstr "(Pas)foto"
 
 #: src/Accounts/CandidateProfileForm.php:60
-#: src/Forms/Apply/ApplyFields.php:74
+#: src/Forms/Apply/ApplyFields.php:76
 #: build/admin.js:1
 msgid "CV"
 msgstr "CV"
 
 #: src/Accounts/CandidateProfileForm.php:61
-#: src/Forms/Apply/ApplyFields.php:51
+#: src/Forms/Apply/ApplyFields.php:53
 #: src/Forms/Company/CompanyForm.php:205
 #: templates/account/company.php:49
 #: build/admin.js:1
@@ -192,7 +192,7 @@ msgstr "Adres"
 
 #: src/Accounts/CandidateProfileForm.php:62
 #: src/Accounts/CandidateProfileForm.php:382
-#: src/Forms/Apply/ApplyFields.php:68
+#: src/Forms/Apply/ApplyFields.php:70
 #: src/Forms/Company/CompanyForm.php:219
 #: templates/account/company.php:62
 #: build/admin.js:1
@@ -201,7 +201,7 @@ msgstr "Telefoon"
 
 #: src/Accounts/CandidateProfileForm.php:63
 #: src/Accounts/CandidateProfileForm.php:379
-#: src/Forms/Apply/ApplyFields.php:70
+#: src/Forms/Apply/ApplyFields.php:72
 #: src/Forms/Company/CompanyForm.php:218
 #: templates/account/company.php:67
 #: build/admin.js:1
@@ -223,6 +223,7 @@ msgstr "Fase"
 #: src/Accounts/CandidateProfileForm.php:70
 #: templates/account/company-applications.php:14
 #: templates/account/company-jobs.php:14
+#: build/admin.js:1
 msgid "Status"
 msgstr "Status"
 
@@ -241,17 +242,17 @@ msgid "No"
 msgstr "Nee"
 
 #: src/Accounts/CandidateProfileForm.php:364
-#: src/Candidates/CandidatePages.php:106
+#: src/Candidates/CandidatePages.php:108
 msgid "Male"
 msgstr "Man"
 
 #: src/Accounts/CandidateProfileForm.php:364
-#: src/Candidates/CandidatePages.php:106
+#: src/Candidates/CandidatePages.php:108
 msgid "Female"
 msgstr "Vrouw"
 
 #: src/Accounts/CandidateProfileForm.php:372
-#: src/Forms/Apply/ApplyFields.php:57
+#: src/Forms/Apply/ApplyFields.php:59
 #: src/Forms/Company/CompanyForm.php:211
 #: templates/account/company.php:52
 #: build/admin.js:1
@@ -259,8 +260,8 @@ msgid "Street"
 msgstr "Straat"
 
 #: src/Accounts/CandidateProfileForm.php:373
-#: src/Forms/Apply/ApplyFields.php:53
-#: src/Forms/Apply/ApplyFields.php:58
+#: src/Forms/Apply/ApplyFields.php:55
+#: src/Forms/Apply/ApplyFields.php:60
 #: src/Forms/Company/CompanyForm.php:207
 #: src/Forms/Company/CompanyForm.php:212
 #: templates/account/company.php:53
@@ -269,8 +270,8 @@ msgid "House number"
 msgstr "Huisnummer"
 
 #: src/Accounts/CandidateProfileForm.php:374
-#: src/Forms/Apply/ApplyFields.php:54
-#: src/Forms/Apply/ApplyFields.php:59
+#: src/Forms/Apply/ApplyFields.php:56
+#: src/Forms/Apply/ApplyFields.php:61
 #: src/Forms/Company/CompanyForm.php:208
 #: src/Forms/Company/CompanyForm.php:213
 #: templates/account/company.php:54
@@ -279,8 +280,8 @@ msgid "Addition"
 msgstr "Toevoeging"
 
 #: src/Accounts/CandidateProfileForm.php:375
-#: src/Forms/Apply/ApplyFields.php:52
-#: src/Forms/Apply/ApplyFields.php:60
+#: src/Forms/Apply/ApplyFields.php:54
+#: src/Forms/Apply/ApplyFields.php:62
 #: src/Forms/Company/CompanyForm.php:206
 #: src/Forms/Company/CompanyForm.php:214
 #: templates/account/company.php:55
@@ -289,7 +290,7 @@ msgid "Postcode"
 msgstr "Postcode"
 
 #: src/Accounts/CandidateProfileForm.php:376
-#: src/Forms/Apply/ApplyFields.php:61
+#: src/Forms/Apply/ApplyFields.php:63
 #: src/Forms/Company/CompanyForm.php:215
 #: templates/account/company.php:56
 #: templates/candidates/detail.php:20
@@ -352,30 +353,31 @@ msgstr "Geldig tot"
 msgid "Document"
 msgstr "Document"
 
-#: src/Accounts/CompanyAccount.php:55
-#: src/Accounts/CompanyAccount.php:111
-#: src/Accounts/CompanyAccount.php:189
+#: src/Accounts/CompanyAccount.php:57
+#: src/Accounts/CompanyAccount.php:113
+#: src/Accounts/CompanyAccount.php:191
 #: src/Widgets/LoginWidget.php:37
+#: build/admin.js:1
 msgid "Company details"
 msgstr "Bedrijfsgegevens"
 
-#: src/Accounts/CompanyAccount.php:55
+#: src/Accounts/CompanyAccount.php:57
 msgid "Your details cannot be loaded right now. Please try again later."
 msgstr "Uw gegevens kunnen nu niet worden geladen. Probeer het later opnieuw."
 
-#: src/Accounts/CompanyAccount.php:77
+#: src/Accounts/CompanyAccount.php:79
 msgid "Your changes could not be saved right now. Please try again later."
 msgstr "Uw wijzigingen kunnen nu niet worden opgeslagen. Probeer het later opnieuw."
 
-#: src/Accounts/CompanyAccount.php:133
+#: src/Accounts/CompanyAccount.php:135
 msgid "Your {jobs}"
 msgstr "Uw {jobs}"
 
-#: src/Accounts/CompanyAccount.php:150
+#: src/Accounts/CompanyAccount.php:152
 msgid "Applications and invitations"
 msgstr "Sollicitaties en uitnodigingen"
 
-#: src/Accounts/CompanyAccount.php:192
+#: src/Accounts/CompanyAccount.php:194
 #: src/Widgets/LoginWidget.php:38
 #: src/Widgets/LoginWidget.php:54
 #: templates/account/profile.php:23
@@ -396,122 +398,167 @@ msgstr "Uw inloggegevens zijn onjuist."
 msgid "Log in"
 msgstr "Inloggen"
 
-#: src/Admin/Admin.php:85
+#: src/Admin/Admin.php:95
 #: build/blocks.js:1
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/Admin/Admin.php:94
+#: src/Admin/Admin.php:104
+#: src/Theme/ThemeInstaller.php:158
 msgid "You are not allowed to do this."
 msgstr "Je hebt geen rechten om dit te doen."
 
-#: src/Admin/Admin.php:99
-#: src/Admin/Admin.php:104
+#: src/Admin/Admin.php:109
+#: src/Admin/Admin.php:114
 msgid "The theme file could not be created."
 msgstr "Het themabestand kon niet worden gemaakt."
 
-#: src/Admin/Admin.php:130
+#: src/Admin/Admin.php:140
+#: build/admin.js:1
 msgid "Connection"
 msgstr "Verbinding"
 
-#: src/Admin/Admin.php:131
+#: src/Admin/Admin.php:141
+msgid "Setup"
+msgstr "Installatie"
+
+#: src/Admin/Admin.php:142
+#: templates/partials/pagination.php:23
+#: build/admin.js:1
+msgid "Pages"
+msgstr "Pagina's"
+
+#: src/Admin/Admin.php:143
 msgid "Vacancies"
 msgstr "Vacatures"
 
-#: src/Admin/Admin.php:132
+#: src/Admin/Admin.php:144
 msgid "Managers"
 msgstr "Managers"
 
-#: src/Admin/Admin.php:133
+#: src/Admin/Admin.php:145
 msgid "CV database"
 msgstr "CV-database"
 
-#: src/Admin/Admin.php:134
+#: src/Admin/Admin.php:146
 msgid "Forms"
 msgstr "Formulieren"
 
-#: src/Admin/Admin.php:135
+#: src/Admin/Admin.php:147
 msgid "Privacy (GDPR)"
 msgstr "Privacy (AVG)"
 
-#: src/Admin/Admin.php:136
+#: src/Admin/Admin.php:148
 #: build/admin.js:1
 msgid "Account forms"
 msgstr "Accountformulieren"
 
-#: src/Admin/Admin.php:137
+#: src/Admin/Admin.php:149
 msgid "Styling"
 msgstr "Styling"
 
-#: src/Admin/Admin.php:138
+#: src/Admin/Admin.php:150
 msgid "Connectivity"
 msgstr "Connectiviteit"
 
-#: src/Admin/Admin.php:139
+#: src/Admin/Admin.php:151
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
-#: src/Admin/Admin.php:140
+#: src/Admin/Admin.php:152
 msgid "EazyTheme"
 msgstr "EazyTheme"
 
-#: src/Admin/RestController.php:252
-msgid "Give the form a title."
-msgstr "Geef het formulier een titel."
-
-#: src/Admin/RestController.php:276
+#: src/Admin/RestController.php:98
+#: src/Admin/RestController.php:434
 msgid "Connected to EazyMatch."
 msgstr "Verbonden met EazyMatch."
 
+#: src/Admin/RestController.php:98
+msgid "No connection yet. Check the details and test the connection."
+msgstr "Nog geen verbinding. Controleer de gegevens en test de verbinding."
+
+#: src/Admin/RestController.php:247
+msgid "EazyMatch has no logo for this company."
+msgstr "EazyMatch heeft geen logo voor dit bedrijf."
+
+#: src/Admin/RestController.php:294
+msgid "Unknown function."
+msgstr "Onbekende functie."
+
+#: src/Admin/RestController.php:300
+msgid "This page does not exist."
+msgstr "Deze pagina bestaat niet."
+
+#: src/Admin/RestController.php:304
+msgid "This page is already used for another function."
+msgstr "Deze pagina wordt al voor een andere functie gebruikt."
+
+#: src/Admin/RestController.php:367
+msgid "Give the form a title."
+msgstr "Geef het formulier een titel."
+
+#: src/Admin/RestController.php:408
+msgid "(no title)"
+msgstr "(geen titel)"
+
+#: src/Admin/RestController.php:409
+msgid "Home page"
+msgstr "Homepagina"
+
+#: src/Admin/RestController.php:425
+msgid "Fill in the API address, instance name, key and secret."
+msgstr "Vul het API-adres, de instance-naam, de key en het secret in."
+
 #. translators: %s: error from EazyMatch
-#: src/Admin/RestController.php:278
+#: src/Admin/RestController.php:438
 #, php-format
 msgid "No connection: %s"
 msgstr "Geen verbinding: %s"
 
-#: src/Admin/RestController.php:347
+#: src/Admin/RestController.php:577
 msgid "Follows the font, colours and buttons of your WordPress theme."
 msgstr "Volgt het lettertype, de kleuren en de knoppen van je WordPress-thema."
 
-#: src/Admin/RestController.php:348
+#: src/Admin/RestController.php:578
 msgid "Warm dossier look with serif labels, independent of your theme."
 msgstr "Warm dossier met schreeflabels, onafhankelijk van je thema."
 
-#: src/Admin/RestController.php:349
+#: src/Admin/RestController.php:579
 msgid "Clean and cool, with a clear focus on the active field."
 msgstr "Strak en koel, met een duidelijke focus op het actieve veld."
 
-#: src/Admin/RestController.php:350
+#: src/Admin/RestController.php:580
 msgid "Light and spacious, with soft fields and an iris accent."
 msgstr "Licht en ruim, met zachte velden en een iris-accent."
 
-#: src/Admin/RestController.php:351
+#: src/Admin/RestController.php:581
 msgid "Industrial, asphalt black with a signal orange accent."
 msgstr "Industrieel, asfaltzwart met een oranje signaalkleur."
 
-#: src/Candidates/CandidatePages.php:60
+#: src/Candidates/CandidatePages.php:62
 msgid "The profiles cannot be loaded right now. Please try again later."
 msgstr "De profielen kunnen nu niet worden geladen. Probeer het later opnieuw."
 
-#: src/Candidates/CandidatePages.php:90
+#: src/Candidates/CandidatePages.php:92
 msgid "Profile not found"
 msgstr "Profiel niet gevonden"
 
-#: src/Candidates/CandidatePages.php:90
+#: src/Candidates/CandidatePages.php:92
 msgid "This profile is no longer available."
 msgstr "Dit profiel is niet meer beschikbaar."
 
 #. translators: %s: profile title
-#: src/Candidates/CandidatePages.php:99
+#: src/Candidates/CandidatePages.php:101
 #, php-format
 msgid "CV - %s"
 msgstr "CV - %s"
 
-#: src/Candidates/CandidatePages.php:108
+#: src/Candidates/CandidatePages.php:110
 msgid "immediately"
 msgstr "per direct"
 
-#: src/Candidates/CandidatePages.php:153
+#: src/Candidates/CandidatePages.php:155
 msgid "Log in or register as a company to view the profiles."
 msgstr "Log in of schrijf u in als bedrijf om de profielen te bekijken."
 
@@ -1899,86 +1946,86 @@ msgstr "Telefoonnummer"
 msgid "Every 6 hours"
 msgstr "Elke 6 uur"
 
-#: src/Forms/Apply/ApplyFields.php:32
+#: src/Forms/Apply/ApplyFields.php:34
 #: src/Forms/Company/CompanyForm.php:187
 msgid "Salutation"
 msgstr "Aanhef"
 
-#: src/Forms/Apply/ApplyFields.php:32
+#: src/Forms/Apply/ApplyFields.php:34
 #: src/Forms/Company/CompanyForm.php:187
 msgid "Mr."
 msgstr "Dhr."
 
-#: src/Forms/Apply/ApplyFields.php:32
+#: src/Forms/Apply/ApplyFields.php:34
 #: src/Forms/Company/CompanyForm.php:187
 msgid "Ms."
 msgstr "Mevr."
 
-#: src/Forms/Apply/ApplyFields.php:62
+#: src/Forms/Apply/ApplyFields.php:64
 #: build/admin.js:1
 msgid "Country"
 msgstr "Land"
 
-#: src/Forms/Apply/ApplyFields.php:65
+#: src/Forms/Apply/ApplyFields.php:67
 #: build/admin.js:1
 msgid "Nationality"
 msgstr "Nationaliteit"
 
-#: src/Forms/Apply/ApplyFields.php:66
+#: src/Forms/Apply/ApplyFields.php:68
 #: build/admin.js:1
 msgid "Marital status"
 msgstr "Burgerlijke staat"
 
-#: src/Forms/Apply/ApplyFields.php:69
+#: src/Forms/Apply/ApplyFields.php:71
 #: build/admin.js:1
 msgid "Second phone number"
 msgstr "Telefoon 2"
 
-#: src/Forms/Apply/ApplyFields.php:73
+#: src/Forms/Apply/ApplyFields.php:75
 #: build/admin.js:1
 msgid "Citizen service number (BSN)"
 msgstr "Burgerservicenummer (BSN)"
 
-#: src/Forms/Apply/ApplyFields.php:76
+#: src/Forms/Apply/ApplyFields.php:78
 #: build/admin.js:1
 msgid "Branch"
 msgstr "Vestiging"
 
-#: src/Forms/Apply/ApplyFields.php:88
+#: src/Forms/Apply/ApplyFields.php:90
 #: build/admin.js:1
 msgid "Highest level of education"
 msgstr "Hoogst genoten opleiding"
 
-#: src/Forms/Apply/ApplyFields.php:89
+#: src/Forms/Apply/ApplyFields.php:91
 #: build/admin.js:1
 msgid "Preferred work area"
 msgstr "Werkgebied/plaats"
 
-#: src/Forms/Apply/ApplyFields.php:90
+#: src/Forms/Apply/ApplyFields.php:92
 #: build/admin.js:1
 msgid "Hours available per week"
 msgstr "Aantal uur beschikbaar"
 
-#: src/Forms/Apply/ApplyFields.php:91
+#: src/Forms/Apply/ApplyFields.php:93
 #: build/admin.js:1
 msgid "Desired salary"
 msgstr "Gewenst salaris"
 
-#: src/Forms/Apply/ApplyFields.php:96
+#: src/Forms/Apply/ApplyFields.php:98
 msgid "How did you find us?"
 msgstr "Hoe kwam u hier terecht?"
 
-#: src/Forms/Apply/ApplyFields.php:112
+#: src/Forms/Apply/ApplyFields.php:114
 #: build/admin.js:1
 msgid "Motivation"
 msgstr "Motivatie"
 
-#: src/Forms/Apply/ApplyFields.php:128
+#: src/Forms/Apply/ApplyFields.php:132
 msgid "I have read the privacy statement and agree to it"
 msgstr "Ik heb de privacyverklaring gelezen en ga hiermee akkoord"
 
 #. translators: 1: allowed extensions, 2: maximum size
-#: src/Forms/Apply/ApplyFields.php:145
+#: src/Forms/Apply/ApplyFields.php:149
 #, php-format
 msgid "%1$s, maximum %2$s"
 msgstr "%1$s, maximaal %2$s"
@@ -2000,6 +2047,7 @@ msgid "Send application"
 msgstr "Sollicitatie verzenden"
 
 #: src/Forms/Apply/ApplyForm.php:76
+#: src/Pages/Pages.php:53
 msgid "Open application"
 msgstr "Open sollicitatie"
 
@@ -2079,6 +2127,7 @@ msgstr "KvK-nummer"
 
 #: src/Forms/Company/CompanyForm.php:222
 #: src/Forms/Company/CompanyForm.php:246
+#: src/Pages/Pages.php:51
 #: templates/account/company-applications.php:14
 #: templates/account/company-jobs.php:14
 msgid "{Job}"
@@ -2106,41 +2155,116 @@ msgstr "Omschrijving van uw aanvraag"
 msgid "on behalf of"
 msgstr "namens"
 
-#: src/Forms/FormState.php:58
-#: src/Forms/FormState.php:76
+#: src/Forms/FormState.php:60
+#: src/Forms/FormState.php:78
 msgid "This field is required."
 msgstr "Dit veld is verplicht."
 
-#: src/Forms/FormState.php:64
+#: src/Forms/FormState.php:66
 msgid "Enter a valid date."
 msgstr "Vul een geldige datum in."
 
-#: src/Forms/FormState.php:82
+#: src/Forms/FormState.php:84
 msgid "Enter a valid email address."
 msgstr "Vul een geldig e-mailadres in."
 
-#: src/Frontend/Routes.php:58
+#: src/Frontend/Routes.php:73
+#: src/Pages/Pages.php:50
 msgid "{Jobs}"
 msgstr "{Jobs}"
 
-#: src/Frontend/Routes.php:81
+#: src/Frontend/Routes.php:99
 #: build/admin.js:1
 msgid "Profiles"
 msgstr "Profielen"
 
-#: src/Jobs/JobPages.php:76
+#: src/Jobs/JobPages.php:78
 msgid "The vacancies cannot be loaded right now. Please try again later."
 msgstr "De vacatures kunnen nu niet worden geladen. Probeer het later opnieuw."
 
-#: src/Jobs/JobPages.php:109
+#: src/Jobs/JobPages.php:111
 msgid "{Job} not available"
 msgstr "{Job} niet beschikbaar"
 
-#: src/Jobs/JobPages.php:143
+#: src/Jobs/JobPages.php:145
 #: src/Widgets/SearchWidget.php:15
 #: templates/jobs/search-form.php:34
 msgid "Search"
 msgstr "Zoeken"
+
+#: src/Pages/Pages.php:50
+msgid "Search form and search results."
+msgstr "Zoekformulier en zoekresultaten."
+
+#: src/Pages/Pages.php:51
+msgid "One full vacancy; the vacancy comes from the address."
+msgstr "Eén volledige vacature; welke vacature volgt uit het adres."
+
+#: src/Pages/Pages.php:52
+#: templates/jobs/detail.php:17
+msgid "Apply"
+msgstr "Solliciteer"
+
+#: src/Pages/Pages.php:52
+msgid "Application form for a vacancy."
+msgstr "Sollicitatieformulier voor een vacature."
+
+#: src/Pages/Pages.php:53
+msgid "Application without a vacancy."
+msgstr "Solliciteren zonder vacature."
+
+#: src/Pages/Pages.php:54
+msgid "Thank you for your application"
+msgstr "Bedankt voor je sollicitatie"
+
+#: src/Pages/Pages.php:54
+msgid "Shown after a successful application; write your own text."
+msgstr "Verschijnt na een geslaagde sollicitatie; schrijf hier je eigen tekst."
+
+#: src/Pages/Pages.php:55
+msgid "{Applicants}"
+msgstr "{Applicants}"
+
+#: src/Pages/Pages.php:55
+msgid "Anonymised candidate profiles with search."
+msgstr "Geanonimiseerde kandidaatprofielen met zoeken."
+
+#: src/Pages/Pages.php:56
+#: templates/account/company-applications.php:14
+msgid "{Applicant}"
+msgstr "{Applicant}"
+
+#: src/Pages/Pages.php:56
+msgid "One candidate profile; the candidate comes from the address."
+msgstr "Eén kandidaatprofiel; welke kandidaat volgt uit het adres."
+
+#: src/Pages/Pages.php:57
+msgid "Employers"
+msgstr "Werkgevers"
+
+#: src/Pages/Pages.php:57
+msgid "Registration for companies and requests for a candidate."
+msgstr "Inschrijven voor bedrijven en aanvragen voor een kandidaat."
+
+#: src/Pages/Pages.php:58
+msgid "My account"
+msgstr "Mijn account"
+
+#: src/Pages/Pages.php:58
+msgid "Login and profile for candidates."
+msgstr "Inloggen en profiel voor kandidaten."
+
+#: src/Pages/Pages.php:59
+msgid "Employer account"
+msgstr "Werkgeversaccount"
+
+#: src/Pages/Pages.php:59
+msgid "Login and details for contacts of companies."
+msgstr "Inloggen en gegevens voor contactpersonen van bedrijven."
+
+#: src/Pages/Pages.php:229
+msgid "Thank you for your application. We have received your details and will contact you as soon as possible."
+msgstr "Bedankt voor je sollicitatie. We hebben je gegevens ontvangen en nemen zo snel mogelijk contact met je op."
 
 #: src/Security/Uploads.php:62
 #: src/Security/Uploads.php:70
@@ -2163,6 +2287,46 @@ msgstr "Dit bestandstype is niet toegestaan. Toegestaan: %s."
 #: src/Seo/Sharing.php:43
 msgid "Email"
 msgstr "E-mail"
+
+#: src/Theme/ThemeInstaller.php:77
+msgid "You are not allowed to install themes."
+msgstr "Je mag geen thema's installeren."
+
+#: src/Theme/ThemeInstaller.php:80
+msgid "WordPress cannot write to the theme folder on this server. Install the theme via Appearance › Themes with the zip file instead."
+msgstr "WordPress kan op deze server niet in de themamap schrijven. Installeer het thema in plaats daarvan met het zipbestand via Weergave › Thema's."
+
+#: src/Theme/ThemeInstaller.php:87
+msgid "The theme folder could not be created."
+msgstr "De themamap kon niet worden aangemaakt."
+
+#: src/Theme/ThemeInstaller.php:116
+msgid "You are not allowed to switch themes."
+msgstr "Je mag niet van thema wisselen."
+
+#. translators: %s: theme version
+#: src/Theme/ThemeInstaller.php:175
+#, php-format
+msgid "Version %s of the EazyMatch Recruitment theme is available, but files of the installed theme have been changed. Updating replaces those changes; put your own changes in a child theme."
+msgstr "Versie %s van het thema EazyMatch Recruitment is beschikbaar, maar bestanden van het geïnstalleerde thema zijn aangepast. Bijwerken vervangt die aanpassingen; zet eigen aanpassingen in een child-thema."
+
+#: src/Theme/ThemeInstaller.php:177
+#: build/admin.js:1
+msgid "Update anyway"
+msgstr "Toch bijwerken"
+
+#: src/Theme/ThemeInstaller.php:185
+msgid "Install theme"
+msgstr "Thema installeren"
+
+#: src/Theme/ThemeInstaller.php:218
+msgid "Main menu"
+msgstr "Hoofdmenu"
+
+#: src/Theme/ThemeInstaller.php:227
+#: src/Theme/ThemeInstaller.php:249
+msgid "Home"
+msgstr "Home"
 
 #: src/Widgets/CandidatesByTypeWidget.php:18
 msgid "Profiles by type"
@@ -2265,10 +2429,6 @@ msgstr "Tags per groep"
 #: templates/account/company-applications.php:14
 msgid "Date changed"
 msgstr "Datum gewijzigd"
-
-#: templates/account/company-applications.php:14
-msgid "{Applicant}"
-msgstr "{Applicant}"
 
 #: templates/account/company-applications.php:23
 msgid "No description"
@@ -2423,12 +2583,9 @@ msgid "Please wait…"
 msgstr "Een moment geduld…"
 
 #: templates/forms/form.php:78
+#: build/admin.js:1
 msgid "Back"
 msgstr "Terug"
-
-#: templates/jobs/detail.php:17
-msgid "Apply"
-msgstr "Solliciteer"
 
 #: templates/jobs/detail.php:42
 msgid "Code"
@@ -2506,11 +2663,6 @@ msgstr "Alle provincies"
 msgid "No preference"
 msgstr "Geen voorkeur"
 
-#: templates/partials/pagination.php:23
-#: build/admin.js:1
-msgid "Pages"
-msgstr "Pagina's"
-
 #: templates/partials/pagination.php:26
 msgid "First page"
 msgstr "Eerste pagina"
@@ -2541,38 +2693,10 @@ msgid "Logged in as"
 msgstr "Ingelogd als"
 
 #. translators: 1: required PHP version, 2: required WordPress version, 3: current PHP version, 4: current WordPress version
-#: wp-eazymatch.php:40
+#: wp-eazymatch.php:41
 #, php-format
 msgid "EazyMatch 8 needs PHP %1$s and WordPress %2$s or newer. This site runs PHP %3$s and WordPress %4$s. The plugin is not active."
 msgstr "EazyMatch 8 heeft PHP %1$s en WordPress %2$s of nieuwer nodig. Deze site draait PHP %3$s en WordPress %4$s. De plugin is niet actief."
-
-#: build/admin.js:1
-msgid "Set up the connection with EazyMatch first; this screen needs data from EazyMatch."
-msgstr "Stel eerst de verbinding met EazyMatch in; dit scherm heeft gegevens uit EazyMatch nodig."
-
-#: build/admin.js:1
-msgid "Go to Connection"
-msgstr "Naar Verbinding"
-
-#: build/admin.js:1
-msgid "Loading…"
-msgstr "Laden…"
-
-#: build/admin.js:1
-msgid "Settings saved."
-msgstr "Instellingen opgeslagen."
-
-#: build/admin.js:1
-msgid "The settings could not be saved."
-msgstr "De instellingen konden niet worden opgeslagen."
-
-#: build/admin.js:1
-msgid "Saving…"
-msgstr "Opslaan…"
-
-#: build/admin.js:1
-msgid "— Select a page —"
-msgstr "— Kies een pagina —"
 
 #: build/admin.js:1
 msgid "Required"
@@ -2587,24 +2711,12 @@ msgid "Choose image"
 msgstr "Afbeelding kiezen"
 
 #: build/admin.js:1
-msgid "The connection with your EazyMatch environment and the general settings of the plugin."
-msgstr "De verbinding met je EazyMatch-omgeving en de algemene instellingen van de plugin."
-
-#: build/admin.js:1
-msgid "Test connection"
-msgstr "Verbinding testen"
-
-#: build/admin.js:1
-msgid "Clear cache"
-msgstr "Cache legen"
-
-#: build/admin.js:1
 msgid "Your EazyMatch account"
 msgstr "Je EazyMatch-account"
 
 #: build/admin.js:1
-msgid "Plugin version"
-msgstr "Versie plugin"
+msgid "You received these details from EazyMatch. Nothing else works until the connection does."
+msgstr "Deze gegevens heb je van EazyMatch gekregen. De rest werkt pas als de verbinding werkt."
 
 #: build/admin.js:1
 msgid "API address"
@@ -2635,96 +2747,84 @@ msgid "Not set yet."
 msgstr "Nog niet ingesteld."
 
 #: build/admin.js:1
-msgid "Language"
-msgstr "Taal"
+msgid "Test connection"
+msgstr "Verbinding testen"
 
 #: build/admin.js:1
-msgid "Language of the texts on the website."
-msgstr "Taal van de teksten op de website."
+msgid "Set up the connection with EazyMatch first; this screen needs data from EazyMatch."
+msgstr "Stel eerst de verbinding met EazyMatch in; dit scherm heeft gegevens uit EazyMatch nodig."
 
 #: build/admin.js:1
-msgid "Dutch"
-msgstr "Nederlands"
+msgid "Go to Connection"
+msgstr "Naar Verbinding"
 
 #: build/admin.js:1
-msgid "English"
-msgstr "Engels"
+msgid "Loading…"
+msgstr "Laden…"
 
 #: build/admin.js:1
-msgid "Company address"
-msgstr "Bedrijfsadres"
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
 
 #: build/admin.js:1
-msgid "Used for vacancies without an address (Google for Jobs and job board feeds)."
-msgstr "Voor vacatures zonder adres (Google for Jobs en feeds voor vacaturesites)."
+msgid "The settings could not be saved."
+msgstr "De instellingen konden niet worden opgeslagen."
 
 #: build/admin.js:1
-msgid "Two-letter code, for example NL."
-msgstr "Code van twee letters, bijvoorbeeld NL."
+msgid "Saving…"
+msgstr "Opslaan…"
 
 #: build/admin.js:1
-msgid "Accounts"
-msgstr "Accounts"
+msgid "The connection with your EazyMatch environment and the details of your company."
+msgstr "De verbinding met je EazyMatch-omgeving en de gegevens van je bedrijf."
 
 #: build/admin.js:1
-msgid "Addresses on your website; these pages do not need to exist."
-msgstr "Adressen op je website; deze pagina's hoeven niet te bestaan."
+msgid "Clear cache"
+msgstr "Cache legen"
 
 #: build/admin.js:1
-msgid "Candidate account"
-msgstr "Account kandidaat"
+msgid "These come from EazyMatch and are used for Google for Jobs, the job board feeds and the privacy statement. Fill in a field only to use something else."
+msgstr "Deze komen uit EazyMatch en worden gebruikt voor Google for Jobs, de feeds voor vacaturesites en de privacyverklaring. Vul een veld alleen in als je iets anders wilt gebruiken."
 
 #: build/admin.js:1
-msgid "For example: account"
-msgstr "Bijvoorbeeld: account"
+msgid "Used for Google for Jobs and the job board feeds. Your EazyMatch version does not supply company details yet, so fill them in here."
+msgstr "Voor Google for Jobs en de feeds voor vacaturesites. Je EazyMatch-versie levert nog geen bedrijfsgegevens, vul ze dus hier in."
 
 #: build/admin.js:1
-msgid "After logging out"
-msgstr "Na het uitloggen"
+msgid "Branch for the website"
+msgstr "Vestiging voor de website"
 
 #: build/admin.js:1
-msgid "For example: logged-out (or / for the home page)"
-msgstr "Bijvoorbeeld: uitgelogd (of / voor de homepage)"
+msgid "main office"
+msgstr "hoofdvestiging"
 
 #: build/admin.js:1
-msgid "Company account"
-msgstr "Account bedrijf"
+msgid "Country code"
+msgstr "Landcode"
 
 #: build/admin.js:1
-msgid "For example: employer-account"
-msgstr "Bijvoorbeeld: account-werkgevers"
+msgid "More settings"
+msgstr "Meer instellingen"
 
 #: build/admin.js:1
-msgid "Look of the forms"
-msgstr "Formulierweergave"
+msgid "Setup assistant"
+msgstr "Installatie-assistent"
 
 #: build/admin.js:1
-msgid "Own CSS and HTML options are under Styling."
-msgstr "Eigen CSS en HTML-opties staan onder Styling."
-
-#: build/admin.js:1
-msgid "Recruitment website theme"
-msgstr "Recruitment-website-thema"
-
-#: build/admin.js:1
-msgid "Download the ready-made EazyMatch Recruitment theme: a modern vacancy website with a home page, search, overview, detail and application pages. Its setup assistant creates and links the EazyMatch pages."
-msgstr "Download het kant-en-klare EazyMatch Recruitment-thema: een moderne vacaturewebsite met een homepage, zoek-, overzicht-, detail- en sollicitatiepagina's. De installatieassistent maakt de EazyMatch-pagina's aan en koppelt ze."
-
-#: build/admin.js:1
-msgid "Download theme (.zip)"
-msgstr "Thema downloaden (.zip)"
-
-#: build/admin.js:1
-msgid "Then install it via Appearance › Themes › Add New › Upload Theme."
-msgstr "Installeer het daarna via Weergave › Thema's › Nieuw thema toevoegen › Thema uploaden."
+msgid "Look of the forms and own CSS"
+msgstr "Weergave van de formulieren en eigen CSS"
 
 #: build/admin.js:1
 msgid "— Choose —"
 msgstr "— Kies —"
 
 #: build/admin.js:1
-msgid "Photo (address)"
-msgstr "Foto (adres)"
+msgid "Other photo (address)"
+msgstr "Andere foto (adres)"
+
+#: build/admin.js:1
+msgid "Empty: the photo from EazyMatch."
+msgstr "Leeg: de foto uit EazyMatch."
 
 #: build/admin.js:1
 msgid "Media library"
@@ -2803,84 +2903,293 @@ msgid "Copy"
 msgstr "Kopiëren"
 
 #: build/admin.js:1
+msgid "Something went wrong."
+msgstr "Er ging iets mis."
+
+#: build/admin.js:1
+msgid "main menu created"
+msgstr "hoofdmenu aangemaakt"
+
+#: build/admin.js:1
+msgid "logo taken from EazyMatch"
+msgstr "logo overgenomen uit EazyMatch"
+
+#: build/admin.js:1
+msgid "home page set"
+msgstr "homepagina ingesteld"
+
+#. translators: %s: list of what was done
+#: build/admin.js:1
+#, js-format
+msgid "Theme activated: %s."
+msgstr "Thema geactiveerd: %s."
+
+#: build/admin.js:1
+msgid "Theme activated."
+msgstr "Thema geactiveerd."
+
+#: build/admin.js:1
+msgid "EazyMatch Recruitment is a ready-made vacancy website: a home page with search, overview, vacancy and application pages, in your colour and with your logo."
+msgstr "EazyMatch Recruitment is een kant-en-klare vacaturesite: een homepagina met zoeken, overzicht-, vacature- en sollicitatiepagina's, in jouw kleur en met jouw logo."
+
+#: build/admin.js:1
+msgid "A newer version of the theme is included, but files of the installed theme have been changed. Updating replaces those changes."
+msgstr "Er zit een nieuwere versie van het thema bij, maar bestanden van het geïnstalleerde thema zijn aangepast. Bijwerken vervangt die aanpassingen."
+
+#: build/admin.js:1
+msgid "Active (as a child theme)"
+msgstr "Actief (als child-thema)"
+
+#: build/admin.js:1
+msgid "Active"
+msgstr "Actief"
+
+#: build/admin.js:1
+msgid "Installed, not active"
+msgstr "Geïnstalleerd, niet actief"
+
+#: build/admin.js:1
+msgid "Not installed"
+msgstr "Niet geïnstalleerd"
+
+#: build/admin.js:1
+msgid "Version"
+msgstr "Versie"
+
+#: build/admin.js:1
+msgid "Also use the theme home page (hero with search) as the front page"
+msgstr "Ook de homepagina van het thema (met zoekbalk) als voorpagina gebruiken"
+
+#: build/admin.js:1
+msgid "Activate theme"
+msgstr "Thema activeren"
+
+#: build/admin.js:1
+msgid "Install and activate theme"
+msgstr "Thema installeren en activeren"
+
+#: build/admin.js:1
+msgid "Theme installed."
+msgstr "Thema geïnstalleerd."
+
+#: build/admin.js:1
+msgid "Only install"
+msgstr "Alleen installeren"
+
+#: build/admin.js:1
+msgid "WordPress cannot install themes itself on this server. Download the theme and upload it via Appearance › Themes › Add New."
+msgstr "WordPress kan op deze server zelf geen thema's installeren. Download het thema en upload het via Weergave › Thema's › Nieuw thema."
+
+#: build/admin.js:1
+msgid "Download theme (.zip)"
+msgstr "Thema downloaden (.zip)"
+
+#: build/admin.js:1
+msgid "Activating only adds a main menu, logo and home page when your site has none yet. The theme is updated together with the plugin, unless you changed its files."
+msgstr "Activeren voegt alleen een hoofdmenu, logo en homepagina toe als je site die nog niet heeft. Het thema wordt met de plugin mee bijgewerkt, tenzij je de bestanden hebt aangepast."
+
+#: build/admin.js:1
+msgid "Customise the theme"
+msgstr "Thema aanpassen"
+
+#: build/admin.js:1
+msgid "Logo taken from EazyMatch."
+msgstr "Logo overgenomen uit EazyMatch."
+
+#: build/admin.js:1
+msgid "Replace logo with the one from EazyMatch"
+msgstr "Logo vervangen door dat uit EazyMatch"
+
+#: build/admin.js:1
+msgid "Use the logo from EazyMatch"
+msgstr "Logo uit EazyMatch gebruiken"
+
+#: build/admin.js:1
+msgid "All EazyMatch pages are in place. You can rename them, move them in a menu or add your own text above the EazyMatch block."
+msgstr "Alle EazyMatch-pagina's staan klaar. Je kunt ze hernoemen, in een menu zetten of eigen tekst boven het EazyMatch-blok zetten."
+
+#. translators: %d: number of missing pages
+#: build/admin.js:1
+#, js-format
+msgid "%d pages are still missing. Create them in one go, or choose an existing page per function."
+msgstr "Er ontbreken nog %d pagina's. Maak ze in één keer aan, of kies per functie een bestaande pagina."
+
+#. translators: %d: number of pages
+#: build/admin.js:1
+#, js-format
+msgid "%d pages created and linked."
+msgstr "%d pagina's aangemaakt en gekoppeld."
+
+#: build/admin.js:1
+msgid "Create all missing pages"
+msgstr "Alle ontbrekende pagina's aanmaken"
+
+#: build/admin.js:1
+#: build/blocks.js:1
+msgid "Function"
+msgstr "Functie"
+
+#: build/admin.js:1
+msgid "Page"
+msgstr "Pagina"
+
+#: build/admin.js:1
+msgid "Actions"
+msgstr "Acties"
+
+#: build/admin.js:1
+msgid "Linked"
+msgstr "Gekoppeld"
+
+#: build/admin.js:1
+msgid "Missing"
+msgstr "Ontbreekt"
+
+#: build/admin.js:1
+msgid "This page has no EazyMatch block; the content is added below its own text."
+msgstr "Deze pagina heeft geen EazyMatch-blok; de inhoud komt onder de eigen tekst."
+
+#. translators: %s: function
+#: build/admin.js:1
+#, js-format
+msgid "Page for %s"
+msgstr "Pagina voor %s"
+
+#: build/admin.js:1
+msgid "— No page —"
+msgstr "— Geen pagina —"
+
+#: build/admin.js:1
+msgid "Page linked; the EazyMatch block was added to it."
+msgstr "Pagina gekoppeld; het EazyMatch-blok is toegevoegd."
+
+#: build/admin.js:1
+msgid "Page linked."
+msgstr "Pagina gekoppeld."
+
+#: build/admin.js:1
+msgid "Edit page"
+msgstr "Pagina bewerken"
+
+#: build/admin.js:1
+msgid "Page created and linked."
+msgstr "Pagina aangemaakt en gekoppeld."
+
+#. translators: %s: address
+#: build/admin.js:1
+#, js-format
+msgid "Create /%s"
+msgstr "/%s aanmaken"
+
+#: build/admin.js:1
+msgid "Theme"
+msgstr "Thema"
+
+#: build/admin.js:1
+msgid "Done"
+msgstr "Klaar"
+
+#: build/admin.js:1
+msgid "Four short steps and your vacancies are on your website."
+msgstr "Vier korte stappen en je vacatures staan op je website."
+
+#: build/admin.js:1
+msgid "1. Connect with EazyMatch"
+msgstr "1. Verbinden met EazyMatch"
+
+#: build/admin.js:1
+msgid "2. Pages"
+msgstr "2. Pagina's"
+
+#: build/admin.js:1
+msgid "3. Theme (optional)"
+msgstr "3. Thema (optioneel)"
+
+#: build/admin.js:1
+msgid "Your own theme works too: the EazyMatch pages follow its look."
+msgstr "Je eigen thema werkt ook: de EazyMatch-pagina's volgen de stijl ervan."
+
+#: build/admin.js:1
+msgid "Your vacancies are online. Useful next steps:"
+msgstr "Je vacatures staan online. Handige volgende stappen:"
+
+#: build/admin.js:1
+msgid "View your vacancy page"
+msgstr "Bekijk je vacaturepagina"
+
+#: build/admin.js:1
+msgid "Choose the fields of the application form"
+msgstr "Kies de velden van het sollicitatieformulier"
+
+#: build/admin.js:1
+msgid "Choose what the vacancy overview shows"
+msgstr "Kies wat het vacatureoverzicht toont"
+
+#: build/admin.js:1
+msgid "Check the privacy statement"
+msgstr "Controleer de privacyverklaring"
+
+#: build/admin.js:1
+msgid "Turn on Google for Jobs and job board feeds"
+msgstr "Zet Google for Jobs en de feeds voor vacaturesites aan"
+
+#: build/admin.js:1
+msgid "Skip"
+msgstr "Overslaan"
+
+#: build/admin.js:1
+msgid "Save and test"
+msgstr "Opslaan en testen"
+
+#: build/admin.js:1
+msgid "Next"
+msgstr "Volgende"
+
+#. translators: %d: number
+#: build/admin.js:1
+#, js-format
+msgid "%d pages missing"
+msgstr "%d pagina's ontbreken"
+
+#: build/admin.js:1
+msgid "Go to the settings"
+msgstr "Naar de instellingen"
+
+#: build/admin.js:1
+msgid "First connect with EazyMatch"
+msgstr "Eerst verbinden met EazyMatch"
+
+#: build/admin.js:1
+msgid "This screen uses data from your EazyMatch environment. Fill in your connection details first; the setup assistant takes you through it in a few steps."
+msgstr "Dit scherm gebruikt gegevens uit je EazyMatch-omgeving. Vul eerst je verbindingsgegevens in; de installatie-assistent helpt je daar in een paar stappen doorheen."
+
+#: build/admin.js:1
+msgid "Start the setup"
+msgstr "Installatie starten"
+
+#: build/admin.js:1
+msgid "Every EazyMatch function is a normal WordPress page with the EazyMatch block. Addresses below it (a vacancy, the account screens) follow the page automatically."
+msgstr "Elke EazyMatch-functie is een gewone WordPress-pagina met het EazyMatch-blok. Adressen daaronder (een vacature, de accountschermen) volgen de pagina vanzelf."
+
+#: build/admin.js:1
+msgid "After logging out"
+msgstr "Na het uitloggen"
+
+#: build/admin.js:1
+msgid "Page after logging out"
+msgstr "Pagina na het uitloggen"
+
+#: build/admin.js:1
 msgid "Where vacancies appear on your website and what visitors see."
 msgstr "Waar vacatures op je website staan en wat bezoekers zien."
 
 #: build/admin.js:1
-msgid "Addresses"
-msgstr "Adressen"
+msgid "The vacancy overview, vacancy, application and thank-you pages are managed under Pages."
+msgstr "De pagina's voor het vacatureoverzicht, de vacature, solliciteren en bedankt beheer je onder Pagina's."
 
 #: build/admin.js:1
-msgid "These addresses are created by the plugin; a page with this name must not exist."
-msgstr "Deze adressen maakt de plugin zelf; een pagina met deze naam mag niet bestaan."
-
-#: build/admin.js:1
-msgid "Vacancy address"
-msgstr "Vacature weergave url"
-
-#: build/admin.js:1
-msgid "For example: vacancy-detail"
-msgstr "Bijvoorbeeld: vacature-detail"
-
-#: build/admin.js:1
-msgid "Search address"
-msgstr "Zoek-url"
-
-#: build/admin.js:1
-msgid "For example: search-vacancies"
-msgstr "Bijvoorbeeld: vacatures-zoeken"
-
-#: build/admin.js:1
-msgid "Application address"
-msgstr "Sollicitatie-url"
-
-#: build/admin.js:1
-msgid "For example: apply-vacancy"
-msgstr "Bijvoorbeeld: reageren-vacature"
-
-#: build/admin.js:1
-msgid "Open application address"
-msgstr "Url voor open sollicitatie"
-
-#: build/admin.js:1
-msgid "For example: open-application"
-msgstr "Bijvoorbeeld: open-sollicitatie"
-
-#: build/admin.js:1
-msgid "Your own WordPress pages with an EazyMatch block or shortcode. When set, these are used instead of the addresses above."
-msgstr "Je eigen WordPress-pagina's met een EazyMatch-blok of -shortcode. Ingesteld? Dan worden deze gebruikt in plaats van de adressen hierboven."
-
-#: build/admin.js:1
-msgid "Vacancy page"
-msgstr "Vacaturepagina"
-
-#: build/admin.js:1
-msgid "Page with [eazymatch view=\"job\"]"
-msgstr "Pagina met [eazymatch view=\"job\"]"
-
-#: build/admin.js:1
-msgid "Search results page"
-msgstr "Zoekresultatenpagina"
-
-#: build/admin.js:1
-msgid "Page with [eazymatch view=\"jobpage\"]"
-msgstr "Pagina met [eazymatch view=\"jobpage\"]"
-
-#: build/admin.js:1
-msgid "Application page"
-msgstr "Sollicitatiepagina"
-
-#: build/admin.js:1
-msgid "Page with [eazymatch view=\"apply\"]"
-msgstr "Pagina met [eazymatch view=\"apply\"]"
-
-#: build/admin.js:1
-msgid "Thank-you page"
-msgstr "Bedankpagina"
-
-#: build/admin.js:1
-msgid "Shown after a successful application."
-msgstr "Wordt getoond na een geslaagde sollicitatie."
+msgid "Go to Pages"
+msgstr "Naar Pagina's"
 
 #: build/admin.js:1
 msgid "Search results"
@@ -2975,6 +3284,10 @@ msgid "Separate field, not a text block. By default only shown in the overview."
 msgstr "Apart veld, geen tekstblok. Standaard alleen zichtbaar in het vacatureoverzicht."
 
 #: build/admin.js:1
+msgid "Vacancy page"
+msgstr "Vacaturepagina"
+
+#: build/admin.js:1
 msgid "Overview (search results)"
 msgstr "Overzicht (zoekresultaten)"
 
@@ -2987,8 +3300,8 @@ msgid "Only show vacancies with these characteristics (nothing selected = all)."
 msgstr "Toon alleen vacatures met deze kenmerken (niets geselecteerd = alles)."
 
 #: build/admin.js:1
-msgid "The contact person shown with a vacancy: the manager of that vacancy in EazyMatch."
-msgstr "De contactpersoon bij een vacature: de manager van die vacature in EazyMatch."
+msgid "The contact person shown with a vacancy is its manager in EazyMatch, with name, email, phone and photo from EazyMatch. Fill in a field below only to show something else."
+msgstr "De contactpersoon bij een vacature is de manager ervan in EazyMatch, met naam, e-mail, telefoon en foto uit EazyMatch. Vul hieronder alleen iets in als je iets anders wilt tonen."
 
 #: build/admin.js:1
 msgid "Contact block"
@@ -3002,11 +3315,17 @@ msgstr "Contactblok bij een vacature weergeven"
 msgid "Heading of the contact block"
 msgstr "Naam / titel van het contactblok"
 
-#. translators: %d: user id
+#. translators: %d: number of vacancies
 #: build/admin.js:1
 #, js-format
-msgid "User %d"
-msgstr "Gebruiker %d"
+msgid "Manager of %d published vacancy"
+msgid_plural "Manager of %d published vacancies"
+msgstr[0] "Manager van %d gepubliceerde vacature"
+msgstr[1] "Manager van %d gepubliceerde vacatures"
+
+#: build/admin.js:1
+msgid "No published vacancies"
+msgstr "Geen gepubliceerde vacatures"
 
 #: build/admin.js:1
 msgid "Display name"
@@ -3021,16 +3340,8 @@ msgid "Anonymised candidate profiles on your website, and the requests companies
 msgstr "Geanonimiseerde kandidaatprofielen op je website, en de aanvragen die bedrijven ervoor sturen."
 
 #: build/admin.js:1
-msgid "Profile address"
-msgstr "Cv-weergave-url"
-
-#: build/admin.js:1
-msgid "For example: cv"
-msgstr "Bijvoorbeeld: cv"
-
-#: build/admin.js:1
-msgid "For example: search-cv"
-msgstr "Bijvoorbeeld: cv-zoeken"
+msgid "The candidates, candidate profile and employers pages are managed under Pages."
+msgstr "De pagina's voor kandidaten, het kandidaatprofiel en werkgevers beheer je onder Pagina's."
 
 #: build/admin.js:1
 msgid "Only when logged in (companies)"
@@ -3055,14 +3366,6 @@ msgstr "Cv-kop"
 #: build/admin.js:1
 msgid "Requests from companies"
 msgstr "Aanvragen van bedrijven"
-
-#: build/admin.js:1
-msgid "Request address"
-msgstr "Url voor reacties"
-
-#: build/admin.js:1
-msgid "For example: respond-cv"
-msgstr "Bijvoorbeeld: reageren-cv"
 
 #: build/admin.js:1
 msgid "Message after a request or registration"
@@ -3157,12 +3460,16 @@ msgid "Responsible person"
 msgstr "Verantwoordelijke"
 
 #: build/admin.js:1
+msgid "Taken from the company details in EazyMatch. Fill in a field only to use something else."
+msgstr "Overgenomen uit de bedrijfsgegevens in EazyMatch. Vul een veld alleen in als je iets anders wilt gebruiken."
+
+#: build/admin.js:1
 msgid "Privacy statement"
 msgstr "Privacyverklaring"
 
 #: build/admin.js:1
-msgid "Empty: the standard statement is used."
-msgstr "Leeg: de standaardverklaring wordt gebruikt."
+msgid "Empty: the form does not ask for consent."
+msgstr "Leeg: het formulier vraagt geen toestemming."
 
 #: build/admin.js:1
 msgid "Text"
@@ -3201,8 +3508,12 @@ msgid "Remove this form? Candidates will no longer see this tab."
 msgstr "Dit formulier verwijderen? Kandidaten zien dit tabblad dan niet meer."
 
 #: build/admin.js:1
-msgid "Fine-tune the look on top of the chosen form style (Connection › Look of the forms)."
-msgstr "Verfijn de weergave bovenop de gekozen formulierweergave (Verbinding › Formulierweergave)."
+msgid "The look of the vacancies and forms on your website."
+msgstr "De weergave van de vacatures en formulieren op je website."
+
+#: build/admin.js:1
+msgid "Look of the forms"
+msgstr "Formulierweergave"
 
 #: build/admin.js:1
 msgid "Content"
@@ -3297,12 +3608,16 @@ msgid "For the job-teaser-text attribute."
 msgstr "Voor het attribuut job-teaser-text."
 
 #: build/admin.js:1
-msgid "Settings for the EazyMatch Recruitment theme: primary colour and logo. They are kept when you switch themes."
-msgstr "Instellingen voor het EazyMatch Recruitment-thema: primaire kleur en logo. Ze blijven bewaard als je van thema wisselt."
+msgid "The EazyMatch Recruitment theme: install it with one click, and set its colour and logo."
+msgstr "Het thema EazyMatch Recruitment: met één klik installeren, en de kleur en het logo instellen."
 
 #: build/admin.js:1
 msgid "Design"
 msgstr "Vormgeving"
+
+#: build/admin.js:1
+msgid "Kept when you switch themes."
+msgstr "Blijft bewaard als je van thema wisselt."
 
 #: build/admin.js:1
 msgid "Primary colour"
@@ -3315,10 +3630,6 @@ msgstr "Voor knoppen, links en de kop van het thema, en als accentkleur van de f
 #: build/admin.js:1
 msgid "Logo"
 msgstr "Logo"
-
-#: build/admin.js:1
-msgid "The EazyMatch Recruitment theme is not active. Activate it under Appearance › Themes to use the page setup below; colour and logo are saved already."
-msgstr "Het EazyMatch Recruitment-thema is niet actief. Activeer het onder Weergave › Thema's om de pagina-installatie te gebruiken; kleur en logo worden alvast bewaard."
 
 #: build/blocks.js:1
 msgid "Number of vacancies"
@@ -3393,6 +3704,7 @@ msgstr "Sollicitatieformulier voor een vacature (uit de URL) of een open sollici
 #: blocks/jobs/block.json
 #: blocks/latest-jobs/block.json
 #: blocks/login/block.json
+#: blocks/page/block.json
 #: blocks/tags/block.json
 msgctxt "block keyword"
 msgid "eazymatch"
@@ -3409,6 +3721,7 @@ msgstr "eazymatch"
 #: blocks/jobs/block.json
 #: blocks/latest-jobs/block.json
 #: blocks/login/block.json
+#: blocks/page/block.json
 #: blocks/tags/block.json
 msgctxt "block keyword"
 msgid "recruitment"
@@ -3513,6 +3826,16 @@ msgstr "Account"
 msgctxt "block description"
 msgid "Login form for candidates and contacts; shows the account menu once logged in."
 msgstr "Inlogformulier voor kandidaten en contactpersonen; toont na het inloggen het accountmenu."
+
+#: blocks/page/block.json
+msgctxt "block title"
+msgid "EazyMatch page"
+msgstr "EazyMatch-pagina"
+
+#: blocks/page/block.json
+msgctxt "block description"
+msgid "The content of an EazyMatch page (vacancy, application form, account …); what it shows follows from the address."
+msgstr "De inhoud van een EazyMatch-pagina (vacature, sollicitatieformulier, account …); wat er staat volgt uit het adres."
 
 #: blocks/tags/block.json
 msgctxt "block title"

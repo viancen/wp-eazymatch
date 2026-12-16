@@ -9,38 +9,42 @@ plugin via de `[eazymatch]`-shortcodes.
 
 ## Installeren
 
-1. Installeer en activeer eerst de EazyMatch-plugin en stel de API-verbinding in
-   (**EazyMatch > EazyMatch**).
-2. Ga naar **Weergave > Thema's > Nieuw thema toevoegen > Thema uploaden** en
-   upload `eazymatch-recruitment.zip`.
-3. Activeer het thema.
-4. Ga naar **EazyMatch > EazyTheme** voor de primaire kleur, het logo en
-   klik op **Pagina's aanmaken en koppelen**.
-5. Zet **Instellingen > Permalinks** op **Berichtnaam** en sla op.
+Het thema zit in de EazyMatch-plugin (8.0 en nieuwer) en installeer je vanuit de
+plugin, zonder zipbestand:
+
+1. Activeer de EazyMatch-plugin. De installatie-assistent opent vanzelf
+   (**EazyMatch > Installatie**).
+2. Stap 1: vul de verbinding in en test. Stap 2: **Alle ontbrekende pagina's
+   aanmaken**.
+3. Stap 3: **Thema installeren en activeren**. Alleen als je site ze nog niet
+   heeft, maakt de plugin een hoofdmenu (menupositie **Hoofdmenu**), zet het logo
+   uit EazyMatch en (als aangevinkt) een homepagina met zoekbalk als voorpagina.
+4. Zet **Instellingen > Permalinks** op **Berichtnaam** als dat nog niet zo is.
+
+Later kan het ook via **EazyMatch > EazyTheme** of de link **Thema installeren**
+bij de plugin in het pluginoverzicht. Kan WordPress op de server niet in de
+themamap schrijven, dan biedt dat scherm het thema als zipbestand aan.
+
+## Bijwerken
+
+Het thema wordt met de plugin mee bijgewerkt, zolang je de bestanden van het
+thema niet zelf hebt aangepast (de plugin houdt per bestand een controlesom bij).
+Is er iets aangepast, dan meldt het dashboard dat er een nieuwe versie is, met
+**Toch bijwerken**. Zet eigen aanpassingen daarom in een child-thema.
 
 ## EazyTheme
 
 Onder **EazyMatch > EazyTheme** stel je de primaire kleur en het logo in. Die
-waarden gelden voor het recruitmentthema. Het hoofdmenu wijs je zelf toe via
-**Weergave > Menu's** (menupositie **Hoofdmenu**).
+waarden blijven bewaard als je van thema wisselt.
 
-## Wat de installatieassistent doet
+## Pagina's
 
-De assistent maakt de vier pagina's die de plugin nodig heeft en zet ze meteen in
-de juiste EazyMatch-instelling:
-
-| Pagina | Slug | Inhoud | EazyMatch-instelling |
-| --- | --- | --- | --- |
-| Vacatures | `vacatures` | `[eazymatch view="searchjobs" settings="..."]` + `[eazymatch view="jobpage"]` | Job zoek page |
-| Vacature | `vacature` | `[eazymatch view="job"]` | Vacature weergave pagina |
-| Solliciteren | `solliciteren` | `[eazymatch view="apply"]` | Sollicitatie pagina |
-| Bedankt voor je sollicitatie | `bedankt` | bevestigingstekst | Url met bedankpagina |
-
-Daarnaast vult de assistent de dummy-url's (`vacature-detail`,
-`vacatures-zoeken`, `reageren-vacature`, `open-sollicitatie`), zet hij de korte
-omschrijving, regio en plaats in het zoekresultaat aan en slaat hij de
-permalinks opnieuw op. Bestaande pagina's en al ingevulde instellingen worden
-niet overschreven.
+De pagina's (vacatures, vacature, solliciteren, bedankt, open sollicitatie,
+kandidaten, werkgevers, accounts) maakt en beheert de plugin onder **EazyMatch >
+Pagina's**; elke pagina bevat het blok *EazyMatch-pagina*. Het thema herkent die
+pagina's (ruimere opmaak) en gebruikt `eazymatch_page_url()` voor links naar
+vacatures en de open sollicitatie. Zonder aangemaakte pagina's toont het thema
+in het dashboard een melding met een link naar de assistent.
 
 ## Instellingen in de Customizer
 

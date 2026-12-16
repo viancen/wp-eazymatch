@@ -22,6 +22,10 @@ See DOCUMENTATIE.md (Dutch) for installation and configuration.
 * Complete rebuild on the new (Laravel) EazyMatch Core, with the same RPC contract: every shortcode, attribute, setting, URL, feed and form field keeps working. Applications and registrations send exactly the same data as 7.x.
 * Blocks for every view and widget, with a live preview in the editor and support for block themes.
 * New admin in React (WordPress components); all settings and menu items of 7.x.
+* Setup assistant after activation: connection (tested, required before anything else), pages, theme. Without a working connection the other screens are locked.
+* Every function is a real WordPress page with the "EazyMatch page" block: create all missing pages with one click or pick existing pages from a list. Old virtual addresses redirect (301) to the pages.
+* The EazyMatch Recruitment theme is installed and activated from the plugin with one click (main menu, logo and home page only when missing) and updated together with the plugin unless its files were changed.
+* Company details, logo, manager name/email/phone/photo and the privacy contact come from EazyMatch; the WordPress fields are overrides. The language follows WordPress.
 * Front end without jQuery: design tokens in a CSS cascade layer (the theme always wins), five presets (Native follows theme.json), accessible forms (WCAG 2.2 AA) with an error summary.
 * Security: TLS verification, ALTCHA plus honeypot, file type checks on content, login rate limiting, no PHP sessions (anonymous pages can be cached), the API secret is never sent back to the browser.
 * Google for Jobs (JSON-LD), 410 for removed vacancies, API cache (never personal data).

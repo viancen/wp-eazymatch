@@ -38,6 +38,7 @@ cv-detail en cv-zoeken, reageren op een kandidaat (`/0/open`, `/{id}/success`), 
 | Virtuele pagina's bleven in 7.0.2 leeg op een blokthema | ✚ handmatig (blokthema getest) |
 | Een lege slug-instelling kaapte in 7.0.2 alle URL's (`^/(.*)`) | ✚ |
 | `cv-zoeken` liep in 7.0.2 vast (eindeloze herhaling) | ✚ rpc |
+| Elke functie is een echte pagina (blok *EazyMatch-pagina*); een virtueel adres stuurt met **301** door naar de pagina van die functie, of blijft werken als er (nog) geen pagina is. Na *Alle ontbrekende pagina's aanmaken* op een 7.x-site krijgen de pagina's de oude virtuele slugs, dus blijven alle oude links 200 | ⚠ rpc (stromen ongewijzigd), unit `SetupTest` |
 
 ## Shortcodes, blokken, widgets
 
@@ -45,7 +46,7 @@ cv-detail en cv-zoeken, reageren op een kandidaat (`/0/open`, `/{id}/success`), 
 | --- | --- |
 | `jobs`, `searchjobs`, `jobpage`, `job`, `apply`, `cv`, `react` met al hun attributen | ☑ rpc, unit |
 | `searchjobs` zonder `settings`: was "Define settings please.", nu standaardteksten | ⚠ |
-| 12 blokken (elke view en widget), zelfde uitvoer | ☑ unit, handmatig in de editor |
+| 12 blokken (elke view en widget), zelfde uitvoer; daarnaast het nieuwe paginablok | ☑ unit, handmatig in de editor |
 | Widgets Zoeken, Login, Top 5, Tags, Vacatures per type, Cv's per type (zelfde `id_base`, instellingen blijven) | ☑ unit |
 
 ## Formulieren en Core-aanroepen
@@ -92,3 +93,15 @@ werd bewaard maar nooit gebruikt.
 - Feeds Trovit, SimplyHired, uitzendbureau.nl en tinyurl.
 - PHP-sessies (nu cookie + transient: anonieme pagina's zijn cachebaar).
 - Minimaal PHP 8.2 en WordPress 6.6.
+
+## Gegevens uit EazyMatch (nieuw in 8.0)
+
+| Onderdeel | 7.0.2 | 8.0.0 | Bewijs |
+| --- | --- | --- | --- |
+| Taal | instelling `emol_lang` | volgt WordPress (`determine_locale()`); de optie wordt bij het bijwerken verwijderd | ⚠ |
+| Bedrijfsnaam, adres, e-mail, telefoon | alleen WordPress-velden | `licence.websiteProfile` (Core prod-v5), WordPress-veld gaat per veld voor; oude Core = gedrag 7.x | ⚠ unit `SetupTest` |
+| Verantwoordelijke in de AVG-tekst | WordPress-velden | idem, uit EazyMatch met WordPress als uitzondering | ⚠ unit |
+| Contactblok manager | naam/e-mail/telefoon/foto handmatig per gebruiker | `job.getManagerContactPublished` / `getManagerPicturePublished`; handmatig = uitzondering | ⚠ unit |
+| Feeds: bedrijfsnaam | instancenaam | naam uit EazyMatch (anders instancenaam) | ⚠ |
+| JSON-LD `jobLocation` | bedrijfsadres uit WordPress | adres van de vacature, anders bedrijfsadres | ⚠ |
+| Logo | alleen mediabibliotheek | `licence.websiteLogo` bij het activeren van het thema of met een knop (geen svg) | ⚠ |
