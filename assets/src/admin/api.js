@@ -26,4 +26,16 @@ export function useScreenData(screen) {
 	return { data, setData, error, reload: load };
 }
 
-export const screenUrl = (screen) => `${config.adminUrl}?page=${config.screens?.[screen] || 'emol-admin'}`;
+/** Link naar een scherm: `menu` of `menu/tabblad` (bijv. `jobs/detail`). */
+export function screenUrl(screen = 'overview') {
+	const [menu, tab] = screen.split('/');
+	const item = (config.menus || []).find((m) => m.key === menu);
+	const params = new URLSearchParams({ page: item?.slug || 'emol-admin' });
+	if (tab) {
+		params.set('tab', tab);
+	}
+	return `${config.adminUrl}?${params}`;
+}
+
+/** Het menu-item van een scherm (`jobs/detail` → het item `jobs`). */
+export const menuOf = (screen) => (config.menus || []).find((m) => m.key === String(screen).split('/')[0]);

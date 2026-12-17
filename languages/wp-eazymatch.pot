@@ -444,6 +444,7 @@ msgid "Forms"
 msgstr ""
 
 #: src/Admin/Admin.php:147
+#: build/admin.js:1
 msgid "Privacy (GDPR)"
 msgstr ""
 
@@ -3844,4 +3845,431 @@ msgstr ""
 #: blocks/tags/block.json
 msgctxt "block description"
 msgid "Characteristics of the published vacancies as search links."
+msgstr ""
+
+#: src/Admin/Admin.php:206
+msgid "Overview"
+msgstr ""
+
+#: src/Admin/Admin.php:209
+msgid "Overview and search"
+msgstr ""
+
+#: src/Admin/Admin.php:211
+msgid "Contact persons"
+msgstr ""
+
+#: src/Admin/Admin.php:215
+msgid "Companies"
+msgstr ""
+
+#: src/Admin/Admin.php:216
+msgid "Candidate account"
+msgstr ""
+
+#: src/Admin/Admin.php:218
+msgid "Candidates"
+msgstr ""
+
+#: src/Admin/Admin.php:219
+msgid "Website"
+msgstr ""
+
+#: src/Admin/Admin.php:221 src/Settings/Defaults.php:98
+msgid "Appearance"
+msgstr ""
+
+#: src/Admin/Admin.php:222 src/Settings/Defaults.php:84 build/admin.js:1
+msgid "Feeds"
+msgstr ""
+
+#: src/Admin/Admin.php:226
+msgid "Maintenance"
+msgstr ""
+
+#: src/Admin/RestController.php:200
+msgid "Choose at least one part to reset."
+msgstr ""
+
+#: src/Admin/RestController.php:209
+msgid "There is nothing to undo."
+msgstr ""
+
+#: src/Settings/Defaults.php:53
+msgid "Which fields are asked and required, the match profile questions and how applications arrive."
+msgstr ""
+
+#: src/Settings/Defaults.php:60
+msgid "Which fields companies fill in when they request a candidate or register."
+msgstr ""
+
+#: src/Settings/Defaults.php:66
+msgid "Vacancy overview and search"
+msgstr ""
+
+#: src/Settings/Defaults.php:67
+msgid "What the search results show, results per page and the characteristics of the search form."
+msgstr ""
+
+#: src/Settings/Defaults.php:78
+msgid "Names and visibility of the text blocks, the contact block, sharing buttons and Google for Jobs."
+msgstr ""
+
+#: src/Settings/Defaults.php:85
+msgid "Job board feeds and own feeds. Only the sitemap is on by default."
+msgstr ""
+
+#: src/Settings/Defaults.php:91
+msgid "Candidates (CV database)"
+msgstr ""
+
+#: src/Settings/Defaults.php:92
+msgid "Access, photos, description and results per page of the candidate profiles."
+msgstr ""
+
+#: src/Settings/Defaults.php:99
+msgid "Look of the forms and removing HTML from texts. Your own CSS, colour and logo stay."
+msgstr ""
+
+#: src/Settings/Defaults.php:105
+msgid "Candidate account tabs"
+msgstr ""
+
+#: src/Settings/Defaults.php:106
+msgid "The tabs and fields a logged-in candidate sees, back to the standard set."
+msgstr ""
+
+#: src/Settings/Defaults.php:112
+msgid "Filters (which vacancies and candidates are published)"
+msgstr ""
+
+#: src/Settings/Defaults.php:113
+msgid "The fixed vacancy filter and the candidate status filter."
+msgstr ""
+
+#: src/Settings/Defaults.php:114
+msgid "Resetting means: everything that EazyMatch publishes becomes visible, also what you deliberately filtered out."
+msgstr ""
+
+#: src/Settings/Defaults.php:120
+msgid "Own texts and styling"
+msgstr ""
+
+#: src/Settings/Defaults.php:121
+msgid "Messages, headings, privacy statement, own CSS and primary colour. Only for export and import."
+msgstr ""
+
+#: src/Settings/Defaults.php:303 build/admin.js:1
+msgid "This is not an EazyMatch settings file."
+msgstr ""
+
+#: src/Settings/Defaults.php:306
+msgid "This file comes from a newer version of the plugin. Update the plugin first."
+msgstr ""
+
+#: src/Settings/Defaults.php:327
+msgid "Choose at least one part to import."
+msgstr ""
+
+#: src/Settings/Defaults.php:344
+msgid "Form"
+msgstr ""
+
+#: build/admin.js:1
+msgid "in order"
+msgstr ""
+
+#: build/admin.js:1
+msgid "needs attention"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The status of EazyMatch on your website. Use the menu on the left for all settings."
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Connected with %s."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Connection and company details"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Manage pages"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Only asks for an email address."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Choose fields"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Applicants agree to your privacy statement."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Not filled in: the form does not ask for consent."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancies carry structured data for Google."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Off: Google for Jobs does not see your vacancies."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Manage feeds"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Useful"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Run the setup assistant again"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Factory settings, export and import"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%d page linked."
+msgid_plural "All %d pages linked."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%d field besides the email address."
+msgid_plural "%d fields besides the email address."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%d feed on."
+msgid_plural "%d feeds on."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+msgid "Turn on job board feeds"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Go to the overview"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Anonymised candidate profiles on your website. Companies request a candidate with the company form."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Not in use yet: no page has been chosen for the candidates."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Company form and message after a request"
+msgstr ""
+
+#: build/admin.js:1
+msgid "What visitors see on the page of one vacancy, and what search engines get."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Title and sharing"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Google for Jobs (structured data)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "More on this page"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Contact block and contact persons"
+msgstr ""
+
+#: build/admin.js:1
+msgid "What the vacancy overview shows and what visitors can search on."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Shown with each vacancy in the overview."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Only show vacancies with these characteristics (nothing selected = all). Applies to every overview on the website."
+msgstr ""
+
+#: build/admin.js:1
+msgid "EazyMatch Recruitment theme"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Optional: install the theme with one click. Your own theme works too; the EazyMatch pages follow its look."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancy feeds for job boards and for your own use. Sharing buttons and Google for Jobs are under Vacancies › Vacancy page."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Reset to factory settings"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Choose what goes back to the factory settings. Connection, company details, pages, contact persons, your own texts, privacy statement, CSS, colour and logo always stay."
+msgstr ""
+
+#: build/admin.js:1
+msgid "A snapshot is saved first, so you can undo this."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Cancel"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Import %s"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Exported from %1$s on %2$s."
+msgstr ""
+
+#: build/admin.js:1
+msgid "This file comes from another website. Match profile questions, search characteristics, filters and text blocks refer to items in an EazyMatch environment; check them after importing if that site uses another environment."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The last change has been undone."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The cache has been cleared."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Factory settings, a backup of your settings and the cache."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Factory settings"
+msgstr ""
+
+#: build/admin.js:1
+msgid "A configuration that suits most recruitment websites: the usual fields in the forms, a clear vacancy overview, Google for Jobs on and job board feeds off. New installations start with it."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Reset to factory settings…"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Undo"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%1$s on %2$s by %3$s."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Import"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Undo the last change"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Nothing to undo. Before every reset or import, the plugin saves the current settings so you can go back once."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Export and import"
+msgstr ""
+
+#: build/admin.js:1
+msgid "A JSON file with all settings except the connection, company details, pages and contact persons. Useful as a backup or to give another website the same configuration."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Export settings"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Import settings…"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Cache"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Vacancies, lists and trees from EazyMatch are kept for a short time. Clear the cache to see changes from EazyMatch right away."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The factory settings have been restored."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The settings have been imported."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Put back the settings from before the last reset or import?"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Reset %d part"
+msgid_plural "Reset %d parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Import %d part"
+msgid_plural "Import %d parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+msgid "Which fields the application form asks for and what happens after applying. The form is protected with ALTCHA (no Google keys needed) and a honeypot."
+msgstr ""
+
+#: build/admin.js:1
+msgid "After applying"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Apply by email"
+msgstr ""
+
+#: build/admin.js:1
+msgid "An extra button on the vacancy page that opens an email. Empty: no button."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Which fields companies fill in when they register or request a candidate. The form is protected with ALTCHA and a honeypot."
+msgstr ""
+
+#: build/admin.js:1
+msgid "After sending"
 msgstr ""

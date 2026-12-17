@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace EazyMatch\WordPress\Theme;
 
+use EazyMatch\WordPress\Admin\Admin;
 use EazyMatch\WordPress\Core\CoreLogo;
 use EazyMatch\WordPress\Pages\Pages;
 use EazyMatch\WordPress\Plugin;
@@ -159,7 +160,7 @@ final class ThemeInstaller
         }
         check_admin_referer('emol_theme_force_update');
         $result = $this->install();
-        wp_safe_redirect(add_query_arg('emol-theme-updated', is_wp_error($result) ? '0' : '1', admin_url('admin.php?page=emol-theme')));
+        wp_safe_redirect(add_query_arg('emol-theme-updated', is_wp_error($result) ? '0' : '1', Admin::url('website', 'appearance')));
         exit;
     }
 
@@ -182,7 +183,7 @@ final class ThemeInstaller
     public function actionLink(array $links): array
     {
         if (current_user_can('install_themes') && is_dir($this->bundledDir()) && get_template() !== self::SLUG) {
-            $links[] = '<a href="' . esc_url(admin_url('admin.php?page=emol-theme')) . '">' . esc_html__('Install theme', 'wp-eazymatch') . '</a>';
+            $links[] = '<a href="' . esc_url(Admin::url('website', 'appearance')) . '">' . esc_html__('Install theme', 'wp-eazymatch') . '</a>';
         }
 
         return $links;

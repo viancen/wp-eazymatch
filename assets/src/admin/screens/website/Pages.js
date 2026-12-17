@@ -1,19 +1,19 @@
 import { __ } from '@wordpress/i18n';
-import { useScreenData } from '../api';
-import PagesManager from '../components/PagesManager';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
-import { Select, SettingsContext } from '../components/fields';
-import { useSiteSettings } from '../settings';
+import { useScreenData } from '../../api';
+import PagesManager from '../../components/PagesManager';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
+import { Select, SettingsContext } from '../../components/fields';
+import { useSiteSettings } from '../../settings';
 
-export default function Pages() {
+export default function Pages({ screen }) {
 	const settings = useSiteSettings();
 	const { data, setData, error } = useScreenData('pages');
 
 	return (
 		<SettingsContext.Provider value={settings}>
 			<Screen
-				screen="pages"
+				screen={screen}
 				intro={__('Every EazyMatch function is a normal WordPress page with the EazyMatch block. Addresses below it (a vacancy, the account screens) follow the page automatically.', 'wp-eazymatch')}
 				loading={settings.loading || !data}
 				error={error}

@@ -12,7 +12,7 @@ use EazyMatch\WordPress\Settings\Options;
 use EazyMatch\WordPress\Support\Dates;
 
 /**
- * Google for Jobs: JobPosting als JSON-LD (instelling Connectiviteit › Google for Jobs). Gelijk aan
+ * Google for Jobs: JobPosting als JSON-LD (instelling Vacatures › Vacaturepagina › Google for Jobs). Gelijk aan
  * `emol_get_google_jobs()` uit 7.x, met de vacature-URL en een geldige `employmentType`.
  *
  * @see https://developers.google.com/search/docs/appearance/structured-data/job-posting

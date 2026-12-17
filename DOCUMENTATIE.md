@@ -49,8 +49,9 @@ gesproken behouden.
 
 ## 3. De installatie-assistent
 
-Na het activeren opent de plugin **EazyMatch > Installatie**. In vier stappen staat
-de site klaar; je kunt de assistent later altijd opnieuw openen.
+Na het activeren opent de plugin **EazyMatch > Overzicht** met de installatie-assistent.
+In vier stappen staat de site klaar; je kunt de assistent later altijd opnieuw openen
+(Overzicht › *De installatie-assistent opnieuw doorlopen*).
 
 1. **Verbinding.** Vul in wat je van EazyMatch hebt gekregen:
 
@@ -76,9 +77,9 @@ de site klaar; je kunt de assistent later altijd opnieuw openen.
 Sitetaal**, of de profieltaal van de beheerder in het dashboard). Een aparte
 taalinstelling is er niet meer.
 
-**EazyMatch > Verbinding** bevat dezelfde verbindingsvelden, **Verbinding testen**
-en **Cache legen** (de plugin bewaart vacatures, lijsten en termen een paar
-minuten, nooit persoonsgegevens). Een gewijzigde key, secret, instance of
+**EazyMatch > Instellingen > Verbinding** bevat dezelfde verbindingsvelden en
+**Verbinding testen**; **Cache legen** staat onder **Instellingen > Onderhoud** (de
+plugin bewaart vacatures, lijsten en termen een paar minuten, nooit persoonsgegevens). Een gewijzigde key, secret, instance of
 API-adres maakt de oude verbinding en de cache automatisch ongeldig; tot er
 opnieuw getest is, gaan de schermen op slot.
 
@@ -86,7 +87,7 @@ opnieuw getest is, gaan de schermen op slot.
 
 Naam, adres, e-mail, telefoon en logo van je bedrijf komen uit EazyMatch (de
 gelicenseerde bedrijven). Ze worden gebruikt voor Google for Jobs, de feeds en de
-privacyverklaring. Heb je meer vestigingen, kies dan onder **Verbinding** welke de
+privacyverklaring. Heb je meer vestigingen, kies dan onder **Instellingen > Verbinding** welke de
 website gebruikt (standaard het hoofdbedrijf). Vul een adresveld alleen in als je
 iets anders wilt dan in EazyMatch; leeg = uit EazyMatch. Een EazyMatch-versie die
 deze gegevens nog niet levert, werkt zoals 7.x met alleen de WordPress-velden.
@@ -103,7 +104,7 @@ routeringsregels zelf.
 Elke functie is een gewone WordPress-pagina met het blok **EazyMatch-pagina**.
 Werk je met de klassieke editor of een pagebuilder, dan is het blok niet nodig: de
 plugin zet de inhoud dan onder de eigen tekst van de pagina. Beheer ze onder
-**EazyMatch > Pagina's**: per functie een keuzelijst met je pagina's, een knop om
+**EazyMatch > Website > Pagina's**: per functie een keuzelijst met je pagina's, een knop om
 een ontbrekende pagina aan te maken, en links om te bekijken of te bewerken.
 
 | Functie | Standaardadres | Wat de pagina toont |
@@ -135,7 +136,7 @@ adressen permanent (301) door naar de pagina, ook voor zoekmachines.
 
 ## 6. Het thema EazyMatch Recruitment
 
-Onder **EazyMatch > EazyTheme** (en in stap 3 van de assistent):
+Onder **EazyMatch > Website > Uiterlijk** (en in stap 3 van de assistent):
 
 - **Thema installeren en activeren:** kopieert het meegeleverde thema naar
   `wp-content/themes/eazymatch-recruitment` en activeert het. Alleen als je site
@@ -155,7 +156,7 @@ Onder **EazyMatch > EazyTheme** (en in stap 3 van de assistent):
 ### Contactpersoon bij een vacature
 
 Naam, e-mail, telefoon en foto van de contactpersoon komen uit EazyMatch (de
-manager van de vacature). Onder **EazyMatch > Managers** zet je het contactblok
+manager van de vacature). Onder **EazyMatch > Vacatures > Contactpersonen** zet je het contactblok
 aan en vul je per manager alleen iets in als je iets anders wilt tonen. De foto
 wordt via de site zelf geleverd (`/wp-json/eazymatch/v1/manager-photo/{vacature}`),
 alleen voor gepubliceerde vacatures.
@@ -183,8 +184,8 @@ Gebruik alleen numerieke competentie-ID's uit het EazyMatch-matchprofiel.
 ### Een tekstblok als korte tekst in het overzicht
 
 Standaard toont het overzicht de omschrijving van de vacature als korte tekst
-(mits **Korte omschrijving in zoekresultaat?** onder **EazyMatch > Vacatures**
-aan staat). Met `job-teaser-text` wijs je in plaats daarvan één van de
+(mits bij **Meta-omschrijving** onder **EazyMatch > Vacatures > Vacaturepagina**
+*Overzicht (zoekresultaten)* aan staat). Met `job-teaser-text` wijs je in plaats daarvan één van de
 tekstblokken van de vacature aan:
 
 ```text
@@ -194,7 +195,7 @@ tekstblokken van de vacature aan:
 
 De waarde is het id van het tekstblok, of de originele EazyMatch-titel van het
 blok (bijvoorbeeld `job-teaser-text="Wij bieden"`). De beschikbare tekstblokken
-met hun id's staan onderaan **EazyMatch > Shortcodes**. Is het blok bij een
+met hun id's staan onderaan **EazyMatch > Instellingen > Shortcodes**. Is het blok bij een
 vacature leeg of bestaat het niet, dan wordt voor die vacature de gewone
 omschrijving getoond.
 
@@ -209,7 +210,7 @@ Scheid de onderdelen van `settings` met een verticale streep (`|`). Sinds 8.0 is
 link om de filters te wissen.
 
 Welke kenmerkgroepen het zoekformulier toont, kies je onder **EazyMatch >
-Vacatures > Zoekformulier** (met een eigen titel per groep). Leeg = alle groepen.
+Vacatures > Overzicht en zoeken** (met een eigen titel per groep). Leeg = alle groepen.
 
 ## 8. Overzicht van beschikbare shortcodes
 
@@ -227,7 +228,7 @@ Voor de normale vacaturewebsite zijn de eerste vijf shortcodes voldoende.
 
 Een volledig overzicht van alle shortcodes, hun parameters (type, standaardwaarde,
 voorbeeld) en de beschikbare tekstblokken voor `job-teaser-text` staat in het CMS
-onder **EazyMatch > Shortcodes**, met een kopieerknop per voorbeeld. Dit overzicht
+onder **EazyMatch > Instellingen > Shortcodes**, met een kopieerknop per voorbeeld. Dit overzicht
 komt uit `config/shortcodes.php`; een nieuwe shortcode of parameter hoeft alleen
 daar te worden toegevoegd.
 
@@ -256,8 +257,9 @@ klassieke widgets blijven bestaan, met hun instellingen.
 ## 9. Formulieren en spambeveiliging instellen
 
 Ga naar **EazyMatch > Formulieren** om per invoerveld te kiezen: **Nee**, **Ja**
-of **Verplicht**. Onder **Vragen uit het matchprofiel** voeg je extra vragen toe
-(keuzelijst of vinkjes). De privacyverklaring staat onder **Privacy (AVG)**.
+of **Verplicht**; het tabblad **Solliciteren** is het sollicitatieformulier, **Bedrijven**
+het bedrijvenformulier. Onder **Matchprofielvragen** voeg je extra vragen toe
+(keuzelijst of vinkjes). De privacyverklaring staat onder **Formulieren > Privacy (AVG)**.
 
 Sollicitatie- en reactieformulieren worden automatisch beschermd met ALTCHA
 (proof-of-work, zonder externe dienst) en een honeypot. Daarvoor zijn geen
@@ -268,33 +270,68 @@ De formulieren zijn toegankelijk (WCAG 2.2 AA): elke fout staat bij het veld én
 een samenvatting bovenaan die de focus krijgt, en een formulier kan niet twee keer
 worden verzonden.
 
-Controleer onder **EazyMatch > Vacatures** daarnaast:
+Controleer daarnaast:
 
-- of sollicitaties als webaanmelding of direct als kandidaat worden verwerkt;
-- het e-mailadres en de begeleidende e-mailtekst;
-- de succesmelding en de melding bij geen resultaten;
-- het aantal vacatures per pagina;
-- welke vacaturegegevens en filters zichtbaar zijn.
+- onder **Formulieren > Solliciteren**: of sollicitaties als webaanmelding of direct
+  als kandidaat worden verwerkt, de succesmelding, en het e-mailadres en de knoptekst
+  voor solliciteren per e-mail;
+- onder **Vacatures > Overzicht en zoeken**: welke vacaturegegevens zichtbaar zijn,
+  het aantal vacatures per pagina en de melding bij geen resultaten;
+- onder **Vacatures > Filter**: welke vacatures op de site komen.
 
 ## 10. Optionele onderdelen
 
-De overige menuonderdelen zijn alleen nodig als de website deze functies gebruikt:
+Het menu **EazyMatch** heeft zes onderdelen; de meeste hebben tabbladen (elk tabblad
+heeft een eigen adres, bijvoorbeeld `admin.php?page=emol-jobs&tab=detail`):
 
-- **Managers:** contactpersoon en contactblok bij een vacature;
-- **CV-database:** kandidaatprofielen, filters en reactie-URL's;
-- **Accountformulieren:** de tabbladen die een ingelogde kandidaat ziet; per
-  tabblad kies je de velden en hun volgorde (ook verplicht, een tak van een boom
+| Menu | Tabbladen |
+|---|---|
+| **Overzicht** | status van de site; de installatie-assistent zolang de installatie niet klaar is |
+| **Vacatures** | Overzicht en zoeken · Vacaturepagina (tekstblokken, titel, deelknoppen, Google for Jobs) · Contactpersonen · Filter |
+| **Formulieren** | Solliciteren · Bedrijven · Kandidaataccount · Privacy (AVG) |
+| **Kandidaten** | de CV-database: kandidaatprofielen en hun filter |
+| **Website** | Pagina's · Uiterlijk (kleur, logo, formulierstijl, thema, eigen CSS) · Feeds |
+| **Instellingen** | Verbinding · Shortcodes · Onderhoud (fabrieksinstellingen, export/import, cache) |
+
+Oude links en bladwijzers (`emol-job`, `emol-avg`, `emol-theme` …) sturen door naar het
+juiste scherm en tabblad.
+
+Alleen nodig als de website deze functies gebruikt:
+
+- **Vacatures > Contactpersonen:** contactpersoon en contactblok bij een vacature;
+- **Kandidaten:** kandidaatprofielen en hun filter; het bedrijvenformulier en de
+  melding na een aanvraag staan onder **Formulieren > Bedrijven**;
+- **Formulieren > Kandidaataccount:** de tabbladen die een ingelogde kandidaat ziet;
+  per tabblad kies je de velden en hun volgorde (ook verplicht, een tak van een boom
   en kolomnamen van tabellen);
-- **Privacy (AVG):** verantwoordelijke en privacyverklaring;
-- **Styling:** eigen CSS en het verwijderen van HTML uit omschrijvingen;
-- **Connectiviteit:** deelknoppen (LinkedIn, Facebook, X, WhatsApp, e-mail),
-  Google for Jobs (JSON-LD) en XML/RSS/JSON-feeds voor Indeed, Jooble en Adzuna;
-- **EazyTheme:** kleur en logo van het meegeleverde thema, en het downloaden en
-  installeren ervan.
+- **Website > Feeds:** XML/RSS/JSON-feeds voor Indeed, Jooble en Adzuna en eigen
+  feeds. Deelknoppen (LinkedIn, Facebook, X, WhatsApp, e-mail) en Google for Jobs
+  (JSON-LD) staan onder **Vacatures > Vacaturepagina**.
+
+### Fabrieksinstellingen, export en import
+
+Onder **Instellingen > Onderhoud**:
+
+- **Fabrieksinstellingen terugzetten:** per onderdeel (sollicitatieformulier,
+  bedrijvenformulier, vacatureoverzicht, vacaturepagina, feeds, kandidaten,
+  uiterlijk, kandidaataccount, filters) terug naar een configuratie die bij de meeste
+  recruitmentsites past. De waarden staan in `config/defaults.php`. Verbinding,
+  bedrijfsgegevens, pagina's, contactpersonen, eigen teksten en meldingen,
+  privacyverklaring, eigen CSS, kleur en logo blijven altijd staan. **Filters** staat
+  standaard uit: terugzetten maakt alles zichtbaar wat EazyMatch publiceert.
+- **Ongedaan maken:** vóór elke reset of import bewaart de plugin de huidige
+  waarden; de laatste wijziging is met één klik terug te draaien.
+- **Exporteren en importeren:** een JSON-bestand met alle instellingen behalve
+  verbinding, bedrijfsgegevens, pagina's en contactpersonen. Bij importeren kies je
+  welke onderdelen je overneemt; elke waarde wordt gecontroleerd en onbekende
+  instellingen worden genegeerd.
+
+Een nieuwe installatie (nog geen enkele EazyMatch-instelling) begint met de
+fabrieksinstellingen; bestaande sites worden bij een update niet aangepast.
 
 ### Weergave
 
-Onder **EazyMatch > Verbinding > Formulierweergave** kies je een stijl:
+Onder **EazyMatch > Website > Uiterlijk > Formulierweergave** kies je een stijl:
 
 - **Native** volgt het lettertype, de kleuren en de knoppen van je thema (via
   `theme.json`);
@@ -303,7 +340,7 @@ Onder **EazyMatch > Verbinding > Formulierweergave** kies je een stijl:
 
 Alle opmaak van de plugin staat in de CSS-laag `eazymatch`: elke regel van je thema
 wint daarvan, zonder `!important`. Met design tokens pas je alles in één keer aan,
-bijvoorbeeld onder **Styling**:
+bijvoorbeeld onder **Website > Uiterlijk > Eigen CSS**:
 
 ```css
 .emol {
@@ -334,8 +371,8 @@ gebruikt worden.
 
 Controleer na de configuratie minimaal het volgende:
 
-1. **EazyMatch > Verbinding** toont *Verbonden met EazyMatch*.
-2. **EazyMatch > Pagina's** toont bij elke functie *Gekoppeld*.
+1. **EazyMatch > Overzicht** toont geen installatie-assistent meer, maar de status.
+2. **EazyMatch > Website > Pagina's** toont bij elke functie *Gekoppeld*.
 3. De pagina **Vacatures** toont gepubliceerde vacatures.
 4. Zoeken en het wissen van filters werken.
 5. Een vacature opent op de pagina **Vacature** en geeft geen 404-fout.
@@ -355,7 +392,7 @@ testen**. De melding bovenaan noemt de fout uit EazyMatch.
 
 ### Een vacature- of sollicitatielink geeft een 404-fout
 
-Controleer onder **EazyMatch > Pagina's** of alle functies een gepubliceerde pagina
+Controleer onder **EazyMatch > Website > Pagina's** of alle functies een gepubliceerde pagina
 hebben (badge *Gekoppeld*). Leeg daarna de
 websitecache. Een vervallen vacature geeft bewust *410 (verdwenen)*, zodat
 zoekmachines hem uit hun index halen.
@@ -369,7 +406,7 @@ per pagina.
 ### De aangepaste styling verschijnt niet
 
 Controleer of WordPress naar de uploadmap mag schrijven. Sla **EazyMatch >
-Styling** opnieuw op en leeg vervolgens de WordPress-, server- en browsercache.
+Website > Uiterlijk** opnieuw op en leeg vervolgens de WordPress-, server- en browsercache.
 
 ### Het formulier wordt niet verzonden
 
@@ -400,7 +437,7 @@ Wel anders:
 | Sessies | Cookie + tijdelijke opslag i.p.v. PHP-sessies (cachebaar) |
 | Teksten | Via WordPress-vertalingen (`wp-eazymatch`), termen uit EazyMatch |
 | Updates | Via GitHub (Update URI), zoals andere plugins |
-| Pagina's | Elke functie is een echte WordPress-pagina; open **EazyMatch > Installatie** of **Pagina's** en klik op *Alle ontbrekende pagina's aanmaken*. Oude virtuele adressen sturen door (301) |
+| Pagina's | Elke functie is een echte WordPress-pagina; open **EazyMatch > Overzicht** (installatie-assistent) of **Website > Pagina's** en klik op *Alle ontbrekende pagina's aanmaken*. Oude virtuele adressen sturen door (301) |
 | Taal | Volgt de taal van WordPress; de taalinstelling (`emol_lang`) is vervallen |
 | Bedrijfsgegevens, manager, logo | Uit EazyMatch; de WordPress-velden gelden alleen nog als uitzondering |
 | Feeds en Google for Jobs | Bedrijfsnaam uit EazyMatch (was de instancenaam); werklocatie = adres van de vacature |

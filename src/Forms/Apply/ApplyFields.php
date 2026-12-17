@@ -11,7 +11,7 @@ use EazyMatch\WordPress\Settings\Options;
 
 /**
  * De velden van het sollicitatieformulier, in de volgorde en met de namen van 7.x. Welke velden er zijn en
- * of ze verplicht zijn, staat onder EazyMatch › Formulieren (`emol_frm_app_*`).
+ * of ze verplicht zijn, staat onder EazyMatch › Formulieren › Solliciteren (`emol_frm_app_*`).
  */
 final class ApplyFields
 {
@@ -114,7 +114,7 @@ final class ApplyFields
         return Field::visible($setting) ? new Field('motivation', 'textarea', __('Motivation', 'wp-eazymatch'), Field::required($setting), row: 'emol-motivation-row') : null;
     }
 
-    /** Privacyverklaring (EazyMatch › AVG wet), met de plaatshouders {avg_phone}, {avg_email}, {avg_name}. */
+    /** Privacyverklaring (EazyMatch › Formulieren › Privacy), met de plaatshouders {avg_phone}, {avg_email}, {avg_name}. */
     public static function consentField(): ?Field
     {
         $contact = \EazyMatch\WordPress\Plugin::get(\EazyMatch\WordPress\Core\CompanyProfile::class)->privacyContact();

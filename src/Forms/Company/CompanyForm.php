@@ -25,7 +25,7 @@ use EazyMatch\WordPress\View\View;
  * - Anoniem: `company.subscription` met bedrijf, contactpersoon, vacature en reactie.
  * - Ingelogde contactpersoon: `company.reactToApplicant(vacature, contact, kandidaat, bericht, true)`.
  *
- * Velden en verplichting: EazyMatch › Formulieren, deel Bedrijven (`emol_frm_com_*`).
+ * Velden en verplichting: EazyMatch › Formulieren › Bedrijven (`emol_frm_com_*`).
  */
 final class CompanyForm
 {

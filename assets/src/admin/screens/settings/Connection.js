@@ -1,13 +1,13 @@
-import { Button, SelectControl } from '@wordpress/components';
+import { SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { post, screenUrl, useScreenData } from '../api';
-import ConnectionFields, { useConnection } from '../components/ConnectionFields';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
-import { SettingsContext, Text } from '../components/fields';
-import { useSiteSettings } from '../settings';
+import { useScreenData } from '../../api';
+import ConnectionFields, { useConnection } from '../../components/ConnectionFields';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
+import { SettingsContext, Text } from '../../components/fields';
+import { useSiteSettings } from '../../settings';
 
-function Connection({ data, settings }) {
+function ConnectionForm({ screen, data, settings }) {
 	const connection = useConnection(settings, data);
 	const companies = data.companies || [];
 	const chosen = companies.find((c) => c.id === Number(settings.values.emol_profile_company_id)) || companies.find((c) => c.main) || companies[0];
@@ -16,11 +16,10 @@ function Connection({ data, settings }) {
 
 	return (
 		<Screen
-			screen="global"
+			screen={screen}
 			intro={__('The connection with your EazyMatch environment and the details of your company.', 'wp-eazymatch')}
 			dirty={connection.dirty}
 			onSave={connection.save}
-			actions={<Button variant="tertiary" __next40pxDefaultSize onClick={() => post('cache', {}, 'DELETE')}>{__('Clear cache', 'wp-eazymatch')}</Button>}
 		>
 			<ConnectionFields connection={connection} />
 
@@ -59,26 +58,22 @@ function Connection({ data, settings }) {
 				</div>
 			</Section>
 
-			<Section title={__('More settings', 'wp-eazymatch')}>
-				<p>
-					<a href={screenUrl('setup')}>{__('Setup assistant', 'wp-eazymatch')}</a> · <a href={screenUrl('pages')}>{__('Pages', 'wp-eazymatch')}</a> · <a href={screenUrl('styling')}>{__('Look of the forms and own CSS', 'wp-eazymatch')}</a>
-				</p>
-			</Section>
 		</Screen>
 	);
 }
 
-export default function Global() {
+/** Instellingen › Verbinding: de koppeling met EazyMatch en de bedrijfsgegevens. */
+export default function Connection({ screen }) {
 	const settings = useSiteSettings();
 	const { data, error } = useScreenData('global');
 
 	if (settings.loading || !data) {
-		return <Screen screen="global" loading error={error} />;
+		return <Screen screen={screen} loading error={error} />;
 	}
 
 	return (
 		<SettingsContext.Provider value={settings}>
-			<Connection data={data} settings={settings} />
+			<ConnectionForm screen={screen} data={data} settings={settings} />
 		</SettingsContext.Provider>
 	);
 }

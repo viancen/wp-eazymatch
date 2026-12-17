@@ -189,7 +189,7 @@ final class JobPages
             }
         }
 
-        // Vacatures › Zoekformulier: alleen deze groepen, in deze volgorde en met deze titel. In 7.x werd
+        // Vacatures › Overzicht en zoeken › Zoekformulier: alleen deze groepen, in deze volgorde en met deze titel. In 7.x werd
         // deze instelling wel bewaard maar niet gebruikt; leeg = alle groepen (zoals 7.x).
         $chosen = array_filter(Options::array('emol_job_search_competence'), static fn ($row): bool => is_array($row) && (int) ($row['competence_id'] ?? 0) > 0);
         if ($chosen !== []) {

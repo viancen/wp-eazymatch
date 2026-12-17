@@ -1,10 +1,10 @@
 import { ExternalLink } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { useScreenData } from '../api';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
-import { SettingsContext, Toggle } from '../components/fields';
-import { useSiteSettings } from '../settings';
+import { useScreenData } from '../../api';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
+import { SettingsContext, Toggle } from '../../components/fields';
+import { useSiteSettings } from '../../settings';
 
 const boards = () => ({
 	indeed: { name: 'Indeed', note: __('XML feed for Indeed. Direct employers still use this feed; the Job Sync API is for ATS partners only.', 'wp-eazymatch'), docs: 'https://developer.indeed.com/docs/indeed-apply/xml-job-feed/' },
@@ -35,7 +35,8 @@ function Feed({ feed }) {
 	);
 }
 
-export default function Sharing() {
+/** Website › Feeds: vacaturefeeds voor vacaturebanken en eigen gebruik. */
+export default function Feeds({ screen }) {
 	const settings = useSiteSettings();
 	const { data, error } = useScreenData('sharing');
 	const feeds = data?.feeds || [];
@@ -44,13 +45,7 @@ export default function Sharing() {
 
 	return (
 		<SettingsContext.Provider value={settings}>
-			<Screen screen="sharing" intro={__('Sharing buttons, Google for Jobs and vacancy feeds.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits} onSave={settings.save}>
-				<Section title={__('Sharing on the vacancy page', 'wp-eazymatch')} description={__('Visitors share a vacancy via the official share screens of LinkedIn, Facebook and X, plus WhatsApp, email and the share sheet of their device.', 'wp-eazymatch')}>
-					<Toggle name="emol_sharing_links" label={__('Sharing buttons', 'wp-eazymatch')} />
-				</Section>
-				<Section title={__('Google for Jobs', 'wp-eazymatch')} description={__('Adds a JobPosting (JSON-LD) to the vacancy page so Google can include the vacancy in Google for Jobs. No Google account needed.', 'wp-eazymatch')}>
-					<Toggle name="emol_sharing_googlejobs" label={__('Structured data', 'wp-eazymatch')} />
-				</Section>
+			<Screen screen={screen} intro={__('Vacancy feeds for job boards and for your own use. Sharing buttons and Google for Jobs are under Vacancies › Vacancy page.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits} onSave={settings.save}>
 				<Section title={__('Feeds for job boards', 'wp-eazymatch')} description={__('SimplyHired, Trovit, Uitzendbureau.nl and the short-link feed have been removed; those programmes no longer exist. Their addresses now answer "gone" (410).', 'wp-eazymatch')}>
 					<div className="eazymatch-admin__feeds">{jobBoards.map((feed) => <Feed key={feed.slug} feed={feed} />)}</div>
 				</Section>

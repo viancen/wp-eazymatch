@@ -21,7 +21,8 @@ See DOCUMENTATIE.md (Dutch) for installation and configuration.
 = 8.0.0 =
 * Complete rebuild on the new (Laravel) EazyMatch Core, with the same RPC contract: every shortcode, attribute, setting, URL, feed and form field keeps working. Applications and registrations send exactly the same data as 7.x.
 * Blocks for every view and widget, with a live preview in the editor and support for block themes.
-* New admin in React (WordPress components); all settings and menu items of 7.x.
+* New admin in React (WordPress components): six menu items with tabs (Overview, Vacancies, Forms, Candidates, Website, Settings) and every setting of 7.x; old admin links redirect to the new screen and tab.
+* Factory settings: new installations start with a configuration that suits most recruitment websites; reset it per part (forms, overview, vacancy page, feeds …) with one-click undo, and export or import all settings as JSON.
 * Setup assistant after activation: connection (tested, required before anything else), pages, theme. Without a working connection the other screens are locked.
 * Every function is a real WordPress page with the "EazyMatch page" block: create all missing pages with one click or pick existing pages from a list. Old virtual addresses redirect (301) to the pages.
 * The EazyMatch Recruitment theme is installed and activated from the plugin with one click (main menu, logo and home page only when missing) and updated together with the plugin unless its files were changed.

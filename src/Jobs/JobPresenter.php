@@ -203,7 +203,7 @@ final class JobPresenter
     }
 
     /**
-     * Contactblok van de manager, als dat aan staat (beheer › Managers). Naam, e-mail, telefoon en foto komen
+     * Contactblok van de manager, als dat aan staat (beheer › Vacatures › Contactpersonen). Naam, e-mail, telefoon en foto komen
      * uit EazyMatch (de manager van de vacature); per manager kan de beheerder ze in WordPress aanpassen.
      *
      * @param array<string, mixed> $job

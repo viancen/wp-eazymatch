@@ -17,7 +17,9 @@ use EazyMatch\WordPress\Pages\Pages;
 use EazyMatch\WordPress\Plugin;
 use EazyMatch\WordPress\Routing\Urls;
 use EazyMatch\WordPress\Seo\Sharing;
+use EazyMatch\WordPress\Settings\Defaults;
 use EazyMatch\WordPress\Settings\Options;
+use EazyMatch\WordPress\Settings\Sanitize;
 use EazyMatch\WordPress\Theme\ThemeInstaller;
 use WP_Error;
 use WP_REST_Request;
@@ -72,6 +74,10 @@ final class RestController
         $route('account-forms', WP_REST_Server::CREATABLE, [$this, 'saveAccountForm']);
         $route('account-forms/(?P<id>\d+)', WP_REST_Server::EDITABLE, [$this, 'saveAccountForm']);
         $route('account-forms/(?P<id>\d+)', WP_REST_Server::DELETABLE, [$this, 'deleteAccountForm']);
+        $route('defaults/reset', WP_REST_Server::CREATABLE, [$this, 'resetDefaults']);
+        $route('defaults/undo', WP_REST_Server::CREATABLE, [$this, 'undoDefaults']);
+        $route('settings/export', WP_REST_Server::READABLE, [$this, 'exportSettings']);
+        $route('settings/import', WP_REST_Server::CREATABLE, [$this, 'importSettings']);
     }
 
     public function data(WP_REST_Request $request): WP_REST_Response|WP_Error
@@ -115,6 +121,7 @@ final class RestController
                 'settings' => (object) Options::array('emol_manager_settings'),
             ],
             'cv' => [
+                'inUse' => Pages::id('candidates') > 0,
                 'statusTree' => $core ? self::treeChildren('Applicantstatus') : [],
                 'filter' => array_values(array_map('intval', Options::array('emol_filter_app_options'))),
             ],
@@ -130,50 +137,94 @@ final class RestController
                 'registry' => Shortcodes::registry(),
                 'jobTexts' => $core ? self::jobTexts() : [],
             ],
-            'theme' => ['theme' => self::theme(), 'defaultColor' => '#1f5eff'],
+            'maintenance' => self::maintenance(),
+            'overview' => [
+                'configured' => Plugin::api()->isConfigured(),
+                'pages' => self::pagesData(),
+                'theme' => self::theme(),
+                'settings' => [
+                    'applyFields' => count(array_filter(array_diff(Settings::APPLY_FIELDS, ['emol_frm_app_email']), static fn (string $o): bool => Options::string($o) !== '')),
+                    'privacy' => Options::string('emol_frm_avg') !== '',
+                    'googleJobs' => Options::bool('emol_sharing_googlejobs'),
+                    'feeds' => count(array_filter(Sharing::FEEDS, static fn (string $o): bool => Options::bool($o))),
+                ],
+            ],
             'avg' => ['contact' => $core ? self::coreContact() : null],
-            'styling' => ['presets' => self::presets()],
+            'appearance' => ['theme' => self::theme(), 'defaultColor' => '#1f5eff', 'presets' => self::presets()],
             'pages', 'setup' => self::pagesData(),
             default => [],
         });
     }
 
+    /**
+     * Vacature-instellingen. Elk deel is optioneel, zodat de tabbladen (Overzicht & zoeken, Vacaturepagina,
+     * Filter) alleen hun eigen deel opslaan.
+     */
     public function saveJob(WP_REST_Request $request): WP_REST_Response
     {
-        $rows = [];
-        foreach ((array) $request->get_param('searchCompetence') as $row) {
-            if (is_array($row) && (int) ($row['competence_id'] ?? 0) > 0) {
-                $rows[] = ['label' => sanitize_text_field((string) ($row['label'] ?? '')), 'competence_id' => (string) (int) $row['competence_id']];
-            }
+        if ($request->has_param('searchCompetence')) {
+            update_option('emol_job_search_competence', Sanitize::searchCompetence($request->get_param('searchCompetence')));
         }
-        update_option('emol_job_search_competence', $rows);
-
-        $texts = [];
-        foreach ((array) $request->get_param('texts') as $label => $alias) {
-            $texts[sanitize_text_field((string) $label)] = sanitize_text_field((string) $alias);
-        }
-        $display = [];
-        foreach ((array) $request->get_param('textDisplay') as $label => $flags) {
-            $display[sanitize_text_field((string) $label)] = ['detail' => empty($flags['detail']) ? 0 : 1, 'list' => empty($flags['list']) ? 0 : 1];
-        }
-        $description = (array) $request->get_param('descriptionDisplay');
-        $description = ['detail' => empty($description['detail']) ? 0 : 1, 'list' => empty($description['list']) ? 0 : 1];
 
         // Zoals 7.x: deze drie als geserialiseerde tekst; emol_job_search_desc volgt de lijstweergave.
-        update_option('emol_job_texts', serialize($texts)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
-        update_option(JobTexts::OPTION, serialize($display)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
-        update_option(JobTexts::DESC_OPTION, serialize($description)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
-        update_option('emol_job_search_desc', $description['list'] ? '1' : '0');
+        if ($request->has_param('texts')) {
+            update_option('emol_job_texts', serialize(Sanitize::textAliases($request->get_param('texts')))); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+        }
+        if ($request->has_param('textDisplay')) {
+            update_option(JobTexts::OPTION, serialize(Sanitize::textDisplay($request->get_param('textDisplay')))); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+        }
+        if ($request->has_param('descriptionDisplay')) {
+            $description = Sanitize::flags($request->get_param('descriptionDisplay'));
+            update_option(JobTexts::DESC_OPTION, serialize($description)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+            update_option('emol_job_search_desc', $description['list'] ? '1' : '0');
+        }
 
-        $filter = (array) $request->get_param('filter');
-        $current = JobFilter::default();
-        $current->status = JobFilter::ids($filter['status'] ?? []);
-        $current->competence = JobFilter::ids($filter['competence'] ?? []);
-        $current->save();
+        if ($request->has_param('filter')) {
+            $filter = (array) $request->get_param('filter');
+            $current = JobFilter::default();
+            $current->status = JobFilter::ids($filter['status'] ?? []);
+            $current->competence = JobFilter::ids($filter['competence'] ?? []);
+            $current->save();
+        }
 
         Plugin::get(ApiCache::class)->flush();
 
         return new WP_REST_Response(['saved' => true]);
+    }
+
+    /** Fabrieksinstellingen voor de gekozen groepen (met snapshot vooraf). */
+    public function resetDefaults(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $groups = array_map('strval', (array) $request->get_param('groups'));
+        if (Defaults::reset($groups) === null) {
+            return new WP_Error('eazymatch_reset', __('Choose at least one part to reset.', 'wp-eazymatch'), ['status' => 400]);
+        }
+
+        return new WP_REST_Response(self::maintenance());
+    }
+
+    public function undoDefaults(): WP_REST_Response|WP_Error
+    {
+        if (! Defaults::undo()) {
+            return new WP_Error('eazymatch_undo', __('There is nothing to undo.', 'wp-eazymatch'), ['status' => 404]);
+        }
+
+        return new WP_REST_Response(self::maintenance());
+    }
+
+    public function exportSettings(): WP_REST_Response
+    {
+        return new WP_REST_Response(Defaults::export());
+    }
+
+    public function importSettings(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $result = Defaults::import($request->get_param('data'), array_map('strval', (array) $request->get_param('groups')));
+        if ($result instanceof WP_Error) {
+            return $result;
+        }
+
+        return new WP_REST_Response(self::maintenance());
     }
 
     public function saveManagers(WP_REST_Request $request): WP_REST_Response
@@ -199,8 +250,7 @@ final class RestController
 
     public function saveCv(WP_REST_Request $request): WP_REST_Response
     {
-        $ids = array_map('strval', JobFilter::ids($request->get_param('filter') ?? []));
-        update_option('emol_filter_app_options', serialize($ids)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- opslagvorm van 7.x
+        update_option('emol_filter_app_options', serialize(Sanitize::idStrings($request->get_param('filter')))); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- opslagvorm van 7.x
         Plugin::get(ApiCache::class)->flush();
 
         return new WP_REST_Response(['saved' => true]);
@@ -208,19 +258,7 @@ final class RestController
 
     public function saveForms(WP_REST_Request $request): WP_REST_Response
     {
-        $rows = [];
-        foreach ((array) $request->get_param('applyCompetences') as $row) {
-            if (! is_array($row) || (int) ($row['competence_id'] ?? 0) <= 0) {
-                continue;
-            }
-            $rows[] = [
-                'label' => sanitize_text_field((string) ($row['label'] ?? '')),
-                'competence_id' => (string) (int) $row['competence_id'],
-                'formelement' => ($row['formelement'] ?? '') === 'checkbox' ? 'checkbox' : 'selectbox',
-                'required' => ($row['required'] ?? '') === 'no' ? 'no' : 'yes',
-            ];
-        }
-        update_option('emol_frm_app_competence', $rows);
+        update_option('emol_frm_app_competence', Sanitize::applyCompetences($request->get_param('applyCompetences')));
 
         return new WP_REST_Response(['saved' => true]);
     }
@@ -340,28 +378,7 @@ final class RestController
 
     public function saveAccountForm(WP_REST_Request $request): WP_REST_Response|WP_Error
     {
-        $available = CandidateProfileForm::availableFields();
-        $fields = [];
-        foreach ((array) $request->get_param('fields') as $field) {
-            $id = is_array($field) ? (string) ($field['id'] ?? '') : '';
-            if (! isset($available[$id])) {
-                continue;
-            }
-            $config = ['id' => $id, 'label' => sanitize_text_field((string) ($field['label'] ?? ''))];
-            if (isset($field['allowBlank'])) {
-                $config['allowBlank'] = (bool) $field['allowBlank'];
-            }
-            if ((int) ($field['treeroot_id'] ?? 0) > 0) {
-                $config['treeroot_id'] = (int) $field['treeroot_id'];
-            }
-            foreach ((array) ($field['columnConfig'] ?? []) as $column => $columnConfig) {
-                $label = sanitize_text_field((string) ($columnConfig['label'] ?? ''));
-                if ($label !== '') {
-                    $config['columnConfig'][sanitize_key((string) $column)] = ['label' => $label];
-                }
-            }
-            $fields[] = $config;
-        }
+        $fields = AccountForms::sanitizeFields($request->get_param('fields'));
         $label = sanitize_text_field((string) $request->get_param('label'));
         if ($label === '') {
             return new WP_Error('eazymatch_label', __('Give the form a title.', 'wp-eazymatch'), ['status' => 400]);
@@ -594,6 +611,17 @@ final class RestController
             'hasLogo' => (int) get_option('emol_theme_logo_id') > 0,
             'coreLogo' => (bool) (Plugin::get(CompanyProfile::class)->company()['hasLogo'] ?? false),
         ];
+    }
+
+    /** Onderhoud: de groepen van de fabrieksinstellingen en de laatste snapshot. @return array<string, mixed> */
+    private static function maintenance(): array
+    {
+        $groups = [];
+        foreach (Defaults::groups() as $key => $group) {
+            $groups[] = ['key' => $key] + array_diff_key($group, ['options' => true]);
+        }
+
+        return ['groups' => $groups, 'snapshot' => Defaults::snapshot()];
     }
 
     /** @return array{forms: list<array<string, mixed>>, available: list<array<string, mixed>>, trees: array<string, list<array<string, mixed>>>} */

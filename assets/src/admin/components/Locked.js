@@ -11,7 +11,7 @@ export default function Locked({ screen }) {
 			<Section title={__('First connect with EazyMatch', 'wp-eazymatch')}>
 				<p>{__('This screen uses data from your EazyMatch environment. Fill in your connection details first; the setup assistant takes you through it in a few steps.', 'wp-eazymatch')}</p>
 				<p>
-					<Button variant="primary" __next40pxDefaultSize href={screenUrl('setup')}>{__('Start the setup', 'wp-eazymatch')}</Button>
+					<Button variant="primary" __next40pxDefaultSize href={screenUrl('overview/setup')}>{__('Start the setup', 'wp-eazymatch')}</Button>
 				</p>
 			</Section>
 		</Screen>

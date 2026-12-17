@@ -5,26 +5,39 @@ declare(strict_types=1);
 namespace EazyMatch\WordPress\Admin;
 
 /**
- * Het beheer: één React-app (WordPress-componenten) met een scherm per menu-item. De menu-slugs zijn die
- * van 7.x (`emol-admin`, `emol-job` …), zodat bladwijzers en links blijven werken.
+ * Het beheer: één React-app (WordPress-componenten). Zes menu-items, de meeste met tabbladen; het tabblad
+ * staat in de URL (`admin.php?page=emol-jobs&tab=detail`), zodat elke plek een vaste link heeft.
+ *
+ * De menu-slugs van 7.x en 8.0 (`emol-job`, `emol-avg` …) sturen door naar het nieuwe scherm en tabblad.
  */
 final class Admin
 {
-    /** slug => [scherm, titel] */
-    private const SCREENS = [
-        'emol-admin' => 'global',
-        'emol-setup' => 'setup',
-        'emol-pages' => 'pages',
-        'emol-job' => 'job',
-        'emol-manager' => 'managers',
-        'emol-cv' => 'cv',
-        'emol-forms' => 'forms',
-        'emol-avg' => 'avg',
-        'emol-applicant-account' => 'account-forms',
-        'emol-stylesheet' => 'styling',
-        'emol-sharing' => 'sharing',
-        'emol-shortcodes' => 'shortcodes',
-        'emol-theme' => 'theme',
+    /** slug => [menu, tabbladen]; het eerste tabblad is de standaard. */
+    private const MENU = [
+        'emol-admin' => ['overview', []],
+        'emol-jobs' => ['jobs', ['search', 'detail', 'contacts', 'filter']],
+        'emol-forms' => ['forms', ['apply', 'company', 'account', 'privacy']],
+        'emol-candidates' => ['candidates', []],
+        'emol-website' => ['website', ['pages', 'appearance', 'feeds']],
+        'emol-settings' => ['settings', ['connection', 'shortcodes', 'maintenance']],
+    ];
+
+    /** Tabbladen zonder knop in de tabbalk (wel bereikbaar via een link). */
+    private const HIDDEN_TABS = ['emol-admin' => ['setup']];
+
+    /** Oude slug => [nieuwe slug, tabblad]. */
+    private const LEGACY = [
+        'emol-setup' => ['emol-admin', 'setup'],
+        'emol-pages' => ['emol-website', 'pages'],
+        'emol-job' => ['emol-jobs', 'search'],
+        'emol-manager' => ['emol-jobs', 'contacts'],
+        'emol-cv' => ['emol-candidates', ''],
+        'emol-avg' => ['emol-forms', 'privacy'],
+        'emol-applicant-account' => ['emol-forms', 'account'],
+        'emol-stylesheet' => ['emol-website', 'appearance'],
+        'emol-theme' => ['emol-website', 'appearance'],
+        'emol-sharing' => ['emol-website', 'feeds'],
+        'emol-shortcodes' => ['emol-settings', 'shortcodes'],
     ];
 
     private string $hook = '';
@@ -34,23 +47,79 @@ final class Admin
         add_action('admin_menu', [$this, 'menu']);
         add_action('admin_enqueue_scripts', [$this, 'assets']);
         add_action('admin_post_emol_download_theme', [$this, 'downloadTheme']);
+        // Oude slugs bestaan niet meer als pagina. WordPress weigert ze in menu.php, vóór admin_init: vanaf 7.2
+        // als 404 (wp_admin_page_not_found), daarvoor als 403 (admin_page_access_denied). Vlak daarvoor doorsturen.
+        add_action('wp_admin_page_not_found', [$this, 'legacyRedirect']);
+        add_action('admin_page_access_denied', [$this, 'legacyRedirect']);
         add_action('admin_init', [$this, 'setupRedirect']);
         add_filter('plugin_action_links_' . plugin_basename(EMOL_FILE), [$this, 'actionLinks']);
+    }
+
+    /** Link naar een scherm van het beheer. */
+    public static function url(string $menu = 'overview', string $tab = ''): string
+    {
+        $slug = array_search($menu, array_map(static fn (array $item): string => $item[0], self::MENU), true);
+        $args = ['page' => $slug !== false ? $slug : 'emol-admin'];
+        if ($tab !== '') {
+            $args['tab'] = $tab;
+        }
+
+        return add_query_arg($args, admin_url('admin.php'));
     }
 
     public function menu(): void
     {
         $titles = self::titles();
         $this->hook = (string) add_menu_page('EazyMatch', 'EazyMatch', 'manage_options', 'emol-admin', [$this, 'render'], 'data:image/svg+xml;base64,' . base64_encode(self::icon()), 58);
-        foreach (self::SCREENS as $slug => $screen) {
-            add_submenu_page('emol-admin', $titles[$screen] . ' ‹ EazyMatch', $titles[$screen], 'manage_options', $slug, [$this, 'render']);
+        foreach (self::MENU as $slug => [$menu]) {
+            add_submenu_page('emol-admin', $titles[$menu] . ' ‹ EazyMatch', $titles[$menu], 'manage_options', $slug, [$this, 'render']);
         }
+    }
+
+    /** Bladwijzers en links naar de oude menu-items blijven werken. */
+    public function legacyRedirect(): void
+    {
+        $page = sanitize_key(wp_unslash((string) ($_GET['page'] ?? ''))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen welk scherm
+        if (! isset(self::LEGACY[$page]) || ! current_user_can('manage_options')) {
+            return;
+        }
+        [$slug, $tab] = self::LEGACY[$page];
+        $args = ['page' => $slug];
+        if ($tab !== '') {
+            $args['tab'] = $tab;
+        }
+        // Meldingen van bijvoorbeeld de thema-update gaan mee.
+        foreach (['emol-theme-updated'] as $keep) {
+            if (isset($_GET[$keep])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen doorgeven
+                $args[$keep] = sanitize_key(wp_unslash((string) $_GET[$keep])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            }
+        }
+        wp_safe_redirect(add_query_arg($args, admin_url('admin.php')));
+        exit;
+    }
+
+    /** Het scherm (`menu` of `menu/tabblad`) bij de huidige aanvraag. @return array{slug: string, menu: string, tab: string} */
+    public static function current(): array
+    {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- alleen welk scherm
+        $slug = sanitize_key(wp_unslash((string) ($_GET['page'] ?? 'emol-admin')));
+        $tab = sanitize_key(wp_unslash((string) ($_GET['tab'] ?? '')));
+        // phpcs:enable
+        if (! isset(self::MENU[$slug])) {
+            $slug = 'emol-admin';
+        }
+        [$menu, $tabs] = self::MENU[$slug];
+        if (! in_array($tab, [...$tabs, ...(self::HIDDEN_TABS[$slug] ?? [])], true)) {
+            $tab = $tabs[0] ?? '';
+        }
+
+        return ['slug' => $slug, 'menu' => $menu, 'tab' => $tab];
     }
 
     public function render(): void
     {
-        $slug = sanitize_key(wp_unslash((string) ($_GET['page'] ?? 'emol-admin'))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen welk scherm
-        $screen = self::SCREENS[$slug] ?? 'global';
+        $current = self::current();
+        $screen = $current['tab'] !== '' ? $current['menu'] . '/' . $current['tab'] : $current['menu'];
         printf('<div class="wrap eazymatch-admin-wrap"><div id="eazymatch-admin" data-screen="%s"></div></div>', esc_attr($screen));
     }
 
@@ -65,7 +134,7 @@ final class Admin
         wp_enqueue_style('eazymatch-admin', plugins_url('build/style-admin.css', EMOL_FILE), ['wp-components'], $asset['version']);
         wp_add_inline_script('eazymatch-admin', 'window.eazymatchAdmin = ' . wp_json_encode([
             'titles' => self::titles(),
-            'screens' => array_flip(self::SCREENS),
+            'menus' => self::menus(),
             'adminUrl' => admin_url('admin.php'),
             'logo' => plugins_url('assets/img/eazymatch-logo.png', EMOL_FILE),
             'version' => EMOL_VERSION,
@@ -85,14 +154,14 @@ final class Admin
         if (isset($_GET['activate-multi'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen of er meer tegelijk zijn geactiveerd
             return;
         }
-        wp_safe_redirect(admin_url('admin.php?page=emol-setup'));
+        wp_safe_redirect(self::url('overview', 'setup'));
         exit;
     }
 
     /** @param list<string> $links @return list<string> */
     public function actionLinks(array $links): array
     {
-        array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=emol-admin')) . '">' . esc_html__('Settings', 'wp-eazymatch') . '</a>');
+        array_unshift($links, '<a href="' . esc_url(self::url()) . '">' . esc_html__('Settings', 'wp-eazymatch') . '</a>');
 
         return $links;
     }
@@ -133,24 +202,43 @@ final class Admin
         exit;
     }
 
-    /** @return array<string, string> */
+    /** Titels van menu-items (`jobs`) en tabbladen (`jobs/detail`). @return array<string, string> */
     public static function titles(): array
     {
         return [
-            'global' => __('Connection', 'wp-eazymatch'),
-            'setup' => __('Setup', 'wp-eazymatch'),
-            'pages' => __('Pages', 'wp-eazymatch'),
-            'job' => __('Vacancies', 'wp-eazymatch'),
-            'managers' => __('Managers', 'wp-eazymatch'),
-            'cv' => __('CV database', 'wp-eazymatch'),
+            'overview' => __('Overview', 'wp-eazymatch'),
+            'overview/setup' => __('Setup', 'wp-eazymatch'),
+            'jobs' => __('Vacancies', 'wp-eazymatch'),
+            'jobs/search' => __('Overview and search', 'wp-eazymatch'),
+            'jobs/detail' => __('Vacancy page', 'wp-eazymatch'),
+            'jobs/contacts' => __('Contact persons', 'wp-eazymatch'),
+            'jobs/filter' => __('Filter', 'wp-eazymatch'),
             'forms' => __('Forms', 'wp-eazymatch'),
-            'avg' => __('Privacy (GDPR)', 'wp-eazymatch'),
-            'account-forms' => __('Account forms', 'wp-eazymatch'),
-            'styling' => __('Styling', 'wp-eazymatch'),
-            'sharing' => __('Connectivity', 'wp-eazymatch'),
-            'shortcodes' => __('Shortcodes', 'wp-eazymatch'),
-            'theme' => __('EazyTheme', 'wp-eazymatch'),
+            'forms/apply' => __('Applying', 'wp-eazymatch'),
+            'forms/company' => __('Companies', 'wp-eazymatch'),
+            'forms/account' => __('Candidate account', 'wp-eazymatch'),
+            'forms/privacy' => __('Privacy (GDPR)', 'wp-eazymatch'),
+            'candidates' => __('Candidates', 'wp-eazymatch'),
+            'website' => __('Website', 'wp-eazymatch'),
+            'website/pages' => __('Pages', 'wp-eazymatch'),
+            'website/appearance' => __('Appearance', 'wp-eazymatch'),
+            'website/feeds' => __('Feeds', 'wp-eazymatch'),
+            'settings' => __('Settings', 'wp-eazymatch'),
+            'settings/connection' => __('Connection', 'wp-eazymatch'),
+            'settings/shortcodes' => __('Shortcodes', 'wp-eazymatch'),
+            'settings/maintenance' => __('Maintenance', 'wp-eazymatch'),
         ];
+    }
+
+    /** Menu-items met hun zichtbare tabbladen, voor de app. @return list<array{slug: string, key: string, tabs: list<string>, hidden: list<string>}> */
+    private static function menus(): array
+    {
+        $menus = [];
+        foreach (self::MENU as $slug => [$menu, $tabs]) {
+            $menus[] = ['slug' => $slug, 'key' => $menu, 'tabs' => $tabs, 'hidden' => self::HIDDEN_TABS[$slug] ?? []];
+        }
+
+        return $menus;
     }
 
     private static function icon(): string

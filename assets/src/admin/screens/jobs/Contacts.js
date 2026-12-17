@@ -1,12 +1,12 @@
 import { Button, TextControl, TextareaControl } from '@wordpress/components';
 import { useMemo, useRef } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { post, useScreenData } from '../api';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
-import useDraft from '../components/useDraft';
-import { SettingsContext, Text, Toggle } from '../components/fields';
-import { useSiteSettings } from '../settings';
+import { post, useScreenData } from '../../api';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
+import useDraft from '../../components/useDraft';
+import { SettingsContext, Text, Toggle } from '../../components/fields';
+import { useSiteSettings } from '../../settings';
 
 function PhotoField({ value, onChange }) {
 	const frame = useRef(null);
@@ -25,7 +25,7 @@ function PhotoField({ value, onChange }) {
 	);
 }
 
-export default function Managers() {
+export default function Contacts({ screen }) {
 	const settings = useSiteSettings();
 	const { data, error } = useScreenData('managers');
 	const source = useMemo(() => data && { settings: data.settings || {} }, [data]);
@@ -44,7 +44,7 @@ export default function Managers() {
 
 	return (
 		<SettingsContext.Provider value={settings}>
-			<Screen screen="managers" intro={__('The contact person shown with a vacancy is its manager in EazyMatch, with name, email, phone and photo from EazyMatch. Fill in a field below only to show something else.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits || dirty} onSave={save} needsConnection connected={data?.connected}>
+			<Screen screen={screen} intro={__('The contact person shown with a vacancy is its manager in EazyMatch, with name, email, phone and photo from EazyMatch. Fill in a field below only to show something else.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits || dirty} onSave={save} needsConnection connected={data?.connected}>
 				<Section title={__('Contact block', 'wp-eazymatch')}>
 					<Toggle name="emol_view_manager_contact" label={__('Show the contact block with a vacancy', 'wp-eazymatch')} />
 					<Text name="emol_view_manager_heading" label={__('Heading of the contact block', 'wp-eazymatch')} />

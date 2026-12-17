@@ -2,9 +2,9 @@ import { Button } from '@wordpress/components';
 import { useCopyToClipboard } from '@wordpress/compose';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { useScreenData } from '../api';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
+import { useScreenData } from '../../api';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
 
 function Copy({ text }) {
 	const [copied, setCopied] = useState(false);
@@ -19,11 +19,11 @@ function Copy({ text }) {
 	);
 }
 
-export default function Shortcodes() {
+export default function Shortcodes({ screen }) {
 	const { data, error } = useScreenData('shortcodes');
 
 	return (
-		<Screen screen="shortcodes" intro={__('All [eazymatch] shortcodes. In the block editor you can use the EazyMatch blocks instead; they show the same content.', 'wp-eazymatch')} loading={!data} error={error}>
+		<Screen screen={screen} intro={__('All [eazymatch] shortcodes. In the block editor you can use the EazyMatch blocks instead; they show the same content.', 'wp-eazymatch')} loading={!data} error={error}>
 			{Object.entries(data?.registry || {}).map(([view, info]) => (
 				<Section key={view} title={`view="${view}"`} description={info.description}>
 					{Object.keys(info.params || {}).length > 0 && (

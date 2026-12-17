@@ -25,7 +25,7 @@ function Steps({ step, setStep, connected }) {
 	);
 }
 
-function Wizard({ initial, settings }) {
+function Wizard({ screen, initial, settings }) {
 	const connection = useConnection(settings, initial.global);
 	const connected = !!connection.connection?.ok;
 	const [step, setStep] = useState(connected ? (initial.pages.complete ? 2 : 1) : 0);
@@ -48,7 +48,7 @@ function Wizard({ initial, settings }) {
 	const jobsPage = pages.functions.find((f) => f.key === 'jobs');
 
 	return (
-		<Screen screen="setup" intro={__('Four short steps and your vacancies are on your website.', 'wp-eazymatch')}>
+		<Screen screen={screen} intro={__('Four short steps and your vacancies are on your website.', 'wp-eazymatch')}>
 			<Steps step={step} setStep={setStep} connected={connected} />
 
 			{step === 0 && <ConnectionFields connection={connection} title={__('1. Connect with EazyMatch', 'wp-eazymatch')} />}
@@ -83,10 +83,10 @@ function Wizard({ initial, settings }) {
 									<ExternalLink href={jobsPage.url}>{__('View your vacancy page', 'wp-eazymatch')}</ExternalLink>
 								</li>
 							)}
-							<li><a href={screenUrl('forms')}>{__('Choose the fields of the application form', 'wp-eazymatch')}</a></li>
-							<li><a href={screenUrl('job')}>{__('Choose what the vacancy overview shows', 'wp-eazymatch')}</a></li>
-							<li><a href={screenUrl('avg')}>{__('Check the privacy statement', 'wp-eazymatch')}</a></li>
-							<li><a href={screenUrl('sharing')}>{__('Turn on Google for Jobs and job board feeds', 'wp-eazymatch')}</a></li>
+							<li><a href={screenUrl('forms/apply')}>{__('Choose the fields of the application form', 'wp-eazymatch')}</a></li>
+							<li><a href={screenUrl('jobs/search')}>{__('Choose what the vacancy overview shows', 'wp-eazymatch')}</a></li>
+							<li><a href={screenUrl('forms/privacy')}>{__('Check the privacy statement', 'wp-eazymatch')}</a></li>
+							<li><a href={screenUrl('website/feeds')}>{__('Turn on job board feeds', 'wp-eazymatch')}</a></li>
 						</ul>
 					</CardBody>
 				</Card>
@@ -100,13 +100,14 @@ function Wizard({ initial, settings }) {
 						{step === 0 ? __('Save and test', 'wp-eazymatch') : step === 1 && !pages.complete ? sprintf(/* translators: %d: number */ __('%d pages missing', 'wp-eazymatch'), pages.functions.filter((f) => !f.pageId).length) : __('Next', 'wp-eazymatch')}
 					</Button>
 				)}
-				{step === 3 && <Button variant="primary" __next40pxDefaultSize href={screenUrl('job')}>{__('Go to the settings', 'wp-eazymatch')}</Button>}
+				{step === 3 && <Button variant="primary" __next40pxDefaultSize href={screenUrl('overview')}>{__('Go to the overview', 'wp-eazymatch')}</Button>}
 			</div>
 		</Screen>
 	);
 }
 
-export default function Setup() {
+/** De installatie-assistent (Overzicht, zolang de installatie niet klaar is, of via ?tab=setup). */
+export default function Setup({ screen = 'overview/setup' }) {
 	const settings = useSiteSettings();
 	const [initial, setInitial] = useState(null);
 	const [error, setError] = useState(null);
@@ -118,12 +119,12 @@ export default function Setup() {
 	}, []);
 
 	if (settings.loading || !initial) {
-		return <Screen screen="setup" loading error={error} />;
+		return <Screen screen={screen} loading error={error} />;
 	}
 
 	return (
 		<SettingsContext.Provider value={settings}>
-			<Wizard initial={initial} settings={settings} />
+			<Wizard screen={screen} initial={initial} settings={settings} />
 		</SettingsContext.Provider>
 	);
 }

@@ -8,7 +8,7 @@ namespace EazyMatch\WordPress\Accounts;
  * De accountformulieren uit het beheer, opgeslagen zoals in 7.x:
  *
  * - `emol_forminstances`: ['lastId' => 6, 'instances' => ['form1' => ['id' => 1, 'formType' => …, 'label' => …]]]
- * - `emol_forminstance{id}`: de velden van formulier {id}.
+ * - `emol_forminstances{id}`: de velden van formulier {id}.
  *
  * Zonder formulieren maakt de plugin de standaardset van 7.x aan (persoonsgegevens, vaardigheden,
  * opleidingen, werkervaring, documenten en matchprofiel).
@@ -73,6 +73,59 @@ final class AccountForms
         unset($all['instances']['form' . $id]);
         update_option(self::OPTION, $all);
         delete_option(self::OPTION . $id);
+    }
+
+    /** Alle opties van de accountformulieren (de lijst en één per formulier). @return list<string> */
+    public function optionNames(): array
+    {
+        $names = [self::OPTION];
+        foreach (array_keys($this->all()['instances']) as $key) {
+            $names[] = self::OPTION . (int) substr((string) $key, 4);
+        }
+
+        return $names;
+    }
+
+    /** Alle formulieren weg en de standaardset terug. */
+    public function reset(): void
+    {
+        foreach ($this->optionNames() as $name) {
+            delete_option($name);
+        }
+        $this->ensureDefaults();
+    }
+
+    /**
+     * De velden van één formulier zoals het beheer en de import ze aanleveren, opgeschoond.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function sanitizeFields(mixed $fields): array
+    {
+        $available = CandidateProfileForm::availableFields();
+        $clean = [];
+        foreach ((array) $fields as $field) {
+            $id = is_array($field) ? (string) ($field['id'] ?? '') : '';
+            if (! isset($available[$id])) {
+                continue;
+            }
+            $config = ['id' => $id, 'label' => sanitize_text_field((string) ($field['label'] ?? ''))];
+            if (isset($field['allowBlank'])) {
+                $config['allowBlank'] = (bool) $field['allowBlank'];
+            }
+            if ((int) ($field['treeroot_id'] ?? 0) > 0) {
+                $config['treeroot_id'] = (int) $field['treeroot_id'];
+            }
+            foreach ((array) ($field['columnConfig'] ?? []) as $column => $columnConfig) {
+                $label = sanitize_text_field((string) (((array) $columnConfig)['label'] ?? ''));
+                if ($label !== '') {
+                    $config['columnConfig'][sanitize_key((string) $column)] = ['label' => $label];
+                }
+            }
+            $clean[] = $config;
+        }
+
+        return $clean;
     }
 
     /** De standaardformulieren van 7.x (`tempFormConfig`), als er nog geen zijn. */

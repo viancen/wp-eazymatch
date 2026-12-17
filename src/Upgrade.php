@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EazyMatch\WordPress;
 
 use EazyMatch\WordPress\Jobs\JobFilter;
+use EazyMatch\WordPress\Settings\Defaults;
 
 /**
  * Eenmalige omzettingen bij een update. Alle optienamen blijven gelijk; alleen opslagvormen die 8.0 niet
@@ -23,6 +24,9 @@ final class Upgrade
 
     public static function run(): void
     {
+        // Verse installatie (nog geen enkele EazyMatch-instelling): de fabrieksinstellingen.
+        Defaults::installFresh();
+
         $from = (string) get_option(self::OPTION, '0');
 
         if (version_compare($from, '8.0.0', '<')) {

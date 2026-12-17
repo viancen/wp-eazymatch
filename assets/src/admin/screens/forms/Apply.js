@@ -1,13 +1,13 @@
 import { Button, SelectControl, TextControl } from '@wordpress/components';
 import { useMemo } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { post, screenUrl, useScreenData } from '../api';
-import CompetenceSelect from '../components/CompetenceSelect';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
-import useDraft from '../components/useDraft';
-import { SettingsContext, Textarea, TriState } from '../components/fields';
-import { useSiteSettings } from '../settings';
+import { post, screenUrl, useScreenData } from '../../api';
+import CompetenceSelect from '../../components/CompetenceSelect';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
+import useDraft from '../../components/useDraft';
+import { SettingsContext, Text, Textarea, Toggle, TriState } from '../../components/fields';
+import { useSiteSettings } from '../../settings';
 
 const applyFields = () => [
 	['emol_frm_app_name', __('First name / last name (combined)', 'wp-eazymatch')],
@@ -40,27 +40,9 @@ const applyFields = () => [
 	['emol_frm_app_motivation', __('Motivation', 'wp-eazymatch')],
 ];
 
-const companyFields = () => [
-	['emol_frm_com_cname', __('Company name', 'wp-eazymatch')],
-	['emol_frm_com_name', __('First name / last name (combined)', 'wp-eazymatch')],
-	['emol_frm_com_firstname', __('First name', 'wp-eazymatch')],
-	['emol_frm_com_middlename', __('Middle name', 'wp-eazymatch')],
-	['emol_frm_com_lastname', __('Last name', 'wp-eazymatch')],
-	['emol_frm_com_addr', __('Address (combined)', 'wp-eazymatch')],
-	['emol_frm_com_street', __('Street', 'wp-eazymatch')],
-	['emol_frm_com_housenumber', __('House number', 'wp-eazymatch')],
-	['emol_frm_com_extension', __('Addition', 'wp-eazymatch')],
-	['emol_frm_com_zipcode', __('Postcode', 'wp-eazymatch')],
-	['emol_frm_com_city', __('City', 'wp-eazymatch')],
-	['emol_frm_com_phone', __('Phone number', 'wp-eazymatch')],
-	['emol_frm_com_email', __('Email address', 'wp-eazymatch')],
-	['emol_frm_com_dept', __('Department', 'wp-eazymatch')],
-	['emol_frm_com_coc', __('Chamber of Commerce number', 'wp-eazymatch')],
-	['emol_frm_com_job', __('Vacancy (position and document)', 'wp-eazymatch')],
-	['emol_frm_com_logo', __('Company logo', 'wp-eazymatch')],
-];
 
-export default function Forms() {
+/** Formulieren › Solliciteren: velden, matchprofielvragen en wat er na het solliciteren gebeurt. */
+export default function Apply({ screen }) {
 	const settings = useSiteSettings();
 	const { data, error } = useScreenData('forms');
 	const source = useMemo(() => data && { applyCompetences: data.applyCompetences || [] }, [data]);
@@ -80,14 +62,14 @@ export default function Forms() {
 
 	return (
 		<SettingsContext.Provider value={settings}>
-			<Screen screen="forms" intro={__('Which fields the application form and the company form ask for. Both forms are protected with ALTCHA (no Google keys needed) and a honeypot.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits || dirty} onSave={save}>
+			<Screen screen={screen} intro={__('Which fields the application form asks for and what happens after applying. The form is protected with ALTCHA (no Google keys needed) and a honeypot.', 'wp-eazymatch')} loading={settings.loading || !data} error={error} dirty={settings.hasEdits || dirty} onSave={save}>
 				<Section title={__('Application form', 'wp-eazymatch')}>
 					<div className="eazymatch-admin__grid">
 						{applyFields().map(([name, label]) => <TriState key={name} name={name} label={label} />)}
 					</div>
 					<Textarea name="emol_frm_app_contactvia" label={__('"How did you find us?" options', 'wp-eazymatch')} help={__('Options separated by commas. Empty: the question is not asked.', 'wp-eazymatch')} />
 					<Textarea name="emol_warning_already_applyed" label={__('Warning when someone has already applied', 'wp-eazymatch')} />
-					<p><a href={screenUrl('avg')}>{__('The privacy statement is under Privacy (GDPR).', 'wp-eazymatch')}</a></p>
+					<p><a href={screenUrl('forms/privacy')}>{__('The privacy statement is under Privacy (GDPR).', 'wp-eazymatch')}</a></p>
 				</Section>
 
 				<Section title={__('Match profile questions', 'wp-eazymatch')} description={__('Extra questions in the application form, from your match profile.', 'wp-eazymatch')}>
@@ -103,11 +85,16 @@ export default function Forms() {
 					<Button variant="secondary" disabled={!data?.connected} onClick={() => update({ applyCompetences: [...rows, { label: '', competence_id: '', formelement: 'selectbox', required: 'yes' }] })}>{__('Add question', 'wp-eazymatch')}</Button>
 				</Section>
 
-				<Section title={__('Company form', 'wp-eazymatch')}>
-					<div className="eazymatch-admin__grid">
-						{companyFields().map(([name, label]) => <TriState key={name} name={name} label={label} />)}
+				<Section title={__('After applying', 'wp-eazymatch')}>
+					<Toggle name="emol_apply_process_directly" label={__('Add applicants directly as candidates', 'wp-eazymatch')} help={__('Off: applications arrive as web registrations for review.', 'wp-eazymatch')} />
+					<Textarea name="emol_apply_success" label={__('Message after applying', 'wp-eazymatch')} />
+				</Section>
+
+				<Section title={__('Apply by email', 'wp-eazymatch')} description={__('An extra button on the vacancy page that opens an email. Empty: no button.', 'wp-eazymatch')}>
+					<div className="eazymatch-admin__row">
+						<Text name="emol_apply_email" label={__('Apply by email (address)', 'wp-eazymatch')} type="email" />
+						<Text name="emol_apply_email_text" label={__('Text of the email button', 'wp-eazymatch')} />
 					</div>
-					<Textarea name="emol_frm_com_contactvia" label={__('"How did you find us?" options', 'wp-eazymatch')} help={__('Options separated by commas. Empty: the question is not asked.', 'wp-eazymatch')} />
 				</Section>
 			</Screen>
 		</SettingsContext.Provider>

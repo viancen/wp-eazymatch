@@ -3,9 +3,9 @@ import { useDispatch } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { store as noticesStore } from '@wordpress/notices';
-import { post, useScreenData } from '../api';
-import Screen from '../components/Screen';
-import Section from '../components/Section';
+import { post, useScreenData } from '../../api';
+import Screen from '../../components/Screen';
+import Section from '../../components/Section';
 
 /**
  * Accountformulieren: de tabbladen die een ingelogde kandidaat ziet (persoonsgegevens, opleidingen …).
@@ -61,7 +61,7 @@ function FieldEditor({ field, info, trees, onChange, onRemove, onMove, first, la
 	);
 }
 
-export default function AccountForms() {
+export default function Account({ screen }) {
 	const { data, setData, error } = useScreenData('account-forms');
 	const [current, setCurrent] = useState(null); // id of 'new'
 	const [form, setForm] = useState(null);
@@ -115,7 +115,7 @@ export default function AccountForms() {
 
 	return (
 		<Screen
-			screen="account-forms"
+			screen={screen}
 			intro={__('The tabs a logged-in candidate sees in their account. Each form is a tab; you choose the fields and their order.', 'wp-eazymatch')}
 			loading={!data || !form}
 			error={error}
@@ -123,7 +123,7 @@ export default function AccountForms() {
 			onSave={save}
 			actions={current !== 'new' && <Button variant="tertiary" isDestructive __next40pxDefaultSize onClick={() => setConfirm(true)}>{__('Remove form', 'wp-eazymatch')}</Button>}
 		>
-			<div className="eazymatch-admin__tabs" role="tablist" aria-label={__('Account forms', 'wp-eazymatch')}>
+			<div className="eazymatch-admin__formtabs" role="tablist" aria-label={__('Account forms', 'wp-eazymatch')}>
 				{forms.map((f) => (
 					<Button key={f.id} role="tab" aria-selected={current === f.id} variant={current === f.id ? 'primary' : 'secondary'} onClick={() => setCurrent(f.id)}>
 						{f.label || f.id}
